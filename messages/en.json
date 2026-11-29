@@ -1,0 +1,756 @@
+{
+  "Metadata": {
+    "siteName": "Yumn Investment",
+    "homeTitle": "Yumn Investment | Homes shaped by detail, built to last",
+    "homeDesc": "Yumn Investment is an integrated real estate developer in Riyadh. Explore our projects and find the unit that fits your life.",
+    "projectsTitle": "Our Projects | Yumn Investment",
+    "projectsDesc": "Everything Yumn develops and markets, in one place.",
+    "unitsTitle": "Find Your Unit | Yumn Investment",
+    "unitsDesc": "Apartments in Riyadh's best districts, with live availability and clear payment plans.",
+    "saleelTitle": "Saleel Al Taawun | Yumn Investment",
+    "saleelDesc": "Luxury apartments in Al Taawun, Riyadh. Saleel is more than a home; it's a lifestyle.",
+    "unitTitleTemplate": "{unitName} — {projectName} | Yumn Investment",
+    "contactTitle": "Contact Us | Yumn Investment",
+    "contactDesc": "Every beginning starts with a conversation. Reach out to Yumn to inquire about projects, discuss a partnership, or schedule a visit.",
+    "partnershipTitle": "Partner with Yumn | Yumn Investment",
+    "partnershipDesc": "Let's build value together. We seek partners who share our long-term vision for value and commitment to quality."
+  },
+  "Ribbon": {
+    "prototypeNotice": "Prototype. Saleel content comes from the project brochure; prices, availability, unit numbers and the other projects' names and details are sample data."
+  },
+  "Header": {
+    "brandAlt": "Yumn Investment",
+    "navLabel": "Main",
+    "home": "Home",
+    "projects": "Projects",
+    "allProjects": "All projects",
+    "residential": "Residential",
+    "commercial": "Commercial",
+    "hospitality": "Hospitality",
+    "mixed": "Mixed-use",
+    "units": "Units",
+    "partnerWithUs": "Partner with us",
+    "aboutYumn": "About Yumn",
+    "news": "News",
+    "contact": "Contact us",
+    "registerInterest": "Register interest",
+    "signIn": "Sign in",
+    "myAccount": "My account",
+    "switchLang": "عربي",
+    "switchLangAria": "التبديل إلى العربية",
+    "menuAria": "Menu"
+  },
+  "Footer": {
+    "description": "An integrated real estate developer transforming land into considered, high-value property.",
+    "tagline": "Value creators — clear vision and sustainable impact.",
+    "exploreHeading": "Discover Yumn",
+    "companyHeading": "Build Together",
+    "contactHeading": "Stay in Touch",
+    "projects": "Our projects",
+    "units": "Units",
+    "contact": "Contact us",
+    "aboutYumn": "About Yumn",
+    "news": "News & Insights",
+    "careers": "Careers",
+    "partnerWithUs": "Partner with us",
+    "registerInterest": "Register interest",
+    "requestVisit": "Request a visit",
+    "followYumn": "Follow Yumn news",
+    "phone": "+966 50 609 3838",
+    "officePhone": "+966 11 200 0000",
+    "email": "info@yumn.sa",
+    "address": "Saud Ibn Faisal Branch Road, Al Sahafah District, Riyadh 13321, Saudi Arabia",
+    "copyright": "All rights reserved © Yumn 2026.",
+    "prototypeCredit": "Prototype by Dread Agency. Not connected to live inventory.",
+    "legal": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms & Conditions",
+      "cookies": "Cookie Policy",
+      "licenses": "Licenses"
+    }
+  },
+  "Newsletter": {
+    "heading": "Newsletter",
+    "description": "New launches, availability and Yumn news, straight to your inbox.",
+    "emailPlaceholder": "name@email.com",
+    "emailAria": "Email",
+    "subscribe": "Subscribe",
+    "success": "Subscribed. Thank you (demo)."
+  },
+  "Contact": {
+    "title": "Contact Yumn",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "addressLabel": "Address",
+    "addressValue": "Saud Ibn Faisal Branch Road, Al Sahafah District, Riyadh 13321",
+    "registerInterest": "Register interest"
+  },
+  "ContactPage": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Contact us",
+    "breadcrumbAria": "Breadcrumb",
+    "heroTitle": "Every beginning starts with a conversation.",
+    "heroSubtitle": "We look forward to hearing from you and learning about your aspirations.",
+    "mapAlt": "Map of Yumn Investment locations and projects in Riyadh",
+    "infoTitle": "We'd love to hear from you.",
+    "infoSubtitle": "To inquire about projects, discuss a partnership, or learn more about Yumn.",
+    "callUsLabel": "Call us",
+    "callUsValue": "+966 11 200 0000",
+    "emailUsLabel": "Email us",
+    "emailUsValue": "info@yumn.sa",
+    "locationLabel": "Our location",
+    "locationValue": "Riyadh, Kingdom of Saudi Arabia",
+    "visitCardTitle": "Want to visit a project?",
+    "visitCardLine1": "Choose the project and preferred time,",
+    "visitCardLine2": "and we will arrange the visit with you.",
+    "visitCardCta": "Send request",
+    "formIntro": "We are pleased to learn about your aspirations and help you take the next step.",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Your full name",
+    "mobileLabel": "Mobile number",
+    "mobilePlaceholder": "+966 5X XXX XXXX",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.com",
+    "messageLabel": "Your message",
+    "messagePlaceholder": "How can we help you?",
+    "privacyPrefix": "I have read the ",
+    "privacyLink": "Privacy Policy",
+    "privacySuffix": " and agree to test this form.",
+    "submitCta": "Send request",
+    "submitSuccess": "Thank you, {name}. Your message has been received (demo). The Yumn team will contact you shortly.",
+    "privacyToast": "Privacy Policy: Data entered in this prototype form is for demonstration only and is not transmitted."
+  },
+  "PartnershipPage": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Partner with Yumn",
+    "breadcrumbAria": "Breadcrumb",
+    "heroTitle": "Let's build value together",
+    "heroSubtitle": "We seek partners who share our long-term vision for value and commitment to quality.",
+    "heroImageAlt": "Yumn Investment leadership and partners meeting",
+    "tracksEyebrow": "Avenues of collaboration",
+    "tracksTitle": "Choose the path closest to you",
+    "trackCta": "Start partnership request",
+    "tracks": {
+      "investment": {
+        "number": "01",
+        "title": "Investment Partnerships",
+        "description": "For visionaries with long-term ambitions."
+      },
+      "landowner": {
+        "number": "02",
+        "title": "Landowners",
+        "description": "Let's explore the potential of your land and its development together."
+      },
+      "developer": {
+        "number": "03",
+        "title": "Development Partners",
+        "description": "Integrated expertise from concept to execution."
+      }
+    },
+    "formEyebrow": "Let's start the conversation",
+    "formTitleLine1": "Your next opportunity",
+    "formTitleLine2": "may begin with a partnership.",
+    "formSubtitle": "Share your aspirations and area of interest.",
+    "formIntro": "We are pleased to learn about your aspirations and help you take the next step.",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Your full name",
+    "mobileLabel": "Mobile number",
+    "mobilePlaceholder": "+966 5X XXX XXXX",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.com",
+    "trackLabel": "Partnership track",
+    "trackPlaceholder": "Choose track",
+    "messageLabel": "Opportunity brief",
+    "messagePlaceholder": "How can we help you?",
+    "privacyPrefix": "I have read the ",
+    "privacyLink": "Privacy Policy",
+    "privacySuffix": " and agree to test this form.",
+    "submitCta": "Send request",
+    "submitSuccess": "Thank you, {name}. Your partnership request has been received (demo). Our investment and development team will reach out shortly.",
+    "privacyToast": "Privacy Policy: Data entered in this prototype form is for demonstration only and is not transmitted.",
+    "pillarsEyebrow": "Why partner with Yumn",
+    "pillarsTitle": "Clear partnerships, defined roles, and lasting results",
+    "pillars": {
+      "expertise": {
+        "number": "01",
+        "title": "Integrated expertise",
+        "description": "Investment, development, and advisory under one roof."
+      },
+      "transparency": {
+        "number": "02",
+        "title": "Transparency",
+        "description": "Clear reporting and milestones from day one."
+      },
+      "longTerm": {
+        "number": "03",
+        "title": "Long-term outlook",
+        "description": "Decisions that serve project value for years to come."
+      }
+    }
+  },
+  "Share": {
+    "title": "Share this unit",
+    "copyLink": "Copy link",
+    "whatsapp": "WhatsApp",
+    "x": "X",
+    "telegram": "Telegram",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "placeholderNote": "The link is a placeholder until the site is live."
+  },
+  "Auth": {
+    "signInTitle": "Sign in",
+    "signInSubtitle": "Sign in with your mobile to follow your bookings and saved units.",
+    "mobileLabel": "Mobile",
+    "mobilePlaceholder": "05XXXXXXXX",
+    "sendCode": "Send code",
+    "nafathNote": "The live site can add sign-in through Nafath.",
+    "otpTitle": "Verification code",
+    "otpSubtitle": "Enter the code sent to your mobile. In this prototype any 4 digits work.",
+    "verify": "Verify",
+    "accountTitle": "My account",
+    "mobileDisplayLabel": "Mobile",
+    "myBookings": "My bookings",
+    "noBookings": "No bookings yet.",
+    "savedUnits": "Saved units",
+    "noSavedUnits": "You have not saved any units yet.",
+    "reservedTag": "Reserved",
+    "signOut": "Sign out"
+  },
+  "Booking": {
+    "visitTitle": "Book a visit",
+    "visitSuccess": "Request received (demo). A sales advisor will contact you to confirm the time.",
+    "close": "Close",
+    "unitLabel": "Unit",
+    "detailsLabel": "Details",
+    "priceLabel": "Price",
+    "bookUnitTitle": "Book unit",
+    "fullNameLabel": "Full name",
+    "mobileLabel": "Mobile",
+    "mobilePlaceholder": "05XXXXXXXX",
+    "sendRequest": "Send request",
+    "continue": "Continue",
+    "otpInstruction": "Enter the code sent to your mobile. In this prototype any 4 digits work.",
+    "verify": "Verify",
+    "bookingFeeLabel": "Booking fee",
+    "bookingFeePlaceholder": "[set by Yumn]",
+    "holdPeriodLabel": "Hold period",
+    "holdPeriodPlaceholder": "[set by Yumn]",
+    "acceptTerms": "I accept the booking terms and refund policy.",
+    "payDemo": "Pay booking fee (demo)",
+    "noRealPayment": "No real payment is taken in this prototype.",
+    "successHeading": "Unit booked",
+    "bookingRefLabel": "Booking reference",
+    "advisorFollowup": "A sales advisor will contact you to complete the contract and payment."
+  },
+  "Registration": {
+    "title": "Register interest",
+    "brochureIntro": "Leave your details and we will send the brochure by WhatsApp and email.",
+    "fullNameLabel": "Full name",
+    "mobileLabel": "Mobile",
+    "mobilePlaceholder": "05XXXXXXXX",
+    "projectLabel": "Project",
+    "anyProject": "Any project",
+    "interestLabel": "I am interested in",
+    "interests": {
+      "visit": "Booking a site visit",
+      "call": "A call from a sales advisor",
+      "brochure": "Receiving the brochure and prices",
+      "tour": "Booking a 360° tour"
+    },
+    "consent": "I agree to be contacted by Yumn, and I have read the privacy policy.",
+    "sendRequest": "Send request",
+    "successDefault": "Thank you, {name}. This is a prototype and the request was not sent anywhere.",
+    "successBrochure": "Thank you, {name}. On the live site the brochure download starts now and the link is sent to your mobile. This is a prototype and the request was not sent anywhere."
+  },
+  "Validation": {
+    "fullNameRequired": "Enter your full name.",
+    "mobileInvalid": "Enter a valid Saudi mobile number.",
+    "otpInvalid": "Enter 4 digits.",
+    "consentRequired": "Consent is required to continue.",
+    "termsRequired": "Please accept the terms.",
+    "emailInvalid": "Enter a valid email address.",
+    "messageRequired": "Enter your message (at least 10 characters).",
+    "trackRequired": "Select a partnership track."
+  },
+  "Home": {
+    "hero": {
+      "kicker": "Value creators",
+      "title": "Homes shaped by detail, built to last",
+      "subtitle": "Yumn Investment is an integrated real estate developer in Riyadh. Explore our projects and find the unit that fits your life.",
+      "exploreProjects": "Explore projects",
+      "findUnit": "Find a unit"
+    },
+    "quickSearch": {
+      "category": "Category",
+      "allCategories": "All categories",
+      "district": "District",
+      "allDistricts": "All districts",
+      "bedrooms": "Bedrooms",
+      "anyBedrooms": "Any",
+      "showUnits": "Show units"
+    },
+    "featured": {
+      "kicker": "Featured project · Now selling",
+      "title": "Saleel Al Taawun",
+      "subtitle": "Luxury apartments in Al Taawun, Riyadh.",
+      "discoverProject": "Discover the project",
+      "projectUnits": "Project units"
+    },
+    "categories": {
+      "kicker": "Browse by category",
+      "title": "One developer, four kinds of place",
+      "projectsCount": "{count} projects"
+    },
+    "stats": {
+      "sqmDeveloped": "m² developed",
+      "projects": "projects",
+      "units": "residential and hotel units",
+      "entities": "specialised operating entities"
+    },
+    "founder": {
+      "kicker": "Founder's message",
+      "quote": "We don't invest in projects alone… We invest in the idea behind them. We look for the hidden value in every asset and turn it into a story of success.",
+      "name": "Eng. Saad bin Abdulaziz Al-Mesh'al",
+      "role": "Chief Executive Officer"
+    },
+    "partners": {
+      "kicker": "Our success partners",
+      "title": "Partnerships built on clarity and trust",
+      "description": "At Yumn, we believe successful partnerships are founded on clarity, trust and alignment of vision. We build strategic alliances with partners who share our ambition, to deliver sustainable value and long-term impact."
+    },
+    "nextStep": {
+      "kicker": "Your next step",
+      "title": "Make Yumn your next address",
+      "subtitle": "Book a visit, talk to a sales advisor, or book your unit online in a few steps.",
+      "registerInterest": "Register interest",
+      "browseUnits": "Browse units"
+    }
+  },
+  "Listings": {
+    "banners": {
+      "all": {
+        "kicker": "Listings",
+        "projectsTitle": "Our projects",
+        "unitsTitle": "Find your unit",
+        "description": "Everything Yumn develops and markets, in one place."
+      },
+      "residential": {
+        "kicker": "Residential",
+        "projectsTitle": "Residential projects",
+        "unitsTitle": "Homes for sale",
+        "description": "Apartments in Riyadh's best districts, with live availability and clear payment plans."
+      },
+      "commercial": {
+        "kicker": "Commercial",
+        "projectsTitle": "Commercial projects",
+        "unitsTitle": "Offices and retail",
+        "description": "Office buildings and retail space designed around the business."
+      },
+      "hospitality": {
+        "kicker": "Hospitality",
+        "projectsTitle": "Hospitality projects",
+        "unitsTitle": "Hospitality units",
+        "description": "Hospitality destinations that combine comfort, privacy and welcome."
+      },
+      "mixed": {
+        "kicker": "Mixed-use",
+        "projectsTitle": "Mixed-use projects",
+        "unitsTitle": "Units in mixed-use projects",
+        "description": "Living, business and leisure at one address."
+      }
+    },
+    "scope": {
+      "ariaLabel": "Browse",
+      "projects": "Projects",
+      "units": "Units"
+    },
+    "categoriesAria": "Category",
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Project name, district or unit number...",
+      "city": "City",
+      "allCities": "All cities",
+      "district": "District",
+      "allDistricts": "All districts",
+      "project": "Project",
+      "allProjects": "All projects",
+      "projectType": "Project type",
+      "allTypes": "All types",
+      "unitType": "Unit type",
+      "allUnitTypes": "All types",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "delivery": "Delivery",
+      "anyDelivery": "Any delivery",
+      "bedrooms": "Bedrooms",
+      "anyBedrooms": "Any",
+      "priceRangeUnits": "Price range",
+      "priceRangeProjects": "Starting price range",
+      "anyPrice": "Any price",
+      "minPriceAria": "Min price",
+      "maxPriceAria": "Max price",
+      "minArea": "Min area",
+      "anyArea": "Any area",
+      "hasAvailableOnly": "With available units only",
+      "resetAll": "Reset all"
+    },
+    "chips": {
+      "activeFilters": "Active filters"
+    },
+    "results": {
+      "projectSingular": "project",
+      "projectPlural": "projects",
+      "unitSingular": "unit",
+      "unitPlural": "units",
+      "sortLabel": "Sort",
+      "sortOptions": {
+        "rec": "Available first",
+        "low": "Price: low to high",
+        "high": "Price: high to low",
+        "avail": "Most units available",
+        "new": "Newest"
+      },
+      "viewAria": "View",
+      "viewList": "List",
+      "viewGrid": "Grid",
+      "viewMap": "Map",
+      "emptyTitle": "Nothing matches these filters",
+      "emptyDesc": "Remove a filter, or leave your details and a sales advisor will call you.",
+      "resetFilters": "Reset filters",
+      "registerInterest": "Register interest",
+      "helpText": "Cannot find the right fit? An advisor can shortlist for you.",
+      "bookVisit": "Book a visit",
+      "whatsapp": "WhatsApp"
+    },
+    "map": {
+      "allProjectsOnMap": "All projects on the map",
+      "hint": "Drag and zoom the map. Project positions are approximate.",
+      "credit": "Street data © OpenStreetMap contributors",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "unitsCountLabel": "{count} units"
+    },
+    "card": {
+      "availableOf": "available of",
+      "unitsWord": "units",
+      "from": "From",
+      "sample": "sample",
+      "discoverProject": "Discover the project",
+      "viewUnit": "View unit",
+      "bookUnit": "Book unit",
+      "save": "Save",
+      "share": "Share"
+    }
+  },
+  "Saleel": {
+    "hero": {
+      "kicker": "Al Taawun, Riyadh",
+      "title": "Saleel Al Taawun",
+      "viewAvailableUnits": "View available units",
+      "bookVisit": "Book a visit",
+      "downloadBrochure": "Download brochure"
+    },
+    "kinfo": {
+      "startingFrom": "Starting from",
+      "bedrooms": "Bedrooms",
+      "areas": "Areas",
+      "availableUnits": "Available units",
+      "delivery": "Delivery",
+      "location": "Location",
+      "locationValue": "Al Taawun, Riyadh"
+    },
+    "subnav": {
+      "allProjects": "All projects",
+      "overview": "Overview",
+      "location": "Location",
+      "availability": "Availability",
+      "design": "Design",
+      "masterplan": "Masterplan",
+      "amenities": "Amenities",
+      "tour360": "Book 360° tour",
+      "units": "Units",
+      "floorPlan": "Floor plan",
+      "register": "Register"
+    },
+    "availability": {
+      "kicker": "Availability",
+      "title": "Available units in this project",
+      "viewAllUnits": "View all units",
+      "bookVisit": "Book a visit",
+      "soldAndReserved": "sold and reserved",
+      "totalUnits": "Total units",
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "constructionProgress": "Construction progress"
+    },
+    "about": {
+      "kicker": "Discover Saleel",
+      "title": "Live the luxury of your new life",
+      "description": "Saleel is more than a home; it's a lifestyle. Every detail is designed to reflect your style, simplify your days, and connect you to a vibrant community. Innovative design, lasting quality and smart services."
+    },
+    "location": {
+      "kicker": "Location",
+      "title": "An exceptional location for a complete lifestyle",
+      "minSingular": "min",
+      "minPlural": "min"
+    },
+    "design": {
+      "kicker": "Design",
+      "title": "A design that speaks to your taste and elevates details"
+    },
+    "masterplan": {
+      "kicker": "Masterplan",
+      "title": "Project masterplan",
+      "enlargeAria": "Enlarge",
+      "mainStreet": "Main street",
+      "residentsParking": "Residents' parking",
+      "landscapedCourt": "Landscaped court",
+      "rooftopGardenPool": "Rooftop garden and pool",
+      "mainEntrance": "Main entrance",
+      "buildingA": "Building A",
+      "buildingB": "Building B"
+    },
+    "amenities": {
+      "kicker": "Amenities",
+      "title": "Luxury that flows from your door to the sky"
+    },
+    "tour360": {
+      "kicker": "360°",
+      "title": "Book a 360° tour",
+      "cta": "Book a 360° tour"
+    },
+    "unitsSection": {
+      "kicker": "Project units",
+      "title": "Choose your unit",
+      "buildingAria": "Building",
+      "allBuildings": "All buildings",
+      "buildingA": "Building A",
+      "buildingB": "Building B",
+      "bedroomsAria": "Bedrooms",
+      "allBedrooms": "All bedrooms",
+      "twoBedrooms": "2 bedrooms",
+      "threeBedrooms": "3 bedrooms",
+      "fourBedrooms": "4 bedrooms",
+      "floorAria": "Floor",
+      "allFloors": "All floors",
+      "statusAria": "Status",
+      "anyStatus": "Any status",
+      "listAria": "List",
+      "gridAria": "Grid",
+      "countNote": "{count} units · prices and availability are sample data",
+      "emptyTitle": "No matching units",
+      "resetFilters": "Reset filters"
+    },
+    "floorPlan": {
+      "kicker": "Floor plan · Ground floor",
+      "title": "Type A/1 · 2 bedrooms",
+      "spaceCol": "Space",
+      "dimensionsCol": "Dimensions (m)",
+      "areaNote": "Room dimensions are from the project brochure. Net room area is about 83 m², calculated from these dimensions; confirm the official unit area with the sales team.",
+      "seeUnitsCta": "See A/1 units"
+    },
+    "ctaBand": {
+      "downloadBrochureTitle": "Download the brochure",
+      "downloadBrochureDesc": "Plans, finishes and location in one file",
+      "bookVisitTitle": "Book a site visit",
+      "bookVisitDesc": "See the project with a sales advisor",
+      "tour360Title": "Book a 360° tour",
+      "tour360Desc": "A guided virtual walk-through with an advisor",
+      "callbackTitle": "Request a call back",
+      "callbackDesc": "An advisor calls you at a time that suits you"
+    },
+    "register": {
+      "kicker": "Start your journey with Saleel today",
+      "title": "Turn your dream into your new address",
+      "description": "Leave your details and a sales advisor will contact you."
+    }
+  },
+  "UnitDetail": {
+    "breadcrumbsProjects": "Projects",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "area": "Area",
+    "floor": "Floor",
+    "building": "Building",
+    "model": "Type",
+    "status": "Status",
+    "delivery": "Delivery",
+    "sample": "sample",
+    "bookUnit": "Book unit",
+    "bookVisit": "Book a visit",
+    "saveUnit": "Save unit",
+    "saved": "Saved",
+    "book360Tour": "Book 360° tour",
+    "whatsapp": "WhatsApp",
+    "whatsappInquiryPrefix": "I would like to ask about ",
+    "shareUnit": "Share this unit",
+    "bookingFee": "Booking fee",
+    "bookingFeeValue": "[set by Yumn]",
+    "paymentPlan": "Payment plan",
+    "paymentPlanValue": "[to be added]",
+    "advertLicence": "Advert licence no.",
+    "advertLicenceValue": "[to be added]",
+    "unitPlanKicker": "Unit plan",
+    "typeLabel": "Type {model}",
+    "floorPlanTitle": "Floor plan",
+    "spaceCol": "Space",
+    "dimensionsCol": "Dimensions (m)",
+    "examplePlanNote": "The plan shown is type A/1 as an example. This type's own plan will be added when supplied.",
+    "similarKicker": "Similar units",
+    "similarTitle": "You may also like"
+  },
+  "Chat": {
+    "bubbleAria": "Chat",
+    "panelAria": "Chat",
+    "title": "Yumn assistant",
+    "subtitle": "Sales, bookings and after-sales support",
+    "closeAria": "Close",
+    "inputPlaceholder": "Type your message...",
+    "sendAria": "Send",
+    "welcome": "Welcome to Yumn. How can I help you today?",
+    "whatCanIHelp": "What can I help with?",
+    "notUnderstood": "I did not quite get that. Please choose from the menu:",
+    "mainMenu": "Main menu",
+    "menu": {
+      "find": "Find a unit",
+      "visit": "Book a visit",
+      "status": "My booking status",
+      "finance": "Payment and finance",
+      "maint": "Maintenance request",
+      "handover": "Handover and documents",
+      "broker": "I am a broker",
+      "human": "Talk to an advisor"
+    },
+    "findAsk": "How many bedrooms are you looking for?",
+    "findFound": "I found {count} available units and opened them on the Units page.",
+    "anyBedrooms": "Any",
+    "visitOpening": "I will open the visit request form for you.",
+    "statusSignInPrompt": "Sign in with your mobile to see your bookings.",
+    "signIn": "Sign in",
+    "statusBookingsFound": "You have {count} booking(s): ",
+    "statusBookingsTail": "Status: reserved, awaiting contract with your advisor.",
+    "statusNoBookings": "There are no bookings on your account.",
+    "statusAfterSignIn": "After signing in, ask me for your booking status.",
+    "financeReply": "You can buy in cash or with a mortgage from approved lenders. The payment plan for each project is confirmed by a sales advisor.",
+    "requestCall": "Request a call",
+    "maintAskType": "What type of issue is it?",
+    "maintTypes": {
+      "plumb": "Plumbing",
+      "elec": "Electrical",
+      "ac": "Air conditioning",
+      "fin": "Finishes",
+      "other": "Other"
+    },
+    "maintAskUnit": "Type your unit number (for example S-001).",
+    "maintAskDesc": "Describe the issue briefly.",
+    "maintLogged": "Your maintenance request is logged as {ref}. Type: {type}; unit: {unit}. This is a prototype and the request was not actually sent.",
+    "handoverReply": "At handover you receive the handover record, warranties and operating manuals. You can request copies of your documents or a handover appointment through your advisor.",
+    "talkToAdvisor": "Talk to an advisor",
+    "brokerReply": "We welcome licensed brokers. Have your FAL licence number ready; the registration form opens in the next stage.",
+    "humanReply": "You can reach us directly: ",
+    "whatsapp": "WhatsApp",
+    "callUs": "Call us",
+    "railAria": "Project actions",
+    "railBrochure": "Brochure",
+    "railAvailableUnits": "Available units",
+    "railGetInTouch": "Get in touch",
+    "callAria": "Call"
+  },
+  "Common": {
+    "categories": {
+      "all": "All",
+      "residential": "Residential",
+      "commercial": "Commercial",
+      "hospitality": "Hospitality",
+      "mixed": "Mixed-use"
+    },
+    "cities": {
+      "riyadh": "Riyadh"
+    },
+    "districts": {
+      "taawun": "Al Taawun",
+      "narjis": "Al Narjis",
+      "malqa": "Al Malqa",
+      "izdihar": "Al Izdihar",
+      "qurtubah": "Qurtubah",
+      "sahafah": "Al Sahafah",
+      "yarmuk": "Al Yarmuk"
+    },
+    "projectStatuses": {
+      "selling": "Now selling",
+      "soon": "Coming soon",
+      "soldout": "Sold out",
+      "delivered": "Delivered"
+    },
+    "unitStatuses": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold"
+    },
+    "unitTypes": {
+      "apartment": "Apartment",
+      "serviced": "Serviced apartment",
+      "office": "Office"
+    },
+    "projectTypes": {
+      "apartment": "Apartments",
+      "mixed": "Mixed-use",
+      "office": "Offices",
+      "hospitality": "Hospitality"
+    },
+    "deliveryStatuses": {
+      "ready": "Ready",
+      "construction": "Under construction",
+      "offplan": "Off-plan"
+    },
+    "floors": {
+      "0": "Ground",
+      "1": "First",
+      "2": "Second",
+      "3": "Third",
+      "0Full": "Ground floor",
+      "1Full": "First floor",
+      "2Full": "Second floor",
+      "3Full": "Third floor"
+    },
+    "units": {
+      "sqm": "m²",
+      "bed": "bed",
+      "floorPrefix": "",
+      "buildingPrefix": "Building ",
+      "typePrefix": "Type ",
+      "currencyName": "SAR",
+      "currencyCode": "SAR"
+    },
+    "toasts": {
+      "linkCopied": "Link copied",
+      "unitSaved": "Unit saved",
+      "unitRemoved": "Removed from saved",
+      "signedIn": "Signed in",
+      "signedOut": "Signed out",
+      "accountSoon": "The account link will be added when supplied.",
+      "nextStageSoon": "This page comes in the next prototype stage."
+    },
+    "aria": {
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "lightbox": "Image gallery"
+    },
+    "errors": {
+      "errorKicker": "Unexpected error",
+      "errorTitle": "Unable to load this page",
+      "errorDescription": "Please try again or return to the home page.",
+      "retry": "Try again",
+      "notFoundKicker": "404",
+      "notFoundTitle": "Page not found",
+      "notFoundDescription": "We could not find the page you are looking for. The link may have changed or been removed.",
+      "backHome": "Back to home",
+      "browseProjects": "Explore projects"
+    }
+  }
+}
+

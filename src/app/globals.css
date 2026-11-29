@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0d0d0d;
+  --ink2: #33332f;
+  --mute: #676762;
+  --accent: #2f4a3c;
+  --accent-d: #223a2e;
+  --sand: #f5f6f4;
+  --stone: #e3ebe6;
+  --line: #dfe3df;
+  --hl: #cfe3d6;
+  --hdr: rgba(13, 13, 13, 0.97);
+  --dl: rgba(255, 255, 255, 0.16);
+  --white: #ffffff;
+  --ok: #1d5a36;
+  --okbg: #dff0e5;
+  --warn: #6a4500;
+  --warnbg: #fbe8c6;
+  --off: #4a453e;
+  --offbg: #e6e1d9;
+  --r: 4px;
+  --max: 1240px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-theme="saleel"] {
+  --ink: #2b1e10;
+  --ink2: #4a3a27;
+  --mute: #75654f;
+  --accent: #8e6a3c;
+  --accent-d: #6f5129;
+  --sand: #f6f1e9;
+  --stone: #eadfce;
+  --line: #e2d6c4;
+  --hl: #ecd9b3;
+  --hdr: rgba(58, 40, 20, 0.97);
+}
+
+@theme inline {
+  --font-sans: var(--font-alexandria), "Segoe UI", Tahoma, system-ui, sans-serif;
+
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-mute: var(--mute);
+  --color-accent: var(--accent);
+  --color-accent-d: var(--accent-d);
+  --color-sand: var(--sand);
+  --color-stone: var(--stone);
+  --color-line: var(--line);
+  --color-hl: var(--hl);
+  --color-hdr: var(--hdr);
+  --color-dl: var(--dl);
+  --color-ok: var(--ok);
+  --color-okbg: var(--okbg);
+  --color-warn: var(--warn);
+  --color-warnbg: var(--warnbg);
+  --color-off: var(--off);
+  --color-offbg: var(--offbg);
+
+  --color-background: var(--white);
+  --color-foreground: var(--ink);
+  --color-card: var(--white);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--white);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--white);
+  --color-secondary: var(--sand);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--sand);
+  --color-muted-foreground: var(--mute);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--accent);
+  --color-destructive: #b3261e;
+  --color-destructive-foreground: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--ink);
+    background-color: var(--white);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Animations */
+@keyframes kb {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes ping-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scd {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-kb {
+  animation: kb 18s ease-out forwards;
+}
+
+.animate-kb-fast {
+  animation: kb 14s ease-out forwards;
+}
+
+.animate-ping-ring {
+  animation: ping-ring 2.4s var(--ease) infinite;
+}
+
+.animate-pop {
+  animation: pop 0.3s var(--ease) both;
+}
+
+.animate-fade {
+  animation: fade 0.3s ease both;
+}
+
+.animate-up {
+  animation: up 0.35s var(--ease) both;
+}
+
+.animate-card-in {
+  animation: cardIn 0.6s var(--ease) both;
+}
+
+.animate-scd {
+  animation: scd 1.8s var(--ease) infinite;
+}
+
+/* Reveal transitions */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+}
+
+.reveal.is {
+  opacity: 1;
+  transform: none;
+}
+
+/* Riyadh vector map pins & controls (Cartesian LTR layer) */
+.rmap-pin-site::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin: -10px 0 0 -7px;
+  border: 7px solid transparent;
+  border-top-color: #ffffff;
+}
+
+/* Masterplan building hover styles */
+.mplan-building {
+  cursor: pointer;
+  outline: 0;
+}
+.mplan-building .bf {
+  fill: var(--stone);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transition: fill 0.3s, transform 0.4s var(--ease);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mplan-building:hover .bf,
+.mplan-building:focus-visible .bf,
+.mplan-building.on .bf {
+  fill: var(--accent);
+}
+.mplan-building:hover text,
+.mplan-building:focus-visible text,
+.mplan-building.on text {
+  fill: #ffffff;
+}
+.mplan-building text {
+  transition: fill 0.3s;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+

@@ -1,0 +1,756 @@
+{
+  "Metadata": {
+    "siteName": "يُمن للاستثمار",
+    "homeTitle": "يُمن للاستثمار | منازل تصنعها التفاصيل لتدوم",
+    "homeDesc": "يُمن للاستثمار مطوّر عقاري متكامل في الرياض. استكشف مشاريعنا واعثر على الوحدة التي تناسب حياتك.",
+    "projectsTitle": "مشاريعنا | يُمن للاستثمار",
+    "projectsDesc": "كل ما تطوّره وتسوّقه يُمن في مكان واحد.",
+    "unitsTitle": "ابحث عن وحدتك | يُمن للاستثمار",
+    "unitsDesc": "شقق سكنية في أفضل أحياء الرياض بتوفّر محدّث وخطط سداد واضحة.",
+    "saleelTitle": "سليل التعاون | يُمن للاستثمار",
+    "saleelDesc": "شقق فاخرة في حي التعاون بالرياض. في سليل، كل تفصيلة صُممت لتعكس ذوقك وتسهّل حياتك.",
+    "unitTitleTemplate": "{unitName} — {projectName} | يُمن للاستثمار",
+    "contactTitle": "تواصل معنا | يُمن للاستثمار",
+    "contactDesc": "لكل بداية، حديث. تواصل مع يُمن للاستفسار عن المشاريع، أو مناقشة شراكة، أو طلب زيارة.",
+    "partnershipTitle": "كن شريكاً مع يُمن | يُمن للاستثمار",
+    "partnershipDesc": "لنبنِ القيمة معًا. نبحث عن شركاء يشاركوننا النظرة الطويلة للقيمة والحرص على الجودة."
+  },
+  "Ribbon": {
+    "prototypeNotice": "نموذج أولي. محتوى «سليل» من بروشور المشروع، أما الأسعار والتوفر وأرقام الوحدات وبيانات المشاريع الأخرى فهي بيانات تجريبية."
+  },
+  "Header": {
+    "brandAlt": "يُمن للاستثمار",
+    "navLabel": "القائمة الرئيسية",
+    "home": "الرئيسية",
+    "projects": "المشاريع",
+    "allProjects": "جميع المشاريع",
+    "residential": "سكني",
+    "commercial": "تجاري",
+    "hospitality": "ضيافة",
+    "mixed": "متعدد الاستخدام",
+    "units": "الوحدات",
+    "partnerWithUs": "كن شريكاً",
+    "aboutYumn": "عن يُمن",
+    "news": "الاخبار",
+    "contact": "تواصل معنا",
+    "registerInterest": "سجل اهتمامك",
+    "signIn": "تسجيل دخول",
+    "myAccount": "حسابي",
+    "switchLang": "EN",
+    "switchLangAria": "Switch to English",
+    "menuAria": "القائمة"
+  },
+  "Footer": {
+    "description": "مطوّر عقاري متكامل يحوّل الأراضي إلى منتجات عقارية مدروسة وذات جدوى عالية.",
+    "tagline": "صُنّاع القيمة — رؤية واضحة وأثر مستدام.",
+    "exploreHeading": "اكتشف يُمن",
+    "companyHeading": "نبني معًا",
+    "contactHeading": "لنبقَ على تواصل",
+    "projects": "مشاريعنا",
+    "units": "الوحدات",
+    "contact": "تواصل معنا",
+    "aboutYumn": "عن يُمن",
+    "news": "الأخبار والرؤى",
+    "careers": "الوظائف",
+    "partnerWithUs": "كن شريكًا",
+    "registerInterest": "سجّل اهتمامك",
+    "requestVisit": "اطلب زيارة",
+    "followYumn": "تابع جديد يُمن",
+    "phone": "+966 50 609 3838",
+    "officePhone": "+966 11 200 0000",
+    "email": "info@yumn.sa",
+    "address": "طريق سعود بن فيصل الفرعي، حي الصحافة، الرياض 13321، المملكة العربية السعودية",
+    "copyright": "جميع الحقوق محفوظة © يمن 2026 .",
+    "prototypeCredit": "نموذج أولي من Dread Agency. غير مرتبط بالمخزون الفعلي.",
+    "legal": {
+      "privacy": "سياسة الخصوصية",
+      "terms": "الشروط والأحكام",
+      "cookies": "سياسة ملفات الارتباط",
+      "licenses": "التراخيص"
+    }
+  },
+  "Newsletter": {
+    "heading": "النشرة البريدية",
+    "description": "أحدث المشاريع والتوفّر وأخبار يُمن تصلك على بريدك.",
+    "emailPlaceholder": "name@email.com",
+    "emailAria": "البريد الإلكتروني",
+    "subscribe": "اشترك",
+    "success": "تم الاشتراك. شكراً لك (نموذج تجريبي)."
+  },
+  "Contact": {
+    "title": "تواصل مع يُمن",
+    "phone": "الهاتف",
+    "whatsapp": "واتساب",
+    "email": "البريد",
+    "addressLabel": "العنوان",
+    "addressValue": "طريق سعود بن فيصل الفرعي، حي الصحافة، الرياض 13321",
+    "registerInterest": "سجّل اهتمامك"
+  },
+  "ContactPage": {
+    "breadcrumbHome": "الرئيسية",
+    "breadcrumbCurrent": "تواصل معنا",
+    "breadcrumbAria": "مسار التنقل",
+    "heroTitle": "لكل بداية، حديث.",
+    "heroSubtitle": "نتطلّع لسماعك، والتعرّف على ما تطمح إليه.",
+    "mapAlt": "خريطة مواقع ومشاريع يُمن للاستثمار في الرياض",
+    "infoTitle": "يسعدنا تواصلك.",
+    "infoSubtitle": "للاستفسار عن المشاريع، أو مناقشة شراكة، أو معرفة المزيد عن يُمن.",
+    "callUsLabel": "اتصل بنا",
+    "callUsValue": "+966 11 200 0000",
+    "emailUsLabel": "راسلنا",
+    "emailUsValue": "info@yumn.sa",
+    "locationLabel": "موقعنا",
+    "locationValue": "الرياض، المملكة العربية السعودية",
+    "visitCardTitle": "ترغب بزيارة مشروع؟",
+    "visitCardLine1": "اختر المشروع والموعد المناسب،",
+    "visitCardLine2": "وسنرتب الزيارة معك.",
+    "visitCardCta": "ارسال الطلب",
+    "formIntro": "يسعدنا أن نتعرّف على تطلعاتك ونساعدك في الخطوة القادمة.",
+    "fullNameLabel": "الاسم الكامل",
+    "fullNamePlaceholder": "اسمك الكامل",
+    "mobileLabel": "رقم الجوال",
+    "mobilePlaceholder": "+966 5X XXX XXXX",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "name@example.com",
+    "messageLabel": "رسالتك",
+    "messagePlaceholder": "كيف يمكننا مساعدتك؟",
+    "privacyPrefix": "اطّلعت على ",
+    "privacyLink": "سياسة الخصوصية",
+    "privacySuffix": " وأوافق على تجربة النموذج.",
+    "submitCta": "ارسال الطلب",
+    "submitSuccess": "شكراً {name}، تم استلام رسالتك بنجاح (نموذج تجريبي). سيتواصل معك فريق يُمن قريباً.",
+    "privacyToast": "سياسة الخصوصية: البيانات المدخلة في هذا النموذج تجريبية ولا تُرسل إلى أي جهة."
+  },
+  "PartnershipPage": {
+    "breadcrumbHome": "الرئيسية",
+    "breadcrumbCurrent": "كن شريكاً مع يُمن",
+    "breadcrumbAria": "مسار التنقل",
+    "heroTitle": "لنبنِ القيمة معًا",
+    "heroSubtitle": "نبحث عن شركاء يشاركوننا النظرة الطويلة للقيمة والحرص على الجودة.",
+    "heroImageAlt": "اجتماع شركاء وقيادات يُمن للاستثمار",
+    "tracksEyebrow": "آفاق التعاون",
+    "tracksTitle": "اختر المسار الأقرب إليك",
+    "trackCta": "ابدأ طلب الشراكة",
+    "tracks": {
+      "investment": {
+        "number": "01",
+        "title": "شراكات استثمارية",
+        "description": "لأصحاب الرؤى والطموحات طويلة الأمد."
+      },
+      "landowner": {
+        "number": "02",
+        "title": "مُلّاك الأراضي",
+        "description": "لنستكشف معًا إمكانات المكان وتطويره."
+      },
+      "developer": {
+        "number": "03",
+        "title": "شركاء التطوير",
+        "description": "خبرات متكاملة من الفكرة إلى التنفيذ."
+      }
+    },
+    "formEyebrow": "لنبدأ الحوار",
+    "formTitleLine1": "فرصتك القادمة،",
+    "formTitleLine2": "قد تبدأ بشراكة.",
+    "formSubtitle": "شاركنا تطلعاتك ومجال اهتمامك.",
+    "formIntro": "يسعدنا أن نتعرّف على تطلعاتك ونساعدك في الخطوة القادمة.",
+    "fullNameLabel": "الاسم الكامل",
+    "fullNamePlaceholder": "اسمك الكامل",
+    "mobileLabel": "رقم الجوال",
+    "mobilePlaceholder": "+966 5X XXX XXXX",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "name@example.com",
+    "trackLabel": "مسار الشراكة",
+    "trackPlaceholder": "اختر المسار",
+    "messageLabel": "نبذة عن الفرصة",
+    "messagePlaceholder": "كيف يمكننا مساعدتك؟",
+    "privacyPrefix": "اطّلعت على ",
+    "privacyLink": "سياسة الخصوصية",
+    "privacySuffix": " وأوافق على تجربة النموذج.",
+    "submitCta": "ارسال الطلب",
+    "submitSuccess": "شكراً {name}، تم استلام طلب الشراكة بنجاح (نموذج تجريبي). سيتواصل معك فريق التطوير والاستثمار قريباً.",
+    "privacyToast": "سياسة الخصوصية: البيانات المدخلة في هذا النموذج تجريبية ولا تُرسل إلى أي جهة.",
+    "pillarsEyebrow": "لماذا الشراكة مع يُمن",
+    "pillarsTitle": "شراكات واضحة، وأدوار محددة، ونتائج تدوم",
+    "pillars": {
+      "expertise": {
+        "number": "01",
+        "title": "خبرة متكاملة",
+        "description": "استثمار وتطوير واستشارات تحت سقف واحد."
+      },
+      "transparency": {
+        "number": "02",
+        "title": "شفافية",
+        "description": "تقارير ومراحل واضحة منذ اليوم الأول."
+      },
+      "longTerm": {
+        "number": "03",
+        "title": "نظرة طويلة",
+        "description": "قرارات تخدم قيمة المشروع لسنوات."
+      }
+    }
+  },
+  "Share": {
+    "title": "شارك الوحدة",
+    "copyLink": "نسخ الرابط",
+    "whatsapp": "WhatsApp",
+    "x": "X",
+    "telegram": "Telegram",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "placeholderNote": "الرابط تجريبي إلى أن يُنشر الموقع."
+  },
+  "Auth": {
+    "signInTitle": "تسجيل الدخول",
+    "signInSubtitle": "ادخل برقم جوالك لمتابعة حجوزاتك ووحداتك المحفوظة.",
+    "mobileLabel": "رقم الجوال",
+    "mobilePlaceholder": "05XXXXXXXX",
+    "sendCode": "إرسال رمز التحقق",
+    "nafathNote": "في الموقع الفعلي يمكن إضافة الدخول عبر نفاذ.",
+    "otpTitle": "رمز التحقق",
+    "otpSubtitle": "أدخل الرمز المرسل إلى جوالك. في هذا النموذج أي 4 أرقام مقبولة.",
+    "verify": "تحقق",
+    "accountTitle": "حسابي",
+    "mobileDisplayLabel": "رقم الجوال",
+    "myBookings": "حجوزاتي",
+    "noBookings": "لا توجد حجوزات بعد.",
+    "savedUnits": "الوحدات المحفوظة",
+    "noSavedUnits": "لم تحفظ أي وحدة بعد.",
+    "reservedTag": "محجوزة",
+    "signOut": "تسجيل الخروج"
+  },
+  "Booking": {
+    "visitTitle": "احجز زيارة",
+    "visitSuccess": "تم استلام طلبك (تجريبي). سيتواصل معك مستشار المبيعات لتأكيد الموعد.",
+    "close": "إغلاق",
+    "unitLabel": "الوحدة",
+    "detailsLabel": "التفاصيل",
+    "priceLabel": "السعر",
+    "bookUnitTitle": "حجز الوحدة",
+    "fullNameLabel": "الاسم الكامل",
+    "mobileLabel": "رقم الجوال",
+    "mobilePlaceholder": "05XXXXXXXX",
+    "sendRequest": "إرسال الطلب",
+    "continue": "متابعة",
+    "otpInstruction": "أدخل رمز التحقق المرسل إلى جوالك. في هذا النموذج أي 4 أرقام مقبولة.",
+    "verify": "تحقق",
+    "bookingFeeLabel": "رسوم الحجز",
+    "bookingFeePlaceholder": "[تحدده يُمن]",
+    "holdPeriodLabel": "مدة حجز الوحدة",
+    "holdPeriodPlaceholder": "[تحددها يُمن]",
+    "acceptTerms": "أوافق على شروط الحجز وسياسة الاسترداد.",
+    "payDemo": "ادفع رسوم الحجز (تجريبي)",
+    "noRealPayment": "لا تتم أي عملية دفع حقيقية في هذا النموذج.",
+    "successHeading": "تم حجز الوحدة",
+    "bookingRefLabel": "رقم الحجز",
+    "advisorFollowup": "سيتواصل معك مستشار المبيعات لإتمام العقد والدفع."
+  },
+  "Registration": {
+    "title": "سجّل اهتمامك",
+    "brochureIntro": "اترك بياناتك وسنرسل لك البروشور عبر واتساب والبريد.",
+    "fullNameLabel": "الاسم الكامل",
+    "mobileLabel": "رقم الجوال",
+    "mobilePlaceholder": "05XXXXXXXX",
+    "projectLabel": "المشروع",
+    "anyProject": "أي مشروع",
+    "interestLabel": "أرغب في",
+    "interests": {
+      "visit": "حجز زيارة",
+      "call": "اتصال من مستشار المبيعات",
+      "brochure": "استلام البروشور والأسعار",
+      "tour": "حجز جولة 360°"
+    },
+    "consent": "أوافق على تواصل يُمن معي، وقد اطلعت على سياسة الخصوصية.",
+    "sendRequest": "إرسال الطلب",
+    "successDefault": "شكراً {name}. هذا نموذج تجريبي ولم يُرسل الطلب إلى أي جهة.",
+    "successBrochure": "شكراً {name}. في الموقع الفعلي يبدأ تحميل البروشور الآن ويُرسل رابطه إلى جوالك. هذا نموذج تجريبي ولم يُرسل الطلب إلى أي جهة."
+  },
+  "Validation": {
+    "fullNameRequired": "أدخل الاسم الكامل.",
+    "mobileInvalid": "أدخل رقم جوال سعودي صحيح.",
+    "otpInvalid": "أدخل 4 أرقام.",
+    "consentRequired": "الموافقة مطلوبة للمتابعة.",
+    "termsRequired": "يجب الموافقة على الشروط.",
+    "emailInvalid": "أدخل بريداً إلكترونياً صحيحاً.",
+    "messageRequired": "أدخل رسالتك (10 أحرف على الأقل).",
+    "trackRequired": "اختر مسار الشراكة."
+  },
+  "Home": {
+    "hero": {
+      "kicker": "صُنّاع القيمة",
+      "title": "منازل تصنعها التفاصيل لتدوم",
+      "subtitle": "يُمن للاستثمار مطوّر عقاري متكامل في الرياض. استكشف مشاريعنا واعثر على الوحدة التي تناسب حياتك.",
+      "exploreProjects": "استكشف المشاريع",
+      "findUnit": "ابحث عن وحدة"
+    },
+    "quickSearch": {
+      "category": "الفئة",
+      "allCategories": "جميع الفئات",
+      "district": "الحي",
+      "allDistricts": "جميع الأحياء",
+      "bedrooms": "غرف النوم",
+      "anyBedrooms": "الكل",
+      "showUnits": "عرض الوحدات"
+    },
+    "featured": {
+      "kicker": "مشروع مميز · متاح للبيع",
+      "title": "سليل التعاون",
+      "subtitle": "شقق فاخرة في حي التعاون بالرياض.",
+      "discoverProject": "اكتشف المشروع",
+      "projectUnits": "وحدات المشروع"
+    },
+    "categories": {
+      "kicker": "تصفّح حسب الفئة",
+      "title": "مطوّر واحد وأربعة أنماط من الأماكن",
+      "projectsCount": "{count} مشاريع"
+    },
+    "stats": {
+      "sqmDeveloped": "م² مطوّرة",
+      "projects": "مشروعاً",
+      "units": "وحدة سكنية وفندقية",
+      "entities": "كيانات تشغيلية متخصصة"
+    },
+    "founder": {
+      "kicker": "كلمة المؤسس",
+      "quote": "نحن لا نستثمر في المشاريع فحسب، بل في الفكرة التي وراءها. نبحث عن القيمة الخفية خلف كل أصل، ونحوّلها إلى قصة نجاح تُروى.",
+      "name": "م. سعد بن عبدالعزيز المشعل",
+      "role": "الرئيس التنفيذي"
+    },
+    "partners": {
+      "kicker": "شركاء نجاحنا",
+      "title": "شراكات تُبنى على الوضوح والثقة",
+      "description": "في يُمن، نؤمن بأن الشراكات الناجحة تُبنى على الوضوح، والثقة، واتساق الرؤية. ونسعى إلى بناء تحالفات استراتيجية مع شركاء يشاركوننا الطموح، لتحقيق قيمة مستدامة وأثر طويل الأمد."
+    },
+    "nextStep": {
+      "kicker": "خطوتك التالية",
+      "title": "اجعل يُمن عنوانك القادم",
+      "subtitle": "احجز زيارة، تحدّث مع مستشار المبيعات، أو احجز وحدتك إلكترونياً في خطوات قليلة.",
+      "registerInterest": "سجّل اهتمامك",
+      "browseUnits": "تصفّح الوحدات"
+    }
+  },
+  "Listings": {
+    "banners": {
+      "all": {
+        "kicker": "القائمة",
+        "projectsTitle": "مشاريعنا",
+        "unitsTitle": "ابحث عن وحدتك",
+        "description": "كل ما تطوّره وتسوّقه يُمن في مكان واحد."
+      },
+      "residential": {
+        "kicker": "سكني",
+        "projectsTitle": "المشاريع السكنية",
+        "unitsTitle": "منازل للبيع",
+        "description": "شقق سكنية في أفضل أحياء الرياض بتوفّر محدّث وخطط سداد واضحة."
+      },
+      "commercial": {
+        "kicker": "تجاري",
+        "projectsTitle": "المشاريع التجارية",
+        "unitsTitle": "مكاتب ومساحات تجارية",
+        "description": "مبانٍ مكتبية ومساحات تجارية بتصميم يعكس هوية الأعمال."
+      },
+      "hospitality": {
+        "kicker": "ضيافة",
+        "projectsTitle": "مشاريع الضيافة",
+        "unitsTitle": "وحدات الضيافة",
+        "description": "وجهات ضيافة تجمع الراحة والخصوصية وحسن الاستقبال."
+      },
+      "mixed": {
+        "kicker": "متعدد الاستخدام",
+        "projectsTitle": "مشاريع متعددة الاستخدام",
+        "unitsTitle": "وحدات في مشاريع متعددة الاستخدام",
+        "description": "سكن وأعمال وترفيه في عنوان واحد."
+      }
+    },
+    "scope": {
+      "ariaLabel": "تصفح",
+      "projects": "المشاريع",
+      "units": "الوحدات"
+    },
+    "categoriesAria": "الفئة",
+    "filters": {
+      "search": "بحث",
+      "searchPlaceholder": "اسم المشروع، الحي أو رقم الوحدة...",
+      "city": "المدينة",
+      "allCities": "جميع المدن",
+      "district": "الحي",
+      "allDistricts": "جميع الأحياء",
+      "project": "المشروع",
+      "allProjects": "جميع المشاريع",
+      "projectType": "نوع المشروع",
+      "allTypes": "جميع الأنواع",
+      "unitType": "نوع الوحدة",
+      "allUnitTypes": "جميع الأنواع",
+      "status": "الحالة",
+      "anyStatus": "جميع الحالات",
+      "delivery": "التسليم",
+      "anyDelivery": "أي حالة تسليم",
+      "bedrooms": "غرف النوم",
+      "anyBedrooms": "الكل",
+      "priceRangeUnits": "نطاق السعر",
+      "priceRangeProjects": "نطاق سعر البداية",
+      "anyPrice": "أي سعر",
+      "minPriceAria": "أقل سعر",
+      "maxPriceAria": "أعلى سعر",
+      "minArea": "أقل مساحة",
+      "anyArea": "أي مساحة",
+      "hasAvailableOnly": "المشاريع ذات الوحدات المتاحة فقط",
+      "resetAll": "مسح الكل"
+    },
+    "chips": {
+      "activeFilters": "عوامل التصفية"
+    },
+    "results": {
+      "projectSingular": "مشروع",
+      "projectPlural": "مشروع",
+      "unitSingular": "وحدة",
+      "unitPlural": "وحدة",
+      "sortLabel": "ترتيب",
+      "sortOptions": {
+        "rec": "المتاح أولاً",
+        "low": "السعر: من الأقل",
+        "high": "السعر: من الأعلى",
+        "avail": "الأكثر توفراً",
+        "new": "الأحدث"
+      },
+      "viewAria": "طريقة العرض",
+      "viewList": "قائمة",
+      "viewGrid": "شبكة",
+      "viewMap": "خريطة",
+      "emptyTitle": "لا توجد نتائج مطابقة",
+      "emptyDesc": "أزل أحد عوامل التصفية، أو اترك بياناتك ليتواصل معك مستشار المبيعات.",
+      "resetFilters": "مسح التصفية",
+      "registerInterest": "سجّل اهتمامك",
+      "helpText": "لم تجد ما يناسبك؟ مستشار المبيعات يختار لك الأنسب.",
+      "bookVisit": "احجز زيارة",
+      "whatsapp": "واتساب"
+    },
+    "map": {
+      "allProjectsOnMap": "كل المشاريع على الخريطة",
+      "hint": "اسحب الخريطة وكبّرها. مواقع المشاريع تقريبية.",
+      "credit": "Street data © OpenStreetMap contributors",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "unitsCountLabel": "{count} وحدة"
+    },
+    "card": {
+      "availableOf": "متاحة من",
+      "unitsWord": "وحدة",
+      "from": "يبدأ من",
+      "sample": "تجريبي",
+      "discoverProject": "اكتشف المشروع",
+      "viewUnit": "عرض الوحدة",
+      "bookUnit": "احجز الوحدة",
+      "save": "حفظ",
+      "share": "مشاركة"
+    }
+  },
+  "Saleel": {
+    "hero": {
+      "kicker": "حي التعاون، الرياض",
+      "title": "سليل التعاون",
+      "viewAvailableUnits": "عرض الوحدات المتاحة",
+      "bookVisit": "احجز زيارة",
+      "downloadBrochure": "حمّل البروشور"
+    },
+    "kinfo": {
+      "startingFrom": "يبدأ السعر من",
+      "bedrooms": "غرف النوم",
+      "areas": "المساحات",
+      "availableUnits": "الوحدات المتاحة",
+      "delivery": "التسليم",
+      "location": "الموقع",
+      "locationValue": "حي التعاون، الرياض"
+    },
+    "subnav": {
+      "allProjects": "جميع المشاريع",
+      "overview": "نظرة عامة",
+      "location": "الموقع",
+      "availability": "التوفّر",
+      "design": "التصميم",
+      "masterplan": "المخطط العام",
+      "amenities": "المرافق",
+      "tour360": "احجز جولة 360°",
+      "units": "الوحدات",
+      "floorPlan": "المخطط",
+      "register": "سجّل اهتمامك"
+    },
+    "availability": {
+      "kicker": "التوفّر",
+      "title": "الوحدات المتاحة في المشروع",
+      "viewAllUnits": "عرض كل الوحدات",
+      "bookVisit": "احجز زيارة",
+      "soldAndReserved": "مباع ومحجوز",
+      "totalUnits": "عدد الوحدات",
+      "available": "الوحدات المتاحة",
+      "reserved": "الوحدات المحجوزة",
+      "sold": "الوحدات المباعة",
+      "constructionProgress": "نسبة الإنجاز"
+    },
+    "about": {
+      "kicker": "اكتشف سليل",
+      "title": "عِش رفاهية حياتك الجديدة",
+      "description": "في سليل، كل تفصيلة صُممت لتعكس ذوقك وتسهّل حياتك. بيئة هادئة، مجتمع متواصل، ومساحات تمنحك انتماءً وفخراً. تصميم مبتكر، جودة تدوم، وخدمات ذكية."
+    },
+    "location": {
+      "kicker": "الموقع",
+      "title": "موقع استثنائي لأسلوب حياة متكامل",
+      "minSingular": "دقيقة",
+      "minPlural": "دقائق"
+    },
+    "design": {
+      "kicker": "التصميم",
+      "title": "تصميم يلامس ذوقك ويرتقي بالتفاصيل"
+    },
+    "masterplan": {
+      "kicker": "المخطط العام",
+      "title": "المخطط العام للمشروع",
+      "enlargeAria": "تكبير",
+      "mainStreet": "شارع رئيسي",
+      "residentsParking": "مواقف السكان",
+      "landscapedCourt": "الفناء الأخضر",
+      "rooftopGardenPool": "حديقة ومسبح السطح",
+      "mainEntrance": "المدخل الرئيسي",
+      "buildingA": "المبنى A",
+      "buildingB": "المبنى B"
+    },
+    "amenities": {
+      "kicker": "المرافق",
+      "title": "رفاهية تمتد من بابك إلى السماء"
+    },
+    "tour360": {
+      "kicker": "360°",
+      "title": "احجز جولة 360°",
+      "cta": "احجز جولة 360°"
+    },
+    "unitsSection": {
+      "kicker": "وحدات المشروع",
+      "title": "اختر وحدتك",
+      "buildingAria": "المبنى",
+      "allBuildings": "كل المباني",
+      "buildingA": "المبنى A",
+      "buildingB": "المبنى B",
+      "bedroomsAria": "غرف النوم",
+      "allBedrooms": "كل الغرف",
+      "twoBedrooms": "غرفتان",
+      "threeBedrooms": "3 غرف",
+      "fourBedrooms": "4 غرف",
+      "floorAria": "الدور",
+      "allFloors": "كل الأدوار",
+      "statusAria": "الحالة",
+      "anyStatus": "كل الحالات",
+      "listAria": "قائمة",
+      "gridAria": "شبكة",
+      "countNote": "{count} وحدة · الأسعار والتوفر بيانات تجريبية",
+      "emptyTitle": "لا توجد وحدات مطابقة",
+      "resetFilters": "مسح التصفية"
+    },
+    "floorPlan": {
+      "kicker": "المخطط · الدور الأرضي",
+      "title": "نموذج A/1 · غرفتا نوم",
+      "spaceCol": "المساحة",
+      "dimensionsCol": "الأبعاد (م)",
+      "areaNote": "أبعاد الغرف من بروشور المشروع. صافي مساحة الغرف نحو 83 م² محسوبة من هذه الأبعاد؛ يُرجى تأكيد المساحة الرسمية للوحدة مع فريق المبيعات.",
+      "seeUnitsCta": "عرض وحدات A/1"
+    },
+    "ctaBand": {
+      "downloadBrochureTitle": "حمّل البروشور",
+      "downloadBrochureDesc": "المخططات والتشطيبات والموقع في ملف واحد",
+      "bookVisitTitle": "احجز زيارة للمشروع",
+      "bookVisitDesc": "شاهد المشروع مع مستشار المبيعات",
+      "tour360Title": "احجز جولة 360°",
+      "tour360Desc": "جولة افتراضية مع مستشار المبيعات",
+      "callbackTitle": "اطلب اتصالاً",
+      "callbackDesc": "يتصل بك المستشار في الوقت المناسب لك"
+    },
+    "register": {
+      "kicker": "ابدأ رحلتك مع سليل اليوم",
+      "title": "ليصبح الحلم عنوانك الجديد",
+      "description": "اترك بياناتك وسيتواصل معك مستشار المبيعات."
+    }
+  },
+  "UnitDetail": {
+    "breadcrumbsProjects": "المشاريع",
+    "bedrooms": "غرف النوم",
+    "bathrooms": "دورات المياه",
+    "area": "المساحة",
+    "floor": "الدور",
+    "building": "المبنى",
+    "model": "النموذج",
+    "status": "الحالة",
+    "delivery": "التسليم",
+    "sample": "تجريبي",
+    "bookUnit": "احجز الوحدة",
+    "bookVisit": "احجز زيارة",
+    "saveUnit": "حفظ الوحدة",
+    "saved": "محفوظة",
+    "book360Tour": "احجز جولة 360°",
+    "whatsapp": "واتساب",
+    "whatsappInquiryPrefix": "أرغب في الاستفسار عن ",
+    "shareUnit": "شارك الوحدة",
+    "bookingFee": "رسوم الحجز",
+    "bookingFeeValue": "[تحدده يُمن]",
+    "paymentPlan": "خطة السداد",
+    "paymentPlanValue": "[تُضاف لاحقاً]",
+    "advertLicence": "رقم ترخيص الإعلان",
+    "advertLicenceValue": "[يُضاف لاحقاً]",
+    "unitPlanKicker": "مخطط الوحدة",
+    "typeLabel": "نموذج {model}",
+    "floorPlanTitle": "المخطط",
+    "spaceCol": "المساحة",
+    "dimensionsCol": "الأبعاد (م)",
+    "examplePlanNote": "المخطط المعروض هو نموذج A/1 كمثال. مخطط هذا النموذج يُضاف عند توفره.",
+    "similarKicker": "وحدات مشابهة",
+    "similarTitle": "قد تعجبك أيضاً"
+  },
+  "Chat": {
+    "bubbleAria": "المحادثة",
+    "panelAria": "المحادثة",
+    "title": "مساعد يُمن",
+    "subtitle": "المبيعات والحجوزات وخدمات ما بعد البيع",
+    "closeAria": "إغلاق",
+    "inputPlaceholder": "اكتب رسالتك...",
+    "sendAria": "إرسال",
+    "welcome": "مرحباً بك في يُمن. كيف أساعدك اليوم؟",
+    "whatCanIHelp": "بماذا أساعدك؟",
+    "notUnderstood": "لم أفهم طلبك تماماً. اختر من القائمة:",
+    "mainMenu": "القائمة الرئيسية",
+    "menu": {
+      "find": "ابحث عن وحدة",
+      "visit": "احجز زيارة",
+      "status": "حالة حجزي",
+      "finance": "خطط السداد والتمويل",
+      "maint": "طلب صيانة",
+      "handover": "الاستلام والوثائق",
+      "broker": "أنا وسيط عقاري",
+      "human": "تحدث مع مستشار"
+    },
+    "findAsk": "كم عدد غرف النوم التي تبحث عنها؟",
+    "findFound": "وجدت {count} وحدة متاحة وعرضتها لك في صفحة الوحدات.",
+    "anyBedrooms": "أي عدد",
+    "visitOpening": "سأفتح لك نموذج حجز الزيارة.",
+    "statusSignInPrompt": "سجّل الدخول برقم جوالك لعرض حجوزاتك.",
+    "signIn": "تسجيل الدخول",
+    "statusBookingsFound": "لديك {count} حجز: ",
+    "statusBookingsTail": "الحالة: محجوزة بانتظار إتمام العقد مع المستشار.",
+    "statusNoBookings": "لا توجد حجوزات على حسابك.",
+    "statusAfterSignIn": "بعد تسجيل الدخول اسألني عن حالة حجزك.",
+    "financeReply": "يمكن الشراء نقداً أو عبر التمويل العقاري من الجهات المعتمدة. تفاصيل خطة السداد لكل مشروع يؤكدها مستشار المبيعات.",
+    "requestCall": "اتصال من مستشار",
+    "maintAskType": "ما نوع المشكلة؟",
+    "maintTypes": {
+      "plumb": "سباكة",
+      "elec": "كهرباء",
+      "ac": "تكييف",
+      "fin": "تشطيبات",
+      "other": "أخرى"
+    },
+    "maintAskUnit": "اكتب رقم وحدتك (مثال: S-001).",
+    "maintAskDesc": "صف المشكلة باختصار.",
+    "maintLogged": "تم تسجيل طلب الصيانة برقم {ref}. النوع: {type}، الوحدة: {unit}. هذا نموذج تجريبي ولم يُرسل الطلب فعلياً.",
+    "handoverReply": "عند الاستلام تحصل على محضر الاستلام، الضمانات، وأدلة التشغيل. يمكنك طلب نسخة من وثائقك أو حجز موعد استلام عبر مستشارك.",
+    "talkToAdvisor": "تحدث مع مستشار",
+    "brokerReply": "يسعدنا التعاون مع الوسطاء المرخّصين. جهّز رقم رخصة فال وسنفتح لك نموذج التسجيل قريباً.",
+    "humanReply": "يمكنك التواصل مباشرة: ",
+    "whatsapp": "واتساب",
+    "callUs": "اتصل بنا",
+    "railAria": "إجراءات المشروع",
+    "railBrochure": "البروشور",
+    "railAvailableUnits": "الوحدات المتاحة",
+    "railGetInTouch": "تواصل معنا",
+    "callAria": "اتصل"
+  },
+  "Common": {
+    "categories": {
+      "all": "الكل",
+      "residential": "سكني",
+      "commercial": "تجاري",
+      "hospitality": "ضيافة",
+      "mixed": "متعدد الاستخدام"
+    },
+    "cities": {
+      "riyadh": "الرياض"
+    },
+    "districts": {
+      "taawun": "التعاون",
+      "narjis": "النرجس",
+      "malqa": "الملقا",
+      "izdihar": "الازدهار",
+      "qurtubah": "قرطبة",
+      "sahafah": "الصحافة",
+      "yarmuk": "اليرموك"
+    },
+    "projectStatuses": {
+      "selling": "متاح للبيع",
+      "soon": "قريباً",
+      "soldout": "مباع بالكامل",
+      "delivered": "مكتمل"
+    },
+    "unitStatuses": {
+      "available": "متاحة",
+      "reserved": "محجوزة",
+      "sold": "مباعة"
+    },
+    "unitTypes": {
+      "apartment": "شقة",
+      "serviced": "شقة مخدومة",
+      "office": "مكتب"
+    },
+    "projectTypes": {
+      "apartment": "شقق",
+      "mixed": "متعدد الاستخدام",
+      "office": "مكاتب",
+      "hospitality": "ضيافة"
+    },
+    "deliveryStatuses": {
+      "ready": "جاهز",
+      "construction": "تحت الإنشاء",
+      "offplan": "على الخارطة"
+    },
+    "floors": {
+      "0": "الأرضي",
+      "1": "الأول",
+      "2": "الثاني",
+      "3": "الثالث",
+      "0Full": "الدور الأرضي",
+      "1Full": "الدور الأول",
+      "2Full": "الدور الثاني",
+      "3Full": "الدور الثالث"
+    },
+    "units": {
+      "sqm": "م²",
+      "bed": "غرف",
+      "floorPrefix": "الدور ",
+      "buildingPrefix": "المبنى ",
+      "typePrefix": "نموذج ",
+      "currencyName": "ريال سعودي",
+      "currencyCode": "SAR"
+    },
+    "toasts": {
+      "linkCopied": "تم نسخ الرابط",
+      "unitSaved": "تم حفظ الوحدة",
+      "unitRemoved": "أُزيلت من المحفوظات",
+      "signedIn": "تم تسجيل الدخول",
+      "signedOut": "تم تسجيل الخروج",
+      "accountSoon": "رابط الحساب يُضاف عند توفره.",
+      "nextStageSoon": "هذه الصفحة ضمن المرحلة التالية من النموذج."
+    },
+    "aria": {
+      "close": "إغلاق",
+      "previous": "السابق",
+      "next": "التالي",
+      "lightbox": "معرض الصور"
+    },
+    "errors": {
+      "errorKicker": "حدث خطأ غير متوقع",
+      "errorTitle": "تعذّر تحميل هذه الصفحة",
+      "errorDescription": "يرجى المحاولة مرة أخرى أو العودة إلى الصفحة الرئيسية.",
+      "retry": "إعادة المحاولة",
+      "notFoundKicker": "404",
+      "notFoundTitle": "الصفحة غير موجودة",
+      "notFoundDescription": "لم نتمكن من العثور على الصفحة التي تبحث عنها. ربما تغيّر الرابط أو تم حذفه.",
+      "backHome": "العودة إلى الرئيسية",
+      "browseProjects": "استكشف المشاريع"
+    }
+  }
+}
+

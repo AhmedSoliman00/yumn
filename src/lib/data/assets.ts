@@ -1,0 +1,64 @@
+export type AssetKey =
+  | "ext_day" |
+  "ext_wide" |
+  "ext_dusk" |
+  "ext_night" |
+  "dining" |
+  "living" |
+  "living2" |
+  "bed" |
+  "bath" |
+  "roof" |
+  "roof2" |
+  "wardrobe" |
+  "bed2" |
+  "gym" |
+  "plan" |
+  "logo_yumn" |
+  "logo_saleel" |
+  "master" |
+  "p_diriyah" |
+  "p_mishraq" |
+  "p_alrajhi" |
+  "p_alramz" |
+  "p_mena" |
+  "founder" |
+  "logo_yumn_white" |
+  "contact_map" |
+  "partnership_hero";
+
+export interface AssetMeta {
+  src: string;
+  width: number;
+  height: number;
+}
+
+export const ASSETS: Record<AssetKey, AssetMeta> = {
+  "ext_day": { src: "/images/ext_day.jpg", width: 1196, height: 767 },
+  "ext_wide": { src: "/images/ext_wide.jpg", width: 1196, height: 833 },
+  "ext_dusk": { src: "/images/ext_dusk.jpg", width: 907, height: 1280 },
+  "ext_night": { src: "/images/ext_night.jpg", width: 1196, height: 741 },
+  "dining": { src: "/images/dining.jpg", width: 882, height: 1246 },
+  "living": { src: "/images/living.jpg", width: 1196, height: 767 },
+  "living2": { src: "/images/living2.jpg", width: 907, height: 1280 },
+  "bed": { src: "/images/bed.jpg", width: 907, height: 1280 },
+  "bath": { src: "/images/bath.jpg", width: 907, height: 1280 },
+  "roof": { src: "/images/roof.jpg", width: 1196, height: 859 },
+  "roof2": { src: "/images/roof2.jpg", width: 906, height: 1280 },
+  "wardrobe": { src: "/images/wardrobe.jpg", width: 907, height: 1280 },
+  "bed2": { src: "/images/bed2.jpg", width: 907, height: 1280 },
+  "gym": { src: "/images/gym.jpg", width: 907, height: 1280 },
+  "plan": { src: "/images/plan.jpg", width: 559, height: 667 },
+  "logo_yumn": { src: "/images/logo_yumn.png", width: 640, height: 141 },
+  "logo_saleel": { src: "/images/logo_saleel.png", width: 700, height: 201 },
+  "master": { src: "/images/master.jpg", width: 1598, height: 1392 },
+  "p_diriyah": { src: "/images/p_diriyah.png", width: 220, height: 220 },
+  "p_mishraq": { src: "/images/p_mishraq.png", width: 420, height: 153 },
+  "p_alrajhi": { src: "/images/p_alrajhi.png", width: 420, height: 143 },
+  "p_alramz": { src: "/images/p_alramz.png", width: 420, height: 138 },
+  "p_mena": { src: "/images/p_mena.png", width: 420, height: 127 },
+  "founder": { src: "/images/founder.jpg", width: 400, height: 400 },
+  "logo_yumn_white": { src: "/images/logo_yumn_white.webp", width: 2172, height: 724 },
+  "contact_map": { src: "/images/contact_map.webp", width: 995, height: 781 },
+  "partnership_hero": { src: "/images/partnership_hero.webp", width: 1920, height: 800 },
+};
