@@ -2,30 +2,16 @@
 
 import * as React from "react";
 import Image from "next/image";
-import {
-  BedDouble,
-  Heart,
-  Layers,
-  MapPin,
-  Maximize2,
-  Share2,
-} from "lucide-react";
+import { Heart, Share2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { CurrencyDisplay } from "@/components/shared/CurrencyDisplay";
+import { StatusBadge } from "@/components/shared/StatusBadge";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { Link } from "@/i18n/navigation";
 import { ASSETS } from "@/lib/data/assets";
 import { PROJECTS } from "@/lib/data/projects";
-import type { Unit, UnitStatus } from "@/lib/data/types";
+import type { Unit } from "@/lib/data/types";
 import { cn, localized } from "@/lib/utils";
-
-const UNIT_STATUS_BADGE: Record<UnitStatus, "ok" | "warn" | "off"> = {
-  available: "ok",
-  reserved: "warn",
-  sold: "off",
-};
 
 export interface UnitCardProps {
   unit: Unit;
@@ -33,6 +19,9 @@ export interface UnitCardProps {
   index?: number;
 }
 
+/**
+ * Reusable Unit card matching the Yumn Figma card layout with status badge, specs, SAR price, and actions.
+ */
 export function UnitCard({
   unit,
   variant = "grid",
@@ -58,64 +47,92 @@ export function UnitCard({
   const projectName = project ? localized(project, locale) : unit.p;
   const districtName = project ? tCommon(`districts.${project.d}`) : "";
   const unitName = `${tCommon(`unitTypes.${unit.type}`)} ${unit.id}`;
-  const statusLabel = tCommon(`unitStatuses.${effectiveStatus}`);
   const floorLabel = tCommon(`floors.${unit.floor}Full`);
+  const badgeLabel =
+    effectiveStatus === "available"
+      ? tListings("card.availableForSale")
+      : undefined;
 
   const specsSection = (
-    <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-ink2">
-      <span className="inline-flex items-center gap-1.5">
-        <BedDouble className="size-4 shrink-0" />
+    <div className="flex flex-wrap items-center gap-x-[11px] gap-y-1.5 pt-3 text-[11px] font-normal leading-[15.3px] text-black">
+      <span className="inline-flex items-center gap-[5px]">
+        <Image
+          src="/icons/unit-bed.svg"
+          alt=""
+          width={13}
+          height={13}
+          aria-hidden="true"
+          className="shrink-0"
+        />
         <span>
           {unit.beds} {tCommon("units.bed")}
         </span>
       </span>
-      <span className="inline-flex items-center gap-1.5">
-        <Maximize2 className="size-4 shrink-0" />
+
+      <span className="inline-flex items-center gap-[5px]">
+        <Image
+          src="/icons/unit-area.svg"
+          alt=""
+          width={13}
+          height={13}
+          aria-hidden="true"
+          className="shrink-0"
+        />
         <span>
           {unit.area} {tCommon("units.sqm")}
         </span>
       </span>
-      <span className="inline-flex items-center gap-1.5">
-        <Layers className="size-4 shrink-0" />
+
+      <span className="inline-flex items-center gap-[5px]">
+        <Image
+          src="/icons/unit-floor.svg"
+          alt=""
+          width={13}
+          height={13}
+          aria-hidden="true"
+          className="shrink-0"
+        />
         <span>{floorLabel}</span>
       </span>
+
       {unit.p === "saleel" && (
         <span>
           {tCommon("units.buildingPrefix")}
           {unit.bld}
         </span>
       )}
+
       {unit.model && (
         <span>
           {tCommon("units.typePrefix")}
-          {unit.model}
+          <bdi>{unit.model}</bdi>
         </span>
       )}
     </div>
   );
 
   const priceSection = (
-    <div className="mt-1 flex flex-wrap items-baseline gap-1.5 text-lg font-semibold text-ink">
+    <div className="pt-4 pb-4 text-[21px] font-semibold leading-[31.5px] text-black">
       <CurrencyDisplay amount={unit.price} />
-      <small className="text-[11px] font-normal text-mute">
-        {tListings("card.sample")}
-      </small>
     </div>
   );
 
   const actionsSection = (
-    <div className={cn("flex gap-2", isList ? "w-full" : "mt-auto pt-2.5")}>
-      <Button asChild variant="ghost" size="sm" className="flex-1">
-        <Link href={`/units/${unit.id}`}>{tListings("card.viewUnit")}</Link>
-      </Button>
+    <div className={cn("flex gap-[9px]", isList ? "w-full" : "mt-auto w-full")}>
+      <Link
+        href={`/units/${unit.id}`}
+        className="inline-flex min-h-[44px] flex-1 items-center justify-center border-[0.8px] border-black bg-white px-3 text-[12px] font-normal leading-[17px] text-black transition-colors hover:bg-neutral-100"
+      >
+        {tListings("card.viewUnit")}
+      </Link>
       {effectiveStatus === "available" && (
-        <Button
-          size="sm"
-          className="flex-1"
+        <button
+          type="button"
           onClick={() => openBooking(unit.id, false)}
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center border-[0.8px] border-black bg-black px-3 text-[12px] font-normal leading-[17px] text-white transition-colors hover:bg-neutral-800 cursor-pointer"
         >
           {tListings("card.bookUnit")}
-        </Button>
+        </button>
       )}
     </div>
   );
@@ -124,7 +141,7 @@ export function UnitCard({
     <article
       style={{ animationDelay: `${index * 60}ms` }}
       className={cn(
-        "group flex overflow-hidden rounded-[var(--r)] border border-line bg-white transition-all duration-300 animate-card-in hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_22px_50px_rgba(20,17,13,0.14)]",
+        "group flex overflow-hidden rounded-[3px] border-[0.8px] border-[#e0e2df] bg-white transition-all duration-300 animate-card-in hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(20,17,13,0.1)]",
         isList ? "flex-col md:flex-row" : "flex-col",
       )}
     >
@@ -133,16 +150,16 @@ export function UnitCard({
           "relative overflow-hidden",
           isPlan ? "bg-white" : "bg-stone",
           isList
-            ? "aspect-[16/10] md:aspect-auto md:w-[300px] md:min-h-[210px] md:shrink-0"
-            : "aspect-[4/3]",
+            ? "h-[240px] md:h-auto md:w-[300px] md:min-h-[220px] md:shrink-0"
+            : "h-[281px] w-full",
         )}
       >
-        <Badge
-          variant={UNIT_STATUS_BADGE[effectiveStatus]}
-          className="absolute start-3.5 top-3.5 z-10"
-        >
-          {statusLabel}
-        </Badge>
+        <StatusBadge
+          status={effectiveStatus}
+          appearance="solid"
+          labelOverride={badgeLabel}
+          className="absolute start-[14px] top-[11.6px] z-10"
+        />
 
         <div
           className={cn(
@@ -158,14 +175,14 @@ export function UnitCard({
             aria-label={tListings("card.save")}
             aria-pressed={isSaved}
             className={cn(
-              "inline-flex size-11 items-center justify-center rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-all duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer",
+              "inline-flex size-10 items-center justify-center rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-all duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer",
               isSaved
                 ? "bg-accent text-white"
                 : "bg-white/95 text-ink hover:bg-ink hover:text-white",
             )}
           >
             <Heart
-              className={cn("size-[18px]", isSaved && "fill-current")}
+              className={cn("size-[17px]", isSaved && "fill-current")}
               strokeWidth={1.7}
             />
           </button>
@@ -173,9 +190,9 @@ export function UnitCard({
             type="button"
             onClick={() => openShare(unit.id)}
             aria-label={tListings("card.share")}
-            className="inline-flex size-11 items-center justify-center rounded-full bg-white/95 text-ink shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-all duration-200 hover:scale-110 hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+            className="inline-flex size-10 items-center justify-center rounded-full bg-white/95 text-ink shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-all duration-200 hover:scale-110 hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
           >
-            <Share2 className="size-[18px]" strokeWidth={1.7} />
+            <Share2 className="size-[17px]" strokeWidth={1.7} />
           </button>
         </div>
 
@@ -194,21 +211,21 @@ export function UnitCard({
                 : "(max-width: 768px) 100vw, 380px"
             }
             className={cn(
-              "transition-transform duration-700 group-hover:scale-[1.07]",
+              "transition-transform duration-700 group-hover:scale-[1.06]",
               isPlan ? "bg-white object-contain p-3" : "object-cover",
             )}
           />
         </Link>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(102,102,102,0.1)] to-[rgba(0,0,0,0.2)]"
         />
       </div>
 
       {isList ? (
-        <div className="flex flex-1 flex-col flex-wrap justify-between gap-4 p-5.5 md:flex-row md:items-center md:gap-7 md:px-6.5 md:py-5.5">
-          <div className="flex min-w-[240px] flex-1 flex-col gap-2 text-start">
-            <h3 className="text-[19px] font-medium leading-snug text-ink">
+        <div className="flex flex-1 flex-col justify-between gap-4 p-5 md:flex-row md:items-center md:gap-7 md:px-6">
+          <div className="flex min-w-[240px] flex-1 flex-col text-start">
+            <h3 className="text-[19px] font-medium leading-[32.3px] tracking-[-0.02em] text-black">
               <Link
                 href={`/units/${unit.id}`}
                 className="transition-colors hover:text-accent"
@@ -216,8 +233,15 @@ export function UnitCard({
                 {unitName}
               </Link>
             </h3>
-            <div className="flex items-center gap-1.5 text-[13px] text-mute">
-              <MapPin className="size-3.5 shrink-0" />
+            <div className="flex items-center gap-1.5 pt-1 text-[11px] text-[#777777]">
+              <Image
+                src="/icons/unit-pin.svg"
+                alt=""
+                width={12}
+                height={12}
+                aria-hidden="true"
+                className="shrink-0"
+              />
               <span>
                 {projectName}
                 {districtName ? ` · ${districtName}` : ""}
@@ -225,14 +249,14 @@ export function UnitCard({
             </div>
             {specsSection}
           </div>
-          <div className="flex w-full shrink-0 flex-col items-start gap-2.5 md:w-[220px]">
+          <div className="flex w-full shrink-0 flex-col items-start md:w-[230px]">
             {priceSection}
             {actionsSection}
           </div>
         </div>
       ) : (
-        <div className="flex flex-1 flex-col gap-2 p-4.5 text-start">
-          <h3 className="text-[19px] font-medium leading-snug text-ink">
+        <div className="flex flex-1 flex-col px-[21px] pt-5 pb-[22px] text-start">
+          <h3 className="text-[19px] font-medium leading-[32.3px] tracking-[-0.02em] text-black">
             <Link
               href={`/units/${unit.id}`}
               className="transition-colors hover:text-accent"
@@ -240,8 +264,15 @@ export function UnitCard({
               {unitName}
             </Link>
           </h3>
-          <div className="flex items-center gap-1.5 text-[13px] text-mute">
-            <MapPin className="size-3.5 shrink-0" />
+          <div className="flex items-center gap-1.5 pt-[7px] text-[11px] font-normal leading-[16.2px] text-[#777777]">
+            <Image
+              src="/icons/unit-pin.svg"
+              alt=""
+              width={12}
+              height={12}
+              aria-hidden="true"
+              className="shrink-0"
+            />
             <span>
               {projectName}
               {districtName ? ` · ${districtName}` : ""}

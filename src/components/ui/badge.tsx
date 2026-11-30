@@ -11,6 +11,12 @@ const badgeVariants = cva(
         ok: "bg-okbg text-ok",
         warn: "bg-warnbg text-warn",
         off: "bg-offbg text-off",
+        solidOk:
+          "h-[31px] rounded-none bg-[#245f4e] px-[14px] text-[13.5px] font-light leading-[20.25px] text-white",
+        solidWarn:
+          "h-[31px] rounded-none bg-[#c29959] px-[14px] text-[13.5px] font-light leading-[20.25px] text-white",
+        solidOff:
+          "h-[31px] rounded-none bg-[#c2595b] px-[14px] text-[13.5px] font-light leading-[20.25px] text-white",
         secondary: "bg-sand text-ink2 border border-line",
         outline: "border border-line bg-white/95 text-ink",
       },
@@ -32,4 +38,3 @@ export function Badge({ className, variant, ...props }: BadgeProps) {
 }
 
 export { badgeVariants };
-

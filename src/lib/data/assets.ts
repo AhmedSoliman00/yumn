@@ -25,7 +25,15 @@ export type AssetKey =
   "founder" |
   "logo_yumn_white" |
   "contact_map" |
-  "partnership_hero";
+  "partnership_hero" |
+  "about_hero" |
+  "about_methodology" |
+  "about_who_we_are" |
+  "about_leadership" |
+  "sector_mixed" |
+  "sector_hospitality" |
+  "sector_commercial" |
+  "sector_residential";
 
 export interface AssetMeta {
   src: string;
@@ -61,4 +69,12 @@ export const ASSETS: Record<AssetKey, AssetMeta> = {
   "logo_yumn_white": { src: "/images/logo_yumn_white.webp", width: 2172, height: 724 },
   "contact_map": { src: "/images/contact_map.webp", width: 995, height: 781 },
   "partnership_hero": { src: "/images/partnership_hero.webp", width: 1920, height: 800 },
+  "about_hero": { src: "/images/about_hero.webp", width: 2048, height: 1152 },
+  "about_methodology": { src: "/images/about_methodology.webp", width: 1200, height: 800 },
+  "about_who_we_are": { src: "/images/about_who_we_are.webp", width: 1373, height: 2048 },
+  "about_leadership": { src: "/images/about_leadership.webp", width: 1920, height: 1080 },
+  "sector_mixed": { src: "/images/sector_mixed.webp", width: 1448, height: 1086 },
+  "sector_hospitality": { src: "/images/sector_hospitality.webp", width: 1000, height: 667 },
+  "sector_commercial": { src: "/images/sector_commercial.webp", width: 1448, height: 1086 },
+  "sector_residential": { src: "/images/sector_residential.webp", width: 1536, height: 1024 },
 };

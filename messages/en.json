@@ -13,7 +13,9 @@
     "contactTitle": "Contact Us | Yumn Investment",
     "contactDesc": "Every beginning starts with a conversation. Reach out to Yumn to inquire about projects, discuss a partnership, or schedule a visit.",
     "partnershipTitle": "Partner with Yumn | Yumn Investment",
-    "partnershipDesc": "Let's build value together. We seek partners who share our long-term vision for value and commitment to quality."
+    "partnershipDesc": "Let's build value together. We seek partners who share our long-term vision for value and commitment to quality.",
+    "aboutTitle": "About Yumn | Yumn Investment",
+    "aboutDesc": "We build value and create exceptional destinations. Discover Yumn Investment's vision, development methodology, and real estate sectors."
   },
   "Ribbon": {
     "prototypeNotice": "Prototype. Saleel content comes from the project brochure; prices, availability, unit numbers and the other projects' names and details are sample data."
@@ -187,6 +189,107 @@
         "title": "Long-term outlook",
         "description": "Decisions that serve project value for years to come."
       }
+    }
+  },
+  "AboutPage": {
+    "heroTitleLine1": "Building value..",
+    "heroTitleLine2": "crafting exceptional destinations.",
+    "heroSubtitle": "At Yumn Investment, we develop and invest in quality real estate destinations that help build more vibrant cities and deliver sustainable value for communities and investors across Saudi Arabia.",
+    "heroImageAlt": "Riyadh modern skyline and architectural towers",
+    "stats": {
+      "units": "Residential units",
+      "projects": "Integrated projects",
+      "beneficiaries": "Beneficiaries",
+      "satisfaction": "Client satisfaction rate"
+    },
+    "methodology": {
+      "eyebrow": "Development methodology",
+      "titleLine1": "From planning to handover..",
+      "titleLine2": "creating long-term value",
+      "p1": "We manage the full real estate development lifecycle—from opportunity assessment, planning, and design to execution and handover—under the highest standards of quality and efficiency,",
+      "p2": "delivering distinctive projects that achieve sustainable returns and genuine urban value.",
+      "cta": "Explore our projects",
+      "imageAlt": "Real estate development project under construction at sunset"
+    },
+    "whoWeAre": {
+      "eyebrow": "About Yumn",
+      "title": "Who we are",
+      "p1": "Yumn Investment is a Saudi real estate developer and investor focused on integrated destinations.",
+      "p2": "We build residential, commercial, hospitality, and mixed-use projects aligned with the Kingdom's urban growth.",
+      "cta": "Partner with us",
+      "imageAlt": "Yumn Investment team in a strategic discussion"
+    },
+    "beliefs": {
+      "heading": "What we believe in, and what we work for.",
+      "visionTitle": "Our Vision",
+      "visionBody": "To create investment value with sustainable impact through destinations and projects that respond to evolving cities and community needs.",
+      "missionTitle": "Our Mission",
+      "missionBody": "Thoughtful development and investment anchored in planning quality, craftsmanship, and effective partnerships that turn opportunities into tangible value."
+    },
+    "leadership": {
+      "eyebrow": "About Yumn Founders",
+      "title": "Leadership that looks beyond the project.",
+      "p1": "We believe value creation does not end at project completion—it begins with its impact on people's lives and the future of cities.",
+      "cta": "Partner with Yumn",
+      "imageAlt": "Yumn Investment founders and leadership meeting"
+    },
+    "values": {
+      "eyebrow": "Why Yumn?",
+      "titleLine1": "We build with care.",
+      "titleLine2": "To leave a mark.",
+      "subtitle": "We believe great real estate goes beyond construction—it enriches human life and adds lasting value to place.",
+      "items": {
+        "quality": {
+          "number": "01",
+          "title": "Quality in every detail",
+          "description": "From the first concept to the finest detail, we place quality of life at the heart of everything we develop."
+        },
+        "location": {
+          "number": "02",
+          "title": "Locations that make the difference",
+          "description": "We read each site carefully to choose destinations connected to today's needs and tomorrow's aspirations."
+        },
+        "value": {
+          "number": "03",
+          "title": "Value beyond the present",
+          "description": "We think long-term and develop spaces that preserve their meaning and value over time."
+        },
+        "expertise": {
+          "number": "04",
+          "title": "Expertise that completes the vision",
+          "description": "We unite real estate insight and disciplined development under one integrated vision."
+        }
+      }
+    },
+    "sectors": {
+      "eyebrow": "Development pathways",
+      "titleStart": "One vision.",
+      "titleMuted": "Multiple horizons.",
+      "subtitle": "Explore the real estate sectors that shape cities and everyday living experiences.",
+      "viewAll": "View all",
+      "items": {
+        "residential": {
+          "title": "Residential",
+          "tagline": "Spaces vibrant with life"
+        },
+        "commercial": {
+          "title": "Commercial",
+          "tagline": "Destinations that inspire business"
+        },
+        "hospitality": {
+          "title": "Hospitality",
+          "tagline": "Memorable experiences"
+        },
+        "mixed": {
+          "title": "Mixed-use",
+          "tagline": "Integrated living in one destination"
+        }
+      }
+    },
+    "philosophy": {
+      "titleMuted": "Excellence in simplicity",
+      "titleMain": "when value is genuine.",
+      "body": "We choose simplicity because it makes the vision clearer, details closer, and decisions more intentional. We care as much about what development adds to people's lives as the form it takes."
     }
   },
   "Share": {
@@ -366,10 +469,16 @@
       "projects": "Projects",
       "units": "Units"
     },
+    "breadcrumbs": {
+      "aria": "Breadcrumb",
+      "home": "Home",
+      "units": "Units"
+    },
     "categoriesAria": "Category",
     "filters": {
       "search": "Search",
       "searchPlaceholder": "Project name, district or unit number...",
+      "searchPlaceholderShort": "Project name, district or unit number",
       "city": "City",
       "allCities": "All cities",
       "district": "District",
@@ -381,6 +490,7 @@
       "unitType": "Unit type",
       "allUnitTypes": "All types",
       "status": "Status",
+      "unitStatusLabel": "Unit status",
       "anyStatus": "Any status",
       "delivery": "Delivery",
       "anyDelivery": "Any delivery",
@@ -392,6 +502,9 @@
       "minPriceAria": "Min price",
       "maxPriceAria": "Max price",
       "minArea": "Min area",
+      "areaLabel": "Area",
+      "areaAll": "1 – 400 m²",
+      "areaMin": "{min} – 400 m²",
       "anyArea": "Any area",
       "hasAvailableOnly": "With available units only",
       "resetAll": "Reset all"
@@ -404,6 +517,9 @@
       "projectPlural": "projects",
       "unitSingular": "unit",
       "unitPlural": "units",
+      "unitsHeading": "Units",
+      "unitsCountParens": "({count} units)",
+      "unitCountSingleParens": "(1 unit)",
       "sortLabel": "Sort",
       "sortOptions": {
         "rec": "Available first",
@@ -434,6 +550,7 @@
     },
     "card": {
       "availableOf": "available of",
+      "availableForSale": "Now selling",
       "unitsWord": "units",
       "from": "From",
       "sample": "sample",

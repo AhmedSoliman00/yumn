@@ -132,7 +132,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
   };
 
   const discoverItems: FooterLinkItem[] = [
-    { id: "about", label: tFooter("aboutYumn"), onClick: handleComingSoon },
+    { id: "about", label: tFooter("aboutYumn"), href: "/about" },
     { id: "projects", label: tFooter("projects"), href: "/projects" },
     { id: "units", label: tFooter("units"), href: "/units" },
     { id: "news", label: tFooter("news"), onClick: handleComingSoon },

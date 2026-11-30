@@ -27,7 +27,14 @@ const PROJECT_CATEGORIES = [
 
 export interface HeaderNavItem {
   id: string;
-  labelKey: "home" | "projects" | "aboutYumn" | "news" | "partnerWithUs" | "contact";
+  labelKey:
+    | "home"
+    | "projects"
+    | "units"
+    | "aboutYumn"
+    | "news"
+    | "partnerWithUs"
+    | "contact";
   href?: string;
   hasProjectDropdown?: boolean;
   comingSoon?: boolean;
@@ -36,7 +43,8 @@ export interface HeaderNavItem {
 export const DEFAULT_HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
   { id: "home", labelKey: "home", href: "/" },
   { id: "projects", labelKey: "projects", href: "/projects", hasProjectDropdown: true },
-  { id: "aboutYumn", labelKey: "aboutYumn", comingSoon: true },
+  { id: "units", labelKey: "units", href: "/units" },
+  { id: "aboutYumn", labelKey: "aboutYumn", href: "/about" },
   { id: "news", labelKey: "news", comingSoon: true },
   { id: "partnerWithUs", labelKey: "partnerWithUs", href: "/partnership" },
   { id: "contact", labelKey: "contact", href: "/contact" },

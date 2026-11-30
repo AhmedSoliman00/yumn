@@ -8,8 +8,6 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   ArrowLeft,
   ArrowRight,
-  LayoutGrid,
-  List,
   MapPin,
   X,
 } from "lucide-react";
@@ -34,7 +32,11 @@ import {
 import { EmptyState } from "@/components/shared/EmptyState";
 import { PropertyCard } from "@/components/shared/PropertyCard";
 import type { MapPinItem } from "@/components/shared/RiyadhVectorMap";
+import { SplitPageHero } from "@/components/shared/SplitPageHero";
 import { UnitCard } from "@/components/shared/UnitCard";
+import { ListingScopeAndCategories } from "./ListingScopeAndCategories";
+import { ListingToolbar } from "./ListingToolbar";
+import { UnitsFilterPanel } from "./UnitsFilterPanel";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { ASSETS, type AssetKey } from "@/lib/data/assets";
 import { DISTRICTS } from "@/lib/data/projects";
@@ -48,25 +50,20 @@ import type {
   DeliveryStatus,
   DistrictId,
   ListingScope,
-  ListingViewMode,
   ProjectCategory,
   ProjectComputed,
   ProjectStatus,
   ProjectType,
   SortOption,
   Unit,
-  UnitStatus,
-  UnitType,
 } from "@/lib/data/types";
 import { normalizeArabicDigits } from "@/lib/schemas/common";
 import {
-  AREA_FILTERS,
   BED_FILTERS,
   DEFAULT_LISTING_FILTERS,
   PRICE_BOUNDS,
   parseListingFilters,
   serializeListingFilters,
-  type AreaFilter,
   type BedFilter,
   type ListingFilterParams,
 } from "@/lib/schemas/filters";
@@ -85,14 +82,6 @@ const RiyadhVectorMap = dynamic(
   },
 );
 
-const CATEGORIES: readonly ProjectCategory[] = [
-  "all",
-  "residential",
-  "commercial",
-  "hospitality",
-  "mixed",
-];
-
 const BANNER_ASSETS: Record<ProjectCategory, AssetKey> = {
   all: "ext_wide",
   residential: "living",
@@ -108,16 +97,12 @@ const PROJECT_TYPES: readonly ProjectType[] = [
   "hospitality",
 ];
 
-const UNIT_TYPES: readonly UnitType[] = ["apartment", "serviced", "office"];
-
 const PROJECT_STATUSES: readonly ProjectStatus[] = [
   "selling",
   "soon",
   "soldout",
   "delivered",
 ];
-
-const UNIT_STATUSES: readonly UnitStatus[] = ["available", "reserved", "sold"];
 
 const DELIVERY_STATUSES: readonly DeliveryStatus[] = [
   "ready",
@@ -504,13 +489,13 @@ export function ListingExplorer({
       ),
     });
   }
+  if (filters.ptype !== "all") {
+    activeChips.push({
+      key: "ptype",
+      label: tCommon(`projectTypes.${filters.ptype}`),
+    });
+  }
   if (!isUnits) {
-    if (filters.ptype !== "all") {
-      activeChips.push({
-        key: "ptype",
-        label: tCommon(`projectTypes.${filters.ptype}`),
-      });
-    }
     if (filters.deliv !== "all") {
       activeChips.push({
         key: "deliv",
@@ -588,184 +573,146 @@ export function ListingExplorer({
 
   return (
     <main className="bg-white">
-      {/* Dynamic Hero Banner */}
-      <section className="relative flex min-h-[clamp(420px,62vh,640px)] items-end overflow-hidden bg-[#111] text-white">
-        <div className="absolute inset-0">
-          <Image
-            key={bannerKey}
-            src={bannerAsset.src}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover animate-kb-fast"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.1)_40%,rgba(0,0,0,0.72)_100%)]"
+      {/* Page Hero */}
+      {isUnits ? (
+        <SplitPageHero
+          layout="stacked"
+          breadcrumbAria={t("breadcrumbs.aria")}
+          breadcrumbItems={[
+            { label: t("breadcrumbs.home"), href: "/" },
+            { label: t("breadcrumbs.units") },
+          ]}
+          title={bannerTitle}
+          subtitle={bannerDesc}
+          titleClassName="text-[34px] sm:text-[42px] lg:text-[48px] lg:leading-[79px]"
+          containerClassName="pt-8 pb-8 lg:pb-10"
         />
-        <div className="wrap relative z-10 w-full py-14 md:py-16">
-          <div className="flex max-w-[760px] flex-col gap-3.5 text-start">
-            <div className="kicker !text-white opacity-85">{bannerKicker}</div>
-            <h1 className="text-[clamp(38px,5.6vw,72px)] font-medium leading-[1.15]">
-              {bannerTitle}
-            </h1>
-            <p className="max-w-[54ch] text-lg text-white/88">{bannerDesc}</p>
+      ) : (
+        <section className="relative flex min-h-[clamp(420px,62vh,640px)] items-end overflow-hidden bg-[#111] text-white">
+          <div className="absolute inset-0">
+            <Image
+              key={bannerKey}
+              src={bannerAsset.src}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover animate-kb-fast"
+            />
           </div>
-        </div>
-      </section>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.1)_40%,rgba(0,0,0,0.72)_100%)]"
+          />
+          <div className="wrap relative z-10 w-full py-14 md:py-16">
+            <div className="flex max-w-[760px] flex-col gap-3.5 text-start">
+              <div className="kicker !text-white opacity-85">
+                {bannerKicker}
+              </div>
+              <h1 className="text-[clamp(38px,5.6vw,72px)] font-medium leading-[1.15]">
+                {bannerTitle}
+              </h1>
+              <p className="max-w-[54ch] text-lg text-white/88">{bannerDesc}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Main Listings Block */}
-      <section className="pt-7 pb-[88px]">
-        <div className="wrap flex flex-col gap-[18px]">
-          {/* Scope Toggle & Category Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3.5">
-            <div
-              role="group"
-              aria-label={t("scope.ariaLabel")}
-              className="inline-flex overflow-hidden rounded-[var(--r)] border border-ink"
-            >
-              <Link
-                href={buildScopeHref("projects")}
-                aria-current={!isUnits ? "page" : undefined}
-                className={cn(
-                  "inline-flex min-h-[46px] items-center justify-center px-6 text-sm font-medium transition-colors",
-                  !isUnits
-                    ? "bg-ink text-white"
-                    : "bg-white text-ink hover:bg-sand",
-                )}
-              >
-                {t("scope.projects")}
-              </Link>
-              <Link
-                href={buildScopeHref("units")}
-                aria-current={isUnits ? "page" : undefined}
-                className={cn(
-                  "inline-flex min-h-[46px] items-center justify-center border-s border-ink px-6 text-sm font-medium transition-colors",
-                  isUnits
-                    ? "bg-ink text-white"
-                    : "bg-white text-ink hover:bg-sand",
-                )}
-              >
-                {t("scope.units")}
-              </Link>
-            </div>
-
-            <div
-              role="group"
-              aria-label={t("categoriesAria")}
-              className="flex flex-wrap gap-2"
-            >
-              {CATEGORIES.map((category) => {
-                const active = filters.cat === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => commitFilters({ cat: category })}
-                    className={cn(
-                      "min-h-[44px] rounded-[24px] border px-[18px] text-sm transition-all duration-200 cursor-pointer",
-                      active
-                        ? "border-ink bg-ink text-white"
-                        : "border-line bg-white text-ink hover:-translate-y-px hover:border-accent hover:text-accent-d",
-                    )}
-                  >
-                    {tCommon(`categories.${category}`)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+      <section className={cn(isUnits ? "pt-2 pb-[110px]" : "pt-7 pb-[88px]")}>
+        <div
+          className={cn(
+            "flex flex-col",
+            isUnits
+              ? "mx-auto w-full max-w-[1252px] gap-6 px-6"
+              : "wrap gap-[18px]",
+          )}
+        >
+          <ListingScopeAndCategories
+            scope={scope}
+            activeCategory={filters.cat}
+            projectsHref={buildScopeHref("projects")}
+            unitsHref={buildScopeHref("units")}
+            onSelectCategory={(category) => commitFilters({ cat: category })}
+            variant={isUnits ? "classic" : "pill"}
+          />
 
           {/* Full Filter Panel */}
-          <div className="flex flex-wrap items-end gap-x-4 gap-y-3.5 rounded-[var(--r)] border border-line bg-white p-[18px] shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
-            {/* Search */}
-            <div className="flex min-w-0 flex-[2_1_260px] flex-col gap-1.5">
-              <Label htmlFor="f-q">{t("filters.search")}</Label>
-              <Input
-                id="f-q"
-                type="search"
-                value={searchInput}
-                onChange={handleSearchChange}
-                placeholder={t("filters.searchPlaceholder")}
-              />
-            </div>
+          {isUnits ? (
+            <UnitsFilterPanel
+              filters={filters}
+              searchInput={searchInput}
+              projectsWithUnits={projectsWithUnits}
+              onSearchChange={handleSearchChange}
+              onPriceChange={setDragPrice}
+              onPriceCommit={([lo, hi]) => {
+                setDragPrice(null);
+                commitFilters({ pmin: lo, pmax: hi });
+              }}
+              onCommitFilters={commitFilters}
+              onResetAll={handleResetAll}
+            />
+          ) : (
+            <div className="flex flex-wrap items-end gap-x-4 gap-y-3.5 rounded-[var(--r)] border border-line bg-white p-[18px] shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+              {/* Search */}
+              <div className="flex min-w-0 flex-[2_1_260px] flex-col gap-1.5">
+                <Label htmlFor="f-q">{t("filters.search")}</Label>
+                <Input
+                  id="f-q"
+                  type="search"
+                  value={searchInput}
+                  onChange={handleSearchChange}
+                  placeholder={t("filters.searchPlaceholder")}
+                />
+              </div>
 
-            {/* City */}
-            <div className="flex min-w-0 flex-[1_1_160px] flex-col gap-1.5">
-              <Label htmlFor="f-city">{t("filters.city")}</Label>
-              <Select
-                value={filters.city}
-                onValueChange={(value) =>
-                  commitFilters({ city: value as "all" | "riyadh" })
-                }
-              >
-                <SelectTrigger id="f-city">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">{t("filters.allCities")}</SelectItem>
-                  <SelectItem value="riyadh">
-                    {tCommon("cities.riyadh")}
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* District */}
-            <div className="flex min-w-0 flex-[1_1_160px] flex-col gap-1.5">
-              <Label htmlFor="f-dist">{t("filters.district")}</Label>
-              <Select
-                value={filters.dist}
-                onValueChange={(value) =>
-                  commitFilters({ dist: value as "all" | DistrictId })
-                }
-              >
-                <SelectTrigger id="f-dist">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">
-                    {t("filters.allDistricts")}
-                  </SelectItem>
-                  {Object.values(DISTRICTS).map((district) => (
-                    <SelectItem key={district.id} value={district.id}>
-                      {localized(district, locale)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Project (Units mode) */}
-            {isUnits && (
+              {/* City */}
               <div className="flex min-w-0 flex-[1_1_160px] flex-col gap-1.5">
-                <Label htmlFor="f-proj">{t("filters.project")}</Label>
+                <Label htmlFor="f-city">{t("filters.city")}</Label>
                 <Select
-                  value={filters.proj}
-                  onValueChange={(value) => commitFilters({ proj: value })}
+                  value={filters.city}
+                  onValueChange={(value) =>
+                    commitFilters({ city: value as "all" | "riyadh" })
+                  }
                 >
-                  <SelectTrigger id="f-proj">
+                  <SelectTrigger id="f-city">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">{t("filters.allCities")}</SelectItem>
+                    <SelectItem value="riyadh">
+                      {tCommon("cities.riyadh")}
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* District */}
+              <div className="flex min-w-0 flex-[1_1_160px] flex-col gap-1.5">
+                <Label htmlFor="f-dist">{t("filters.district")}</Label>
+                <Select
+                  value={filters.dist}
+                  onValueChange={(value) =>
+                    commitFilters({ dist: value as "all" | DistrictId })
+                  }
+                >
+                  <SelectTrigger id="f-dist">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">
-                      {t("filters.allProjects")}
+                      {t("filters.allDistricts")}
                     </SelectItem>
-                    {projectsWithUnits.map((project) => (
-                      <SelectItem key={project.id} value={project.id}>
-                        {localized(project, locale)}
+                    {Object.values(DISTRICTS).map((district) => (
+                      <SelectItem key={district.id} value={district.id}>
+                        {localized(district, locale)}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
-            )}
 
-            {/* Project Type (Projects mode) */}
-            {!isUnits && (
+              {/* Project Type */}
               <div className="flex min-w-0 flex-[1_1_160px] flex-col gap-1.5">
                 <Label htmlFor="f-ptype">{t("filters.projectType")}</Label>
                 <Select
@@ -787,62 +734,29 @@ export function ListingExplorer({
                   </SelectContent>
                 </Select>
               </div>
-            )}
 
-            {/* Unit Type (Units mode) */}
-            {isUnits && (
+              {/* Status */}
               <div className="flex min-w-0 flex-[1_1_160px] flex-col gap-1.5">
-                <Label htmlFor="f-type">{t("filters.unitType")}</Label>
+                <Label htmlFor="f-status">{t("filters.status")}</Label>
                 <Select
-                  value={filters.type}
-                  onValueChange={(value) =>
-                    commitFilters({ type: value as "all" | UnitType })
-                  }
+                  value={filters.status}
+                  onValueChange={(value) => commitFilters({ status: value })}
                 >
-                  <SelectTrigger id="f-type">
+                  <SelectTrigger id="f-status">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">
-                      {t("filters.allUnitTypes")}
-                    </SelectItem>
-                    {UNIT_TYPES.map((utype) => (
-                      <SelectItem key={utype} value={utype}>
-                        {tCommon(`unitTypes.${utype}`)}
+                    <SelectItem value="all">{t("filters.anyStatus")}</SelectItem>
+                    {PROJECT_STATUSES.map((statusKey) => (
+                      <SelectItem key={statusKey} value={statusKey}>
+                        {tCommon(`projectStatuses.${statusKey}`)}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
-            )}
 
-            {/* Status */}
-            <div className="flex min-w-0 flex-[1_1_160px] flex-col gap-1.5">
-              <Label htmlFor="f-status">{t("filters.status")}</Label>
-              <Select
-                value={filters.status}
-                onValueChange={(value) => commitFilters({ status: value })}
-              >
-                <SelectTrigger id="f-status">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">{t("filters.anyStatus")}</SelectItem>
-                  {(isUnits ? UNIT_STATUSES : PROJECT_STATUSES).map(
-                    (statusKey) => (
-                      <SelectItem key={statusKey} value={statusKey}>
-                        {isUnits
-                          ? tCommon(`unitStatuses.${statusKey}`)
-                          : tCommon(`projectStatuses.${statusKey}`)}
-                      </SelectItem>
-                    ),
-                  )}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Delivery (Projects mode) */}
-            {!isUnits && (
+              {/* Delivery */}
               <div className="flex min-w-0 flex-[1_1_160px] flex-col gap-1.5">
                 <Label htmlFor="f-deliv">{t("filters.delivery")}</Label>
                 <Select
@@ -866,190 +780,154 @@ export function ListingExplorer({
                   </SelectContent>
                 </Select>
               </div>
-            )}
 
-            {/* Bedrooms */}
-            <div className="flex flex-none flex-col gap-1.5">
-              <span className="text-xs font-medium text-mute">
-                {t("filters.bedrooms")}
-              </span>
-              <div
-                role="group"
-                aria-label={t("filters.bedrooms")}
-                className="flex gap-1.5"
-              >
-                {BED_FILTERS.map((bed) => {
-                  const active = filters.beds === bed;
-                  const label =
-                    bed === "any"
-                      ? t("filters.anyBedrooms")
-                      : bed === "4"
-                        ? "4+"
-                        : bed;
-                  return (
-                    <button
-                      key={bed}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => commitFilters({ beds: bed as BedFilter })}
-                      className={cn(
-                        "min-h-[48px] min-w-[46px] flex-1 rounded-[var(--r)] border px-2.5 text-sm transition-colors cursor-pointer",
-                        active
-                          ? "border-ink bg-ink text-white"
-                          : "border-line bg-white text-ink hover:border-accent",
-                      )}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
+              {/* Bedrooms */}
+              <div className="flex flex-none flex-col gap-1.5">
+                <span className="text-xs font-medium text-mute">
+                  {t("filters.bedrooms")}
+                </span>
+                <div
+                  role="group"
+                  aria-label={t("filters.bedrooms")}
+                  className="flex gap-1.5"
+                >
+                  {BED_FILTERS.map((bed) => {
+                    const active = filters.beds === bed;
+                    const label =
+                      bed === "any"
+                        ? t("filters.anyBedrooms")
+                        : bed === "4"
+                          ? "4+"
+                          : bed;
+                    return (
+                      <button
+                        key={bed}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => commitFilters({ beds: bed as BedFilter })}
+                        className={cn(
+                          "min-h-[48px] min-w-[46px] flex-1 rounded-[var(--r)] border px-2.5 text-sm transition-colors cursor-pointer",
+                          active
+                            ? "border-ink bg-ink text-white"
+                            : "border-line bg-white text-ink hover:border-accent",
+                        )}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            {/* Price Range */}
-            <div className="flex min-w-0 flex-[3_1_420px] flex-col gap-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <Label htmlFor="f-pmin" className="inline-flex items-center gap-1.5">
-                  <span>
-                    {isUnits
-                      ? t("filters.priceRangeUnits")
-                      : t("filters.priceRangeProjects")}
-                  </span>
-                  <SarSymbol label={tCommon("units.currencyName")} />
-                </Label>
-                {!priceActive && (
-                  <span className="text-xs font-medium text-ink">
-                    {t("filters.anyPrice")}
-                  </span>
-                )}
-              </div>
-              <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
-                <Input
-                  ref={minInputRef}
-                  id="f-pmin"
-                  type="text"
-                  inputMode="numeric"
-                  dir="ltr"
-                  aria-label={t("filters.minPriceAria")}
-                  value={minInputDisplay}
-                  onFocus={(e) => {
-                    const target = e.currentTarget;
-                    setEditingPrice({
-                      field: "min",
-                      text: String(filters.pmin),
-                    });
-                    requestAnimationFrame(() => target.select());
-                  }}
-                  onChange={(e) =>
-                    setEditingPrice({ field: "min", text: e.target.value })
-                  }
-                  onBlur={() => {
-                    if (editingPrice?.field === "min") {
-                      applyPriceInput("min", editingPrice.text);
-                    }
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      applyPriceInput(
-                        "min",
-                        editingPrice?.field === "min"
-                          ? editingPrice.text
-                          : String(filters.pmin),
-                      );
-                      minInputRef.current?.blur();
-                    }
-                  }}
-                  className="flex-1 px-2 text-center tabular-nums sm:w-[118px] sm:flex-none"
-                />
-                <div className="order-first basis-full sm:order-none sm:min-w-[120px] sm:flex-1 sm:basis-auto">
-                  <Slider
-                    min={PRICE_BOUNDS.min}
-                    max={PRICE_BOUNDS.max}
-                    step={PRICE_BOUNDS.step}
-                    minStepsBetweenThumbs={1}
-                    value={[filters.pmin, filters.pmax]}
-                    onValueChange={([lo, hi]) => setDragPrice([lo, hi])}
-                    onValueCommit={([lo, hi]) => {
-                      setDragPrice(null);
-                      commitFilters({ pmin: lo, pmax: hi });
+              {/* Price Range */}
+              <div className="flex min-w-0 flex-[3_1_420px] flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <Label htmlFor="f-pmin" className="inline-flex items-center gap-1.5">
+                    <span>{t("filters.priceRangeProjects")}</span>
+                    <SarSymbol label={tCommon("units.currencyName")} />
+                  </Label>
+                  {!priceActive && (
+                    <span className="text-xs font-medium text-ink">
+                      {t("filters.anyPrice")}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
+                  <Input
+                    ref={minInputRef}
+                    id="f-pmin"
+                    type="text"
+                    inputMode="numeric"
+                    dir="ltr"
+                    aria-label={t("filters.minPriceAria")}
+                    value={minInputDisplay}
+                    onFocus={(e) => {
+                      const target = e.currentTarget;
+                      setEditingPrice({
+                        field: "min",
+                        text: String(filters.pmin),
+                      });
+                      requestAnimationFrame(() => target.select());
                     }}
-                    aria-label={
-                      isUnits
-                        ? t("filters.priceRangeUnits")
-                        : t("filters.priceRangeProjects")
+                    onChange={(e) =>
+                      setEditingPrice({ field: "min", text: e.target.value })
                     }
+                    onBlur={() => {
+                      if (editingPrice?.field === "min") {
+                        applyPriceInput("min", editingPrice.text);
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        applyPriceInput(
+                          "min",
+                          editingPrice?.field === "min"
+                            ? editingPrice.text
+                            : String(filters.pmin),
+                        );
+                        minInputRef.current?.blur();
+                      }
+                    }}
+                    className="flex-1 px-2 text-center tabular-nums sm:w-[118px] sm:flex-none"
+                  />
+                  <div className="order-first basis-full sm:order-none sm:min-w-[120px] sm:flex-1 sm:basis-auto">
+                    <Slider
+                      min={PRICE_BOUNDS.min}
+                      max={PRICE_BOUNDS.max}
+                      step={PRICE_BOUNDS.step}
+                      minStepsBetweenThumbs={1}
+                      value={[filters.pmin, filters.pmax]}
+                      onValueChange={([lo, hi]) => setDragPrice([lo, hi])}
+                      onValueCommit={([lo, hi]) => {
+                        setDragPrice(null);
+                        commitFilters({ pmin: lo, pmax: hi });
+                      }}
+                      aria-label={t("filters.priceRangeProjects")}
+                    />
+                  </div>
+                  <Input
+                    ref={maxInputRef}
+                    id="f-pmax"
+                    type="text"
+                    inputMode="numeric"
+                    dir="ltr"
+                    aria-label={t("filters.maxPriceAria")}
+                    value={maxInputDisplay}
+                    onFocus={(e) => {
+                      const target = e.currentTarget;
+                      setEditingPrice({
+                        field: "max",
+                        text: String(filters.pmax),
+                      });
+                      requestAnimationFrame(() => target.select());
+                    }}
+                    onChange={(e) =>
+                      setEditingPrice({ field: "max", text: e.target.value })
+                    }
+                    onBlur={() => {
+                      if (editingPrice?.field === "max") {
+                        applyPriceInput("max", editingPrice.text);
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        applyPriceInput(
+                          "max",
+                          editingPrice?.field === "max"
+                            ? editingPrice.text
+                            : String(filters.pmax),
+                        );
+                        maxInputRef.current?.blur();
+                      }
+                    }}
+                    className="flex-1 px-2 text-center tabular-nums sm:w-[118px] sm:flex-none"
                   />
                 </div>
-                <Input
-                  ref={maxInputRef}
-                  id="f-pmax"
-                  type="text"
-                  inputMode="numeric"
-                  dir="ltr"
-                  aria-label={t("filters.maxPriceAria")}
-                  value={maxInputDisplay}
-                  onFocus={(e) => {
-                    const target = e.currentTarget;
-                    setEditingPrice({
-                      field: "max",
-                      text: String(filters.pmax),
-                    });
-                    requestAnimationFrame(() => target.select());
-                  }}
-                  onChange={(e) =>
-                    setEditingPrice({ field: "max", text: e.target.value })
-                  }
-                  onBlur={() => {
-                    if (editingPrice?.field === "max") {
-                      applyPriceInput("max", editingPrice.text);
-                    }
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      applyPriceInput(
-                        "max",
-                        editingPrice?.field === "max"
-                          ? editingPrice.text
-                          : String(filters.pmax),
-                      );
-                      maxInputRef.current?.blur();
-                    }
-                  }}
-                  className="flex-1 px-2 text-center tabular-nums sm:w-[118px] sm:flex-none"
-                />
               </div>
-            </div>
 
-            {/* Min Area (Units mode) */}
-            {isUnits && (
-              <div className="flex min-w-0 flex-[1_1_160px] flex-col gap-1.5">
-                <Label htmlFor="f-area">{t("filters.minArea")}</Label>
-                <Select
-                  value={filters.area}
-                  onValueChange={(value) =>
-                    commitFilters({ area: value as AreaFilter })
-                  }
-                >
-                  <SelectTrigger id="f-area">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {AREA_FILTERS.map((areaVal) => (
-                      <SelectItem key={areaVal} value={areaVal}>
-                        {areaVal === "any"
-                          ? t("filters.anyArea")
-                          : `≥ ${areaVal} ${tCommon("units.sqm")}`}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            )}
-
-            {/* With available units only (Projects mode) */}
-            {!isUnits && (
+              {/* With available units only */}
               <label className="inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 whitespace-nowrap text-sm text-ink">
                 <Checkbox
                   id="f-avail"
@@ -1060,18 +938,18 @@ export function ListingExplorer({
                 />
                 <span>{t("filters.hasAvailableOnly")}</span>
               </label>
-            )}
 
-            {/* Reset All */}
-            <Button
-              type="button"
-              variant="link"
-              onClick={handleResetAll}
-              className="min-h-[44px] text-ink2 hover:text-accent-d"
-            >
-              {t("filters.resetAll")}
-            </Button>
-          </div>
+              {/* Reset All */}
+              <Button
+                type="button"
+                variant="link"
+                onClick={handleResetAll}
+                className="min-h-[44px] text-ink2 hover:text-accent-d"
+              >
+                {t("filters.resetAll")}
+              </Button>
+            </div>
+          )}
 
           {/* Active Filter Chips */}
           {activeChips.length > 0 && (
@@ -1102,99 +980,16 @@ export function ListingExplorer({
           )}
 
           {/* Toolbar */}
-          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-line py-[18px]">
-            <h2 aria-live="polite" className="text-[22px] font-medium text-ink">
-              {resultCount}{" "}
-              {isUnits
-                ? resultCount === 1
-                  ? t("results.unitSingular")
-                  : t("results.unitPlural")
-                : resultCount === 1
-                  ? t("results.projectSingular")
-                  : t("results.projectPlural")}
-            </h2>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2 text-[13px] text-ink2">
-                <Label htmlFor="f-sort" className="text-[13px] text-ink2">
-                  {t("results.sortLabel")}
-                </Label>
-                <Select
-                  value={filters.sort}
-                  onValueChange={(value) =>
-                    commitFilters({ sort: value as SortOption })
-                  }
-                >
-                  <SelectTrigger id="f-sort" className="w-auto min-w-[170px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {sortOptions.map((opt) => (
-                      <SelectItem key={opt} value={opt}>
-                        {t(`results.sortOptions.${opt}`)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div
-                role="group"
-                aria-label={t("results.viewAria")}
-                className="inline-flex gap-1.5"
-              >
-                {(
-                  [
-                    {
-                      mode: "list" as const,
-                      label: t("results.viewList"),
-                      icon: <List className="size-[18px]" aria-hidden="true" />,
-                    },
-                    {
-                      mode: "grid" as const,
-                      label: t("results.viewGrid"),
-                      icon: (
-                        <LayoutGrid
-                          className="size-[18px]"
-                          aria-hidden="true"
-                        />
-                      ),
-                    },
-                    {
-                      mode: "map" as const,
-                      label: t("results.viewMap"),
-                      icon: (
-                        <MapPin className="size-[18px]" aria-hidden="true" />
-                      ),
-                    },
-                  ] satisfies {
-                    mode: ListingViewMode;
-                    label: string;
-                    icon: React.ReactNode;
-                  }[]
-                ).map((item) => {
-                  const active = filters.view === item.mode;
-                  return (
-                    <button
-                      key={item.mode}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => commitFilters({ view: item.mode })}
-                      className={cn(
-                        "inline-flex h-12 items-center justify-center gap-2 rounded-[var(--r)] border px-4 text-sm font-medium transition-all duration-200 cursor-pointer",
-                        active
-                          ? "border-ink bg-ink text-white"
-                          : "border-line bg-white text-ink hover:-translate-y-0.5 hover:border-ink",
-                      )}
-                    >
-                      {item.icon}
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+          <ListingToolbar
+            scope={scope}
+            resultCount={resultCount}
+            sort={filters.sort}
+            sortOptions={sortOptions}
+            view={filters.view}
+            onSortChange={(sort) => commitFilters({ sort })}
+            onViewChange={(view) => commitFilters({ view })}
+            variant={isUnits ? "classic" : "default"}
+          />
 
           {/* Results Area */}
           {resultCount === 0 ? (
@@ -1420,7 +1215,9 @@ export function ListingExplorer({
               className={cn(
                 filters.view === "list"
                   ? "flex flex-col gap-4"
-                  : "grid grid-cols-[repeat(auto-fill,minmax(290px,1fr))] gap-6",
+                  : isUnits
+                    ? "grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+                    : "grid grid-cols-[repeat(auto-fill,minmax(290px,1fr))] gap-6",
               )}
             >
               {isUnits

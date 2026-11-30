@@ -215,6 +215,7 @@ export function filterUnits(
     if (filters.cat !== "all" && project.cat !== filters.cat) return false;
     if (filters.city !== "all" && project.city !== filters.city) return false;
     if (filters.dist !== "all" && project.d !== filters.dist) return false;
+    if (filters.ptype !== "all" && project.ptype !== filters.ptype) return false;
     if (filters.proj !== "all" && unit.p !== filters.proj) return false;
     if (filters.status !== "all" && unit.status !== filters.status) return false;
     if (filters.type !== "all" && unit.type !== filters.type) return false;

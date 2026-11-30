@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...createLocalizedEntries("", now, "weekly", 1.0),
     ...createLocalizedEntries("/projects", now, "weekly", 0.9),
     ...createLocalizedEntries("/units", now, "daily", 0.9),
+    ...createLocalizedEntries("/about", now, "monthly", 0.8),
     ...createLocalizedEntries("/partnership", now, "monthly", 0.8),
     ...createLocalizedEntries("/contact", now, "monthly", 0.8),
   ];

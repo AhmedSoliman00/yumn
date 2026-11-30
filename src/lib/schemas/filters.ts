@@ -17,11 +17,17 @@ export const PRICE_BOUNDS = {
   step: 50000,
 } as const;
 
+export const AREA_BOUNDS = {
+  min: 0,
+  max: 400,
+  step: 10,
+} as const;
+
 export const BED_FILTERS = ["any", "1", "2", "3", "4"] as const;
 export type BedFilter = (typeof BED_FILTERS)[number];
 
 export const AREA_FILTERS = ["any", "60", "90", "120", "150"] as const;
-export type AreaFilter = (typeof AREA_FILTERS)[number];
+export type AreaFilter = "any" | `${number}`;
 
 export interface ListingFilterParams {
   scope: ListingScope;
@@ -139,7 +145,26 @@ export const listingFilterSchema = z.object({
   beds: z.enum(BED_FILTERS).catch("any"),
   pmin: parseNumberParam(PRICE_BOUNDS.min),
   pmax: parseNumberParam(PRICE_BOUNDS.max),
-  area: z.enum(AREA_FILTERS).catch("any"),
+  area: z
+    .unknown()
+    .transform((val): AreaFilter => {
+      if (val === "any" || val === undefined || val === null || val === "") {
+        return "any";
+      }
+      const parsed =
+        typeof val === "number"
+          ? val
+          : Number.parseInt(
+              normalizeArabicDigits(String(val)).replace(/[^0-9]/g, ""),
+              10,
+            );
+      if (!Number.isFinite(parsed) || parsed <= AREA_BOUNDS.min) {
+        return "any";
+      }
+      const clamped = Math.min(AREA_BOUNDS.max, Math.max(10, parsed));
+      return String(clamped) as AreaFilter;
+    })
+    .catch("any"),
   hasAvail: booleanParamSchema,
   sort: z.enum(["rec", "low", "high", "avail", "new"]).catch("rec"),
   view: z.enum(["list", "grid", "map"]).catch("grid"),
