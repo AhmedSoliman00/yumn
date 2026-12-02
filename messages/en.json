@@ -381,56 +381,122 @@
   },
   "Home": {
     "hero": {
-      "kicker": "Value creators",
-      "title": "Homes shaped by detail, built to last",
-      "subtitle": "Yumn Investment is an integrated real estate developer in Riyadh. Explore our projects and find the unit that fits your life.",
-      "exploreProjects": "Explore projects",
-      "findUnit": "Find a unit"
+      "titleLine1": "Exceptional Homes",
+      "titleLine2": "For Elevated Living in the Kingdom",
+      "subtitle": "We invest in land, plan it, build it, and craft the spaces around it. Residential communities in Riyadh led by one dedicated team from initial study to the final detail.",
+      "exploreProjects": "Explore projects"
     },
     "quickSearch": {
-      "category": "Category",
-      "allCategories": "All categories",
-      "district": "District",
-      "allDistricts": "All districts",
-      "bedrooms": "Bedrooms",
-      "anyBedrooms": "Any",
-      "showUnits": "Show units"
+      "project": "Project",
+      "allProjects": "All projects",
+      "projectStatus": "Project status",
+      "allStatuses": "All statuses",
+      "unitType": "Unit type",
+      "allUnitTypes": "All types",
+      "city": "City",
+      "allCities": "All cities",
+      "searchCta": "Explore units"
     },
     "featured": {
-      "kicker": "Featured project · Now selling",
+      "featuredBadge": "Featured project",
+      "residentialBadge": "Residential",
+      "stepCaption": "Your first step toward Saleel",
+      "location": "Al Taawun, Riyadh",
       "title": "Saleel Al Taawun",
-      "subtitle": "Luxury apartments in Al Taawun, Riyadh.",
-      "discoverProject": "Discover the project",
-      "projectUnits": "Project units"
+      "kindLabel": "Luxury apartments",
+      "statusLabel": "Under construction",
+      "subtitle": "At Saleel, every detail is shaped to reflect your taste and simplify your day. Generous light-filled spaces, landscaped rooftop gardens overlooking Riyadh's skyline, and lasting security.",
+      "viewProject": "View project details",
+      "registerInterest": "Register interest",
+      "thumbAria": "Show photo {index}"
     },
-    "categories": {
-      "kicker": "Browse by category",
-      "title": "One developer, four kinds of place",
-      "projectsCount": "{count} projects"
+    "availableProjects": {
+      "eyebrow": "Latest developments",
+      "title": "Selected Projects",
+      "subtitle": "Curated residential and investment destinations across Riyadh's prime districts.",
+      "viewAll": "View all"
     },
-    "stats": {
-      "sqmDeveloped": "m² developed",
-      "projects": "projects",
-      "units": "residential and hotel units",
-      "entities": "specialised operating entities"
+    "sectors": {
+      "eyebrow": "Development Sectors",
+      "titlePrimary": "One Vision.",
+      "titleSecondary": "Multiple Horizons.",
+      "subtitle": "Explore the real estate sectors shaping cities and modern living experiences.",
+      "viewAll": "View all",
+      "viewProjects": "View projects",
+      "items": {
+        "residential": {
+          "title": "Residential",
+          "description": "Homes and communities designed for calmer everyday living."
+        },
+        "commercial": {
+          "title": "Commercial",
+          "description": "Workspaces situated in high-growth corridors."
+        },
+        "hospitality": {
+          "title": "Hospitality",
+          "description": "Destinations celebrating place and craft."
+        },
+        "mixed": {
+          "title": "Mixed-use",
+          "description": "Integrated neighborhoods uniting living, business, and leisure."
+        }
+      }
     },
-    "founder": {
-      "kicker": "Founder's message",
-      "quote": "We don't invest in projects alone… We invest in the idea behind them. We look for the hidden value in every asset and turn it into a story of success.",
-      "name": "Eng. Saad bin Abdulaziz Al-Mesh'al",
-      "role": "Chief Executive Officer"
+    "exploreUnits": {
+      "eyebrow": "Discover more",
+      "title": "Explore Available Units",
+      "viewAll": "View all"
+    },
+    "aboutIntro": {
+      "eyebrow": "About Yumn",
+      "title": "A Saudi Real Estate Investment & Development Firm",
+      "description": "Yumn Investment develops residential, commercial, hospitality, and mixed-use destinations, uniting investment insight with disciplined execution.",
+      "cta": "Learn about Yumn",
+      "image1Alt": "Modern architectural tower developed by Yumn in Riyadh",
+      "image2Alt": "Engineering and structural execution across Yumn sites"
+    },
+    "journey": {
+      "eyebrow": "Your journey with us",
+      "title": "From Discovery to Visit",
+      "subtitle": "Three clear steps helping you move from browsing to a personal tour.",
+      "cta": "Schedule a visit",
+      "steps": {
+        "step1": {
+          "number": "01",
+          "title": "Explore Projects",
+          "description": "Browse options and discover our project locations and asset types."
+        },
+        "step2": {
+          "number": "02",
+          "title": "Choose Your Unit",
+          "description": "Review unit specifications and compare layouts tailored to your needs."
+        },
+        "step3": {
+          "number": "03",
+          "title": "Book a Visit",
+          "description": "Pick a convenient time to tour the project and experience it in person."
+        }
+      }
+    },
+    "newsSection": {
+      "eyebrow": "News & Insights",
+      "title": "From Yumn. Toward Tomorrow.",
+      "subtitle": "Perspectives exploring development phases, location intelligence, and architecture.",
+      "cta": "Explore more articles"
     },
     "partners": {
       "kicker": "Our success partners",
-      "title": "Partnerships built on clarity and trust",
-      "description": "At Yumn, we believe successful partnerships are founded on clarity, trust and alignment of vision. We build strategic alliances with partners who share our ambition, to deliver sustainable value and long-term impact."
+      "title": "Partnerships Built on Clarity and Trust",
+      "description": "At Yumn, we believe lasting partnerships are founded on clarity, trust, and shared vision.",
+      "cta": "Partner in the vision"
     },
-    "nextStep": {
-      "kicker": "Your next step",
-      "title": "Make Yumn your next address",
-      "subtitle": "Book a visit, talk to a sales advisor, or book your unit online in a few steps.",
-      "registerInterest": "Register interest",
-      "browseUnits": "Browse units"
+    "cityBanner": {
+      "eyebrow": "From the Heart of the Kingdom",
+      "titleLine1": "Here Ambition Begins.",
+      "titleLine2": "And Here We Build Impact.",
+      "subtitle": "Inspired by Riyadh's vitality, shaping its future skyline.",
+      "cta": "Partner in the vision",
+      "imageAlt": "Riyadh skyline"
     }
   },
   "Listings": {

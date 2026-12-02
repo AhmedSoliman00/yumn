@@ -41,7 +41,18 @@ export type AssetKey =
   "news_card_4" |
   "news_card_5" |
   "news_detail_hero" |
-  "news_detail_inline";
+  "news_detail_inline" |
+  "home_hero" |
+  "home_saleel_1" |
+  "home_saleel_2" |
+  "home_saleel_3" |
+  "home_sector_residential" |
+  "home_sector_commercial" |
+  "home_sector_hospitality" |
+  "home_sector_mixed" |
+  "home_about_1" |
+  "home_about_2" |
+  "home_city_banner";
 
 export interface AssetMeta {
   src: string;
@@ -93,4 +104,15 @@ export const ASSETS: Record<AssetKey, AssetMeta> = {
   "news_card_5": { src: "/images/news_card_5.webp", width: 2048, height: 1365 },
   "news_detail_hero": { src: "/images/news_detail_hero.webp", width: 1536, height: 1024 },
   "news_detail_inline": { src: "/images/news_detail_inline.webp", width: 1400, height: 933 },
+  "home_hero": { src: "/images/home_hero.webp", width: 1672, height: 941 },
+  "home_saleel_1": { src: "/images/home_saleel_1.webp", width: 1536, height: 1024 },
+  "home_saleel_2": { src: "/images/home_saleel_2.webp", width: 674, height: 846 },
+  "home_saleel_3": { src: "/images/home_saleel_3.webp", width: 358, height: 260 },
+  "home_sector_residential": { src: "/images/home_sector_residential.webp", width: 960, height: 1280 },
+  "home_sector_commercial": { src: "/images/home_sector_commercial.webp", width: 960, height: 1280 },
+  "home_sector_hospitality": { src: "/images/home_sector_hospitality.webp", width: 960, height: 1280 },
+  "home_sector_mixed": { src: "/images/home_sector_mixed.webp", width: 960, height: 1280 },
+  "home_about_1": { src: "/images/home_about_1.webp", width: 1080, height: 720 },
+  "home_about_2": { src: "/images/home_about_2.webp", width: 898, height: 599 },
+  "home_city_banner": { src: "/images/home_city_banner.webp", width: 1942, height: 809 },
 };

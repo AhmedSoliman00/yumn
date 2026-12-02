@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { getProjects } from "@/lib/data/repository";
-import type { ProjectCategoryStrict } from "@/lib/data/types";
+import { getAllNews } from "@/lib/data/news";
+import { getProjects, getUnits } from "@/lib/data/repository";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { HomeSections } from "@/features/home/HomeSections";
 
@@ -35,9 +35,9 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "/images/ext_day.jpg",
-          width: 1196,
-          height: 767,
+          url: "/images/home_hero.webp",
+          width: 1672,
+          height: 941,
           alt: siteName,
         },
       ],
@@ -46,7 +46,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/ext_day.jpg"],
+      images: ["/images/home_hero.webp"],
     },
     alternates: {
       canonical: `/${locale}`,
@@ -71,17 +71,11 @@ export default async function HomePage({
 
   setRequestLocale(locale);
 
-  const projects = getProjects();
-  const categoryCounts: Record<ProjectCategoryStrict, number> = {
-    residential: 0,
-    commercial: 0,
-    hospitality: 0,
-    mixed: 0,
-  };
-
-  for (const project of projects) {
-    categoryCounts[project.cat] += 1;
-  }
+  const featuredProjects = getProjects().slice(0, 3);
+  const featuredUnits = getUnits()
+    .filter((u) => u.status === "available")
+    .slice(0, 3);
+  const latestNews = getAllNews().slice(0, 3);
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -103,7 +97,11 @@ export default async function HomePage({
   return (
     <>
       <JsonLd data={organizationJsonLd} />
-      <HomeSections categoryCounts={categoryCounts} />
+      <HomeSections
+        featuredProjects={featuredProjects}
+        featuredUnits={featuredUnits}
+        latestNews={latestNews}
+      />
     </>
   );
 }

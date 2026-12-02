@@ -1,18 +1,12 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Search } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { DISTRICTS } from "@/lib/data/projects";
-import type {
-  DistrictId,
-  ProjectCategory,
-  ProjectCategoryStrict,
-} from "@/lib/data/types";
-import type { BedFilter } from "@/lib/schemas/filters";
+import { getProjects } from "@/lib/data/repository";
+import type { ProjectStatus, UnitType } from "@/lib/data/types";
 import { localized } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -20,123 +14,175 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
 
-const STRICT_CATEGORIES: ProjectCategoryStrict[] = [
-  "residential",
-  "commercial",
-  "hospitality",
-  "mixed",
+const UNIT_TYPES: readonly UnitType[] = ["apartment", "serviced", "office"];
+const PROJECT_STATUSES: readonly ProjectStatus[] = [
+  "selling",
+  "soon",
+  "delivered",
+  "soldout",
 ];
 
-const BEDROOM_OPTIONS: { value: BedFilter; labelKey?: string; label?: string }[] = [
-  { value: "any", labelKey: "anyBedrooms" },
-  { value: "1", label: "1" },
-  { value: "2", label: "2" },
-  { value: "3", label: "3" },
-  { value: "4", label: "4+" },
-];
-
+/**
+ * Floating Home search bar matching the Figma desktop & mobile search panel.
+ */
 export function QuickSearchBar() {
   const t = useTranslations("Home.quickSearch");
   const tCommon = useTranslations("Common");
   const locale = useLocale();
   const router = useRouter();
 
-  const [category, setCategory] = React.useState<ProjectCategory>("all");
-  const [district, setDistrict] = React.useState<"all" | DistrictId>("all");
-  const [bedrooms, setBedrooms] = React.useState<BedFilter>("any");
+  const [project, setProject] = React.useState<string>("all");
+  const [status, setStatus] = React.useState<"all" | ProjectStatus>("all");
+  const [unitType, setUnitType] = React.useState<"all" | UnitType>("all");
+  const [city, setCity] = React.useState<"all" | "riyadh">("all");
 
-  const districts = React.useMemo(() => Object.values(DISTRICTS), []);
+  const projects = React.useMemo(() => getProjects(), []);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const params = new URLSearchParams();
-    if (category !== "all") params.set("cat", category);
-    if (district !== "all") params.set("dist", district);
-    if (bedrooms !== "any") params.set("beds", bedrooms);
+    if (project !== "all") params.set("proj", project);
+    if (unitType !== "all") params.set("type", unitType);
+    if (city !== "all") params.set("city", city);
+    if (status !== "all") params.set("status", status);
     params.set("view", "grid");
-    router.push(`/units?${params.toString()}`);
+
+    const goToProjects = unitType === "all" && status !== "all";
+    const targetPath = goToProjects ? "/projects" : "/units";
+    router.push(`${targetPath}?${params.toString()}`);
   };
 
   return (
-    <div className="-mt-14 relative z-10 max-w-[1240px] mx-auto px-6">
-      <RevealOnScroll>
-        <form
-          onSubmit={handleSubmit}
-          className="grid grid-cols-1 items-end gap-3.5 rounded-[var(--r)] bg-white p-5 shadow-[0_20px_60px_rgba(20,17,13,0.14)] md:grid-cols-[repeat(3,1fr)_auto]"
+    <div className="relative z-20 mx-auto -mt-10 w-full max-w-[1252px] px-5 sm:-mt-16 sm:px-6">
+      <form
+        onSubmit={handleSubmit}
+        className="grid grid-cols-2 items-end gap-4 bg-white p-5 shadow-[0px_5px_14.3px_0px_rgba(0,0,0,0.07)] sm:p-7 lg:grid-cols-[repeat(4,1fr)_auto] lg:gap-6 lg:px-9 lg:py-7"
+      >
+        <div className="flex min-w-0 flex-col gap-[7px]">
+          <label
+            htmlFor="qs-project"
+            className="text-[14px] font-normal leading-[22px] text-[#858582]"
+          >
+            {t("project")}
+          </label>
+          <Select value={project} onValueChange={setProject}>
+            <SelectTrigger
+              id="qs-project"
+              aria-label={t("project")}
+              className="h-[48px] min-h-[48px] rounded-none border-[#e4e5e2] bg-white px-4 text-[13px] font-light text-[#242725] focus-visible:border-black focus-visible:ring-0"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t("allProjects")}</SelectItem>
+              {projects.map((item) => (
+                <SelectItem key={item.id} value={item.id}>
+                  {localized(item, locale)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-[7px]">
+          <label
+            htmlFor="qs-status"
+            className="text-[14px] font-normal leading-[22px] text-[#858582]"
+          >
+            {t("projectStatus")}
+          </label>
+          <Select
+            value={status}
+            onValueChange={(val) => setStatus(val as "all" | ProjectStatus)}
+          >
+            <SelectTrigger
+              id="qs-status"
+              aria-label={t("projectStatus")}
+              className="h-[48px] min-h-[48px] rounded-none border-[#e4e5e2] bg-white px-4 text-[13px] font-light text-[#242725] focus-visible:border-black focus-visible:ring-0"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t("allStatuses")}</SelectItem>
+              {PROJECT_STATUSES.map((st) => (
+                <SelectItem key={st} value={st}>
+                  {tCommon(`projectStatuses.${st}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-[7px]">
+          <label
+            htmlFor="qs-type"
+            className="text-[14px] font-normal leading-[22px] text-[#858582]"
+          >
+            {t("unitType")}
+          </label>
+          <Select
+            value={unitType}
+            onValueChange={(val) => setUnitType(val as "all" | UnitType)}
+          >
+            <SelectTrigger
+              id="qs-type"
+              aria-label={t("unitType")}
+              className="h-[48px] min-h-[48px] rounded-none border-[#e4e5e2] bg-white px-4 text-[13px] font-light text-[#242725] focus-visible:border-black focus-visible:ring-0"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t("allUnitTypes")}</SelectItem>
+              {UNIT_TYPES.map((ut) => (
+                <SelectItem key={ut} value={ut}>
+                  {tCommon(`unitTypes.${ut}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-[7px]">
+          <label
+            htmlFor="qs-city"
+            className="text-[14px] font-normal leading-[22px] text-[#858582]"
+          >
+            {t("city")}
+          </label>
+          <Select
+            value={city}
+            onValueChange={(val) => setCity(val as "all" | "riyadh")}
+          >
+            <SelectTrigger
+              id="qs-city"
+              aria-label={t("city")}
+              className="h-[48px] min-h-[48px] rounded-none border-[#e4e5e2] bg-white px-4 text-[13px] font-light text-[#242725] focus-visible:border-black focus-visible:ring-0"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t("allCities")}</SelectItem>
+              <SelectItem value="riyadh">{tCommon("cities.riyadh")}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <button
+          type="submit"
+          className="col-span-2 inline-flex h-[48px] items-center justify-center gap-3 bg-black px-6 text-[13px] font-light text-white transition-colors hover:bg-neutral-900 lg:col-span-1 lg:h-[48px] lg:min-w-[168px] cursor-pointer"
         >
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <label htmlFor="qs-cat" className="text-xs font-medium text-mute">
-              {t("category")}
-            </label>
-            <Select
-              value={category}
-              onValueChange={(val) => setCategory(val as ProjectCategory)}
-            >
-              <SelectTrigger id="qs-cat" aria-label={t("category")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{t("allCategories")}</SelectItem>
-                {STRICT_CATEGORIES.map((cat) => (
-                  <SelectItem key={cat} value={cat}>
-                    {tCommon(`categories.${cat}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <label htmlFor="qs-dist" className="text-xs font-medium text-mute">
-              {t("district")}
-            </label>
-            <Select
-              value={district}
-              onValueChange={(val) => setDistrict(val as "all" | DistrictId)}
-            >
-              <SelectTrigger id="qs-dist" aria-label={t("district")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{t("allDistricts")}</SelectItem>
-                {districts.map((item) => (
-                  <SelectItem key={item.id} value={item.id}>
-                    {localized(item, locale)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <label htmlFor="qs-beds" className="text-xs font-medium text-mute">
-              {t("bedrooms")}
-            </label>
-            <Select
-              value={bedrooms}
-              onValueChange={(val) => setBedrooms(val as BedFilter)}
-            >
-              <SelectTrigger id="qs-beds" aria-label={t("bedrooms")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {BEDROOM_OPTIONS.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value}>
-                    {opt.labelKey ? t(opt.labelKey) : opt.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <Button type="submit" className="w-full md:w-auto">
-            <Search className="size-[18px]" />
-            <span>{t("showUnits")}</span>
-          </Button>
-        </form>
-      </RevealOnScroll>
+          <Image
+            src="/icons/search.svg"
+            alt=""
+            width={18}
+            height={18}
+            aria-hidden="true"
+            className="shrink-0 invert"
+          />
+          <span>{t("searchCta")}</span>
+        </button>
+      </form>
     </div>
   );
 }
