@@ -33,7 +33,15 @@ export type AssetKey =
   "sector_mixed" |
   "sector_hospitality" |
   "sector_commercial" |
-  "sector_residential";
+  "sector_residential" |
+  "news_featured" |
+  "news_card_1" |
+  "news_card_2" |
+  "news_card_3" |
+  "news_card_4" |
+  "news_card_5" |
+  "news_detail_hero" |
+  "news_detail_inline";
 
 export interface AssetMeta {
   src: string;
@@ -77,4 +85,12 @@ export const ASSETS: Record<AssetKey, AssetMeta> = {
   "sector_hospitality": { src: "/images/sector_hospitality.webp", width: 1000, height: 667 },
   "sector_commercial": { src: "/images/sector_commercial.webp", width: 1448, height: 1086 },
   "sector_residential": { src: "/images/sector_residential.webp", width: 1536, height: 1024 },
+  "news_featured": { src: "/images/news_featured.webp", width: 1080, height: 1080 },
+  "news_card_1": { src: "/images/news_card_1.webp", width: 1448, height: 1086 },
+  "news_card_2": { src: "/images/news_card_2.webp", width: 1672, height: 941 },
+  "news_card_3": { src: "/images/news_card_3.webp", width: 1920, height: 1080 },
+  "news_card_4": { src: "/images/news_card_4.webp", width: 1448, height: 1086 },
+  "news_card_5": { src: "/images/news_card_5.webp", width: 2048, height: 1365 },
+  "news_detail_hero": { src: "/images/news_detail_hero.webp", width: 1536, height: 1024 },
+  "news_detail_inline": { src: "/images/news_detail_inline.webp", width: 1400, height: 933 },
 };

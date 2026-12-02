@@ -15,7 +15,9 @@
     "partnershipTitle": "Partner with Yumn | Yumn Investment",
     "partnershipDesc": "Let's build value together. We seek partners who share our long-term vision for value and commitment to quality.",
     "aboutTitle": "About Yumn | Yumn Investment",
-    "aboutDesc": "We build value and create exceptional destinations. Discover Yumn Investment's vision, development methodology, and real estate sectors."
+    "aboutDesc": "We build value and create exceptional destinations. Discover Yumn Investment's vision, development methodology, and real estate sectors.",
+    "newsTitle": "News & Insights | Yumn Investment",
+    "newsDesc": "Latest updates from Yumn Investment, project milestones, and perspectives on architecture, urban development, and PropTech in Riyadh."
   },
   "Ribbon": {
     "prototypeNotice": "Prototype. Saleel content comes from the project brochure; prices, availability, unit numbers and the other projects' names and details are sample data."
@@ -546,7 +548,8 @@
       "credit": "Street data © OpenStreetMap contributors",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
-      "unitsCountLabel": "{count} units"
+      "unitsCountLabel": "{count} units",
+      "openInGoogleMaps": "Open in Google Maps"
     },
     "card": {
       "availableOf": "available of",
@@ -868,6 +871,41 @@
       "backHome": "Back to home",
       "browseProjects": "Explore projects"
     }
+  },
+  "NewsPage": {
+    "breadcrumbAria": "Breadcrumb",
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "News",
+    "breadcrumbArticle": "Article",
+    "shareArticle": "Share article",
+    "shareCopied": "Article link copied",
+    "horizonsTitle": "Worth Reading",
+    "heroTitle": "News & Insights",
+    "featuredBadge": "Featured article",
+    "readArticle": "Read article",
+    "searchPlaceholder": "Search news",
+    "searchAria": "Search news and articles",
+    "allCategories": "All",
+    "categories": {
+      "insights": "Insights",
+      "proptech": "PropTech",
+      "architecture": "Architecture",
+      "development": "Development"
+    },
+    "viewGridAria": "Grid view",
+    "viewListAria": "List view",
+    "slideAria": "Show featured article {index}",
+    "emptyTitle": "No matching articles found",
+    "emptyDesc": "Try adjusting your search query or selecting another category.",
+    "resetFilters": "Show all news",
+    "minRead": "{minutes} min read",
+    "takeawaysTitle": "Key Takeaways",
+    "relatedTitle": "Related Articles",
+    "backToNews": "Back to News & Insights",
+    "ctaTitle": "Explore Our Developments in Riyadh",
+    "ctaDesc": "Browse Yumn's residential, commercial, and hospitality destinations or schedule a consultation with our team.",
+    "ctaProjects": "Explore projects",
+    "ctaContact": "Contact us"
   }
 }
 

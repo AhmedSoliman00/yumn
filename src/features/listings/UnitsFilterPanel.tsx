@@ -76,6 +76,28 @@ export function UnitsFilterPanel({
   const tCommon = useTranslations("Common");
 
   const [dragArea, setDragArea] = React.useState<number | null>(null);
+  const [minPriceDraft, setMinPriceDraft] = React.useState<string | null>(null);
+  const [maxPriceDraft, setMaxPriceDraft] = React.useState<string | null>(null);
+
+  const commitMinPrice = () => {
+    if (minPriceDraft === null) return;
+    const raw = Number(minPriceDraft);
+    setMinPriceDraft(null);
+    if (minPriceDraft.trim() === "" || Number.isNaN(raw)) return;
+    const clamped = Math.max(PRICE_BOUNDS.min, Math.min(raw, filters.pmax));
+    onPriceChange([clamped, filters.pmax]);
+    onPriceCommit([clamped, filters.pmax]);
+  };
+
+  const commitMaxPrice = () => {
+    if (maxPriceDraft === null) return;
+    const raw = Number(maxPriceDraft);
+    setMaxPriceDraft(null);
+    if (maxPriceDraft.trim() === "" || Number.isNaN(raw)) return;
+    const clamped = Math.min(PRICE_BOUNDS.max, Math.max(raw, filters.pmin));
+    onPriceChange([filters.pmin, clamped]);
+    onPriceCommit([filters.pmin, clamped]);
+  };
   const numericArea =
     filters.area === "any"
       ? AREA_BOUNDS.min
@@ -141,6 +163,44 @@ export function UnitsFilterPanel({
               onValueCommit={([lo, hi]) => onPriceCommit([lo, hi])}
               aria-label={t("filters.priceRangeUnits")}
             />
+            <div className="mt-1 grid grid-cols-2 gap-2">
+              <Input
+                type="number"
+                inputMode="numeric"
+                min={PRICE_BOUNDS.min}
+                max={filters.pmax}
+                step={PRICE_BOUNDS.step}
+                value={minPriceDraft ?? String(filters.pmin)}
+                aria-label={t("filters.minPriceAria")}
+                onChange={(e) => setMinPriceDraft(e.target.value)}
+                onBlur={commitMinPrice}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    commitMinPrice();
+                  }
+                }}
+                dir="ltr"
+                className="h-9 min-h-0 rounded-none border-[#e4e5e2] bg-white px-2.5 text-[12px] font-light tabular-nums text-[#242725] focus-visible:border-black focus-visible:ring-0"
+              />
+              <Input
+                type="number"
+                inputMode="numeric"
+                min={filters.pmin}
+                max={PRICE_BOUNDS.max}
+                step={PRICE_BOUNDS.step}
+                value={maxPriceDraft ?? String(filters.pmax)}
+                aria-label={t("filters.maxPriceAria")}
+                onChange={(e) => setMaxPriceDraft(e.target.value)}
+                onBlur={commitMaxPrice}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    commitMaxPrice();
+                  }
+                }}
+                dir="ltr"
+                className="h-9 min-h-0 rounded-none border-[#e4e5e2] bg-white px-2.5 text-[12px] font-light tabular-nums text-[#242725] focus-visible:border-black focus-visible:ring-0"
+              />
+            </div>
           </div>
 
           {/* Area Slider */}

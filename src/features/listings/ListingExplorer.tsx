@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   ArrowLeft,
   ArrowRight,
+  ExternalLink,
   MapPin,
   X,
 } from "lucide-react";
@@ -69,11 +70,9 @@ import {
 } from "@/lib/schemas/filters";
 import { cn, formatNumber, localized, shortMoney } from "@/lib/utils";
 
-const RiyadhVectorMap = dynamic(
+const LeafletMap = dynamic(
   () =>
-    import("@/components/shared/RiyadhVectorMap").then(
-      (mod) => mod.RiyadhVectorMap,
-    ),
+    import("@/components/shared/LeafletMap").then((mod) => mod.LeafletMap),
   {
     ssr: false,
     loading: () => (
@@ -1131,17 +1130,16 @@ export function ListingExplorer({
                     })}
               </div>
 
-              {/* Vector Map + Selected Project Preview Card */}
+              {/* Interactive Free Map + Selected Project Preview Card */}
               <div className="relative">
-                <RiyadhVectorMap
-                  theme="light"
+                <LeafletMap
                   pins={mapPins}
                   hint={t("map.hint")}
                   className="h-[620px] w-full"
                 />
 
-                {!isUnits && selectedProject && (
-                  <div className="absolute start-3 top-3 z-10 w-[250px] overflow-hidden rounded-[var(--r)] bg-white shadow-[0_16px_40px_rgba(0,0,0,0.2)] animate-pop rtl:start-16">
+                {selectedProject && (
+                  <div className="absolute start-3 top-3 z-20 w-[250px] overflow-hidden rounded-[var(--r)] bg-white shadow-[0_16px_40px_rgba(0,0,0,0.2)] animate-pop">
                     <div className="relative h-[120px] w-full overflow-hidden bg-stone">
                       <Image
                         src={ASSETS[selectedProject.img].src}
@@ -1171,7 +1169,8 @@ export function ListingExplorer({
                             : `${tCommon(`districts.${selectedProject.d}`)}, ${tCommon(`cities.${selectedProject.city}`)}`}
                         </span>
                       </div>
-                      {selectedProject.from !== null &&
+                      {!isUnits &&
+                        selectedProject.from !== null &&
                         selectedProject.st !== "delivered" &&
                         selectedProject.st !== "soldout" && (
                           <div className="mt-0.5 flex flex-wrap items-baseline gap-1 text-base font-semibold text-ink">
@@ -1184,7 +1183,7 @@ export function ListingExplorer({
                             </small>
                           </div>
                         )}
-                      <div className="pt-1">
+                      <div className="flex flex-col gap-1.5 pt-1">
                         {selectedProject.hasDetailPage ? (
                           <Button asChild size="sm" className="w-full">
                             <Link href={`/projects/${selectedProject.id}`}>
@@ -1204,6 +1203,21 @@ export function ListingExplorer({
                             {t("card.discoverProject")}
                           </Button>
                         )}
+                        <Button
+                          asChild
+                          variant="outline"
+                          size="sm"
+                          className="w-full"
+                        >
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${selectedProject.lat},${selectedProject.lon}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span>{t("map.openInGoogleMaps")}</span>
+                            <ExternalLink className="size-3.5" />
+                          </a>
+                        </Button>
                       </div>
                     </div>
                   </div>

@@ -135,7 +135,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
     { id: "about", label: tFooter("aboutYumn"), href: "/about" },
     { id: "projects", label: tFooter("projects"), href: "/projects" },
     { id: "units", label: tFooter("units"), href: "/units" },
-    { id: "news", label: tFooter("news"), onClick: handleComingSoon },
+    { id: "news", label: tFooter("news"), href: "/news" },
   ];
 
   const buildItems: FooterLinkItem[] = [

@@ -48,7 +48,7 @@ export function AboutPageView() {
           image={ASSETS.about_who_we_are}
           imageAlt={t("whoWeAre.imageAlt")}
           imagePosition="start"
-          imageClassName="object-top"
+          imageClassName="object-contain bg-[#faf1e6]"
         />
 
         <AboutBeliefsSection />

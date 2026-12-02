@@ -45,7 +45,7 @@ export const DEFAULT_HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
   { id: "projects", labelKey: "projects", href: "/projects", hasProjectDropdown: true },
   { id: "units", labelKey: "units", href: "/units" },
   { id: "aboutYumn", labelKey: "aboutYumn", href: "/about" },
-  { id: "news", labelKey: "news", comingSoon: true },
+  { id: "news", labelKey: "news", href: "/news" },
   { id: "partnerWithUs", labelKey: "partnerWithUs", href: "/partnership" },
   { id: "contact", labelKey: "contact", href: "/contact" },
 ] as const;
@@ -70,18 +70,10 @@ function LanguageSwitchButton({ className }: { className?: string }) {
       onClick={handleSwitch}
       aria-label={t("switchLangAria")}
       className={cn(
-        "inline-flex h-[36px] min-h-[36px] items-center justify-center gap-[7px] border border-white/80 bg-transparent px-3 text-[11px] font-normal leading-[18.7px] text-white transition-colors hover:border-white hover:bg-white/10 cursor-pointer",
+        "inline-flex min-h-[44px] items-center justify-center rounded-[var(--r)] border border-[#5a5247] bg-transparent px-[14px] text-[13px] font-normal text-white transition-colors hover:border-white hover:bg-white/10 cursor-pointer",
         className,
       )}
     >
-      <Image
-        src="/icons/globe.svg"
-        alt=""
-        width={21}
-        height={28}
-        aria-hidden="true"
-        className="shrink-0"
-      />
       <span>{t("switchLang")}</span>
     </button>
   );
@@ -138,31 +130,31 @@ export function SiteHeader({
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "group relative inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap py-[10px] text-[16px] font-normal leading-[1.8] text-white/90 transition-colors hover:text-white cursor-pointer",
+      "group relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap px-[10px] py-[12px] text-[13.5px] font-normal text-[#e9e3d8] transition-colors hover:text-white cursor-pointer",
       active && "text-white",
     );
 
   const navUnderlineClass = (active: boolean) =>
     cn(
-      "pointer-events-none absolute inset-x-0 bottom-1 h-[2px] bg-[#477d69] transition-transform duration-300",
+      "pointer-events-none absolute inset-x-[14px] bottom-[8px] h-px bg-[var(--accent)] transition-transform duration-300",
       active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
     );
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 bg-black text-white shadow-[0px_4px_12px_0px_rgba(0,0,0,0.12)] transition-[background-color,box-shadow] duration-300",
+        "sticky top-0 z-50 bg-[var(--hdr)] text-white transition-[background-color,box-shadow] duration-300",
         saleelTheme && "bg-[var(--hdr)]",
-        scrolled && "shadow-[0_6px_24px_rgba(0,0,0,0.22)]",
+        scrolled && "shadow-[0_6px_24px_rgba(0,0,0,0.18)]",
         className,
       )}
     >
-      <div className="mx-auto flex min-h-[72px] w-full max-w-[1252px] items-center justify-between gap-4 px-6 lg:min-h-[96px]">
+      <div className="mx-auto flex min-h-[68px] w-full max-w-[1252px] items-center justify-between gap-[18px] px-6">
         {/* Brand Logo (Start) */}
         <Link
           href="/"
           aria-label={t("brandAlt")}
-          className="flex shrink-0 items-center transition-opacity hover:opacity-85"
+          className="flex shrink-0 items-center transition-opacity hover:opacity-80"
         >
           <Image
             src={ASSETS.logo_yumn_white.src}
@@ -170,14 +162,14 @@ export function SiteHeader({
             width={ASSETS.logo_yumn_white.width}
             height={ASSETS.logo_yumn_white.height}
             priority
-            className="h-[52px] w-auto object-contain sm:h-[64px] lg:h-[80px]"
+            className="h-[34px] w-auto object-contain"
           />
         </Link>
 
-        {/* Desktop Navigation (Center) */}
+        {/* Desktop Navigation */}
         <nav
           aria-label={t("navLabel")}
-          className="hidden min-[1024px]:flex items-center gap-[18px]"
+          className="hidden min-[1024px]:flex flex-1 items-center gap-1"
         >
           {navItems.map((item) => {
             const active = isRouteActive(item);
@@ -233,11 +225,11 @@ export function SiteHeader({
         </nav>
 
         {/* Action Tools (End) */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={handleOpenRegister}
-            className="hidden min-[1024px]:inline-flex h-[36px] items-center justify-center whitespace-nowrap border border-white bg-white px-3 text-[14px] font-normal leading-[22px] text-black transition-colors hover:bg-neutral-200 cursor-pointer"
+            className="hidden min-[1024px]:inline-flex min-h-[38px] items-center justify-center whitespace-nowrap rounded-[var(--r)] bg-white px-4 text-[13px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--sand)] cursor-pointer"
           >
             {t("registerInterest")}
           </button>
@@ -246,24 +238,26 @@ export function SiteHeader({
             type="button"
             onClick={openAuth}
             aria-label={user ? t("myAccount") : t("signIn")}
-            className="hidden sm:inline-flex h-[36px] items-center justify-center gap-1.5 whitespace-nowrap border border-white/80 bg-transparent px-3 text-[14px] font-normal leading-[22px] text-white transition-colors hover:border-white hover:bg-white/10 cursor-pointer"
+            className="hidden sm:inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--r)] border border-[#5a5247] bg-transparent px-3 text-[13px] font-normal text-white transition-colors hover:border-white hover:bg-white/10 cursor-pointer"
           >
-            <span>{user ? t("myAccount") : t("signIn")}</span>
             <Image
               src="/icons/user.svg"
               alt=""
-              width={24}
-              height={24}
+              width={18}
+              height={18}
               aria-hidden="true"
               className="shrink-0"
             />
+            <span className="hidden min-[1000px]:inline">
+              {user ? t("myAccount") : t("signIn")}
+            </span>
           </button>
 
           <React.Suspense
             fallback={
               <span
                 aria-hidden="true"
-                className="inline-flex h-[36px] min-w-[68px] border border-white/60"
+                className="inline-flex min-h-[44px] min-w-[54px] rounded-[var(--r)] border border-[#5a5247]"
               />
             }
           >
@@ -292,7 +286,7 @@ export function SiteHeader({
       {mobileOpen && (
         <nav
           aria-label={t("navLabel")}
-          className="absolute inset-x-0 top-full z-40 flex flex-col gap-1 border-t border-white/15 bg-black px-6 pb-6 pt-3 shadow-xl min-[1024px]:hidden animate-fade"
+          className="absolute inset-x-0 top-full z-40 flex flex-col gap-1 border-t border-white/15 bg-[var(--ink)] px-4 pb-4 pt-2 shadow-xl min-[1024px]:hidden animate-fade"
         >
           {navItems.map((item) => {
             const active = isRouteActive(item);

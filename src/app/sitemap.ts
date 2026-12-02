@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
+import { getAllNews } from "@/lib/data/news";
 import { getProjects, getUnits } from "@/lib/data/repository";
 
 const BASE_URL = "https://yumn.sa";
@@ -37,15 +38,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const projects = getProjects();
   const units = getUnits();
+  const newsArticles = getAllNews();
 
   const staticEntries: MetadataRoute.Sitemap = [
     ...createLocalizedEntries("", now, "weekly", 1.0),
     ...createLocalizedEntries("/projects", now, "weekly", 0.9),
     ...createLocalizedEntries("/units", now, "daily", 0.9),
+    ...createLocalizedEntries("/news", now, "weekly", 0.8),
     ...createLocalizedEntries("/about", now, "monthly", 0.8),
     ...createLocalizedEntries("/partnership", now, "monthly", 0.8),
     ...createLocalizedEntries("/contact", now, "monthly", 0.8),
   ];
+
+  const newsEntries: MetadataRoute.Sitemap = newsArticles.flatMap((article) =>
+    createLocalizedEntries(`/news/${article.slug}`, now, "monthly", 0.7),
+  );
 
   const projectEntries: MetadataRoute.Sitemap = projects.flatMap((project) =>
     createLocalizedEntries(
@@ -60,5 +67,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     createLocalizedEntries(`/units/${unit.id}`, now, "daily", 0.7),
   );
 
-  return [...staticEntries, ...projectEntries, ...unitEntries];
+  return [...staticEntries, ...newsEntries, ...projectEntries, ...unitEntries];
 }

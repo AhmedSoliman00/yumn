@@ -15,7 +15,9 @@
     "partnershipTitle": "كن شريكاً مع يُمن | يُمن للاستثمار",
     "partnershipDesc": "لنبنِ القيمة معًا. نبحث عن شركاء يشاركوننا النظرة الطويلة للقيمة والحرص على الجودة.",
     "aboutTitle": "عن يُمن | يُمن للاستثمار",
-    "aboutDesc": "نبني قيمة ونصنع وجهات استثنائية. تعرف على رؤية يُمن للاستثمار، منهجية التطوير، ومساراتنا العقارية."
+    "aboutDesc": "نبني قيمة ونصنع وجهات استثنائية. تعرف على رؤية يُمن للاستثمار، منهجية التطوير، ومساراتنا العقارية.",
+    "newsTitle": "الأخبار والرؤى | يُمن للاستثمار",
+    "newsDesc": "أحدث أخبار يُمن للاستثمار، وتطورات المشاريع، ومقالات العمارة والتطوير والتقنية العقارية في الرياض."
   },
   "Ribbon": {
     "prototypeNotice": "نموذج أولي. محتوى «سليل» من بروشور المشروع، أما الأسعار والتوفر وأرقام الوحدات وبيانات المشاريع الأخرى فهي بيانات تجريبية."
@@ -546,7 +548,8 @@
       "credit": "Street data © OpenStreetMap contributors",
       "zoomIn": "تكبير",
       "zoomOut": "تصغير",
-      "unitsCountLabel": "{count} وحدة"
+      "unitsCountLabel": "{count} وحدة",
+      "openInGoogleMaps": "فتح في خرائط Google"
     },
     "card": {
       "availableOf": "متاحة من",
@@ -868,6 +871,41 @@
       "backHome": "العودة إلى الرئيسية",
       "browseProjects": "استكشف المشاريع"
     }
+  },
+  "NewsPage": {
+    "breadcrumbAria": "مسار التنقل",
+    "breadcrumbHome": "الرئيسية",
+    "breadcrumbCurrent": "الأخبار",
+    "breadcrumbArticle": "مقالة",
+    "shareArticle": "مشاركة المقال",
+    "shareCopied": "تم نسخ رابط المقال",
+    "horizonsTitle": "آفاق تستحق القراءة",
+    "heroTitle": "الأخبار والرؤى",
+    "featuredBadge": "مقال مميز",
+    "readArticle": "اقرأ المقال",
+    "searchPlaceholder": "ابحث في الأخبار",
+    "searchAria": "ابحث في الأخبار والمقالات",
+    "allCategories": "الكل",
+    "categories": {
+      "insights": "رؤى",
+      "proptech": "التقنية العقارية",
+      "architecture": "العمارة",
+      "development": "التطوير"
+    },
+    "viewGridAria": "عرض شبكي",
+    "viewListAria": "عرض قائمة",
+    "slideAria": "عرض المقال المميز {index}",
+    "emptyTitle": "لا توجد مقالات مطابقة",
+    "emptyDesc": "جرّب تغيير كلمة البحث أو اختيار تصنيف آخر.",
+    "resetFilters": "عرض جميع الأخبار",
+    "minRead": "{minutes} دقائق للقراءة",
+    "takeawaysTitle": "أبرز النقاط",
+    "relatedTitle": "مقالات ذات صلة",
+    "backToNews": "العودة إلى الأخبار والرؤى",
+    "ctaTitle": "استكشف مشاريعنا على أرض الواقع",
+    "ctaDesc": "تعرّف على وجهات يُمن السكنية والتجارية في الرياض أو تواصل مع فريقنا لترتيب زيارة.",
+    "ctaProjects": "استكشف المشاريع",
+    "ctaContact": "تواصل معنا"
   }
 }
 

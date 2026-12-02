@@ -22,6 +22,7 @@
     "@radix-ui/react-slot": "latest",
     "class-variance-authority": "latest",
     "clsx": "latest",
+    "leaflet": "^1.9.4",
     "lucide-react": "latest",
     "next": "latest",
     "next-intl": "latest",
@@ -34,6 +35,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
