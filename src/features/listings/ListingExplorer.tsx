@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import {
-  ArrowLeft,
   ArrowRight,
   ExternalLink,
   MapPin,
@@ -88,6 +87,26 @@ const BANNER_ASSETS: Record<ProjectCategory, AssetKey> = {
   hospitality: "roof2",
   mixed: "gym",
 };
+
+function getUnitMapPosition(
+  project: ProjectComputed,
+  indexInProject: number,
+  totalInProject: number,
+): { lat: number; lon: number } {
+  if (totalInProject <= 1) {
+    return { lat: project.lat, lon: project.lon };
+  }
+  const cols = Math.min(4, Math.ceil(Math.sqrt(totalInProject)));
+  const rows = Math.ceil(totalInProject / cols);
+  const col = indexInProject % cols;
+  const row = Math.floor(indexInProject / cols);
+  const latOffset = (row - (rows - 1) / 2) * 0.0014;
+  const lonOffset = (col - (cols - 1) / 2) * 0.0022;
+  return {
+    lat: project.lat + latOffset,
+    lon: project.lon + lonOffset,
+  };
+}
 
 const PROJECT_TYPES: readonly ProjectType[] = [
   "apartment",
@@ -320,28 +339,60 @@ export function ListingExplorer({
   }, [isUnits, filteredUnits, filteredProjects]);
 
   const selectedProjectId =
-    filters.sel && groupedByProject.has(filters.sel) ? filters.sel : null;
+    !isUnits && filters.sel && groupedByProject.has(filters.sel)
+      ? filters.sel
+      : null;
   const selectedProject = selectedProjectId
     ? projectMap.get(selectedProjectId) ?? null
     : null;
 
+  const selectedUnit = React.useMemo(
+    () =>
+      isUnits && filters.sel
+        ? filteredUnits.find((unit) => unit.id === filters.sel) ?? null
+        : null,
+    [isUnits, filters.sel, filteredUnits],
+  );
+
+  const selectedUnitProject = selectedUnit
+    ? projectMap.get(selectedUnit.p) ?? null
+    : null;
+
   const mapPins = React.useMemo<MapPinItem[]>(() => {
     const items: MapPinItem[] = [];
+    if (isUnits) {
+      const unitIndexByProject = new Map<string, number>();
+      for (const unit of filteredUnits) {
+        const project = projectMap.get(unit.p);
+        if (!project) continue;
+        const totalInProject = groupedByProject.get(unit.p)?.units.length ?? 1;
+        const idx = unitIndexByProject.get(unit.p) ?? 0;
+        unitIndexByProject.set(unit.p, idx + 1);
+        const { lat, lon } = getUnitMapPosition(project, idx, totalInProject);
+
+        items.push({
+          id: unit.id,
+          lon,
+          lat,
+          label: unit.id,
+          subLabel: shortMoney(unit.price),
+          active: selectedUnit?.id === unit.id,
+          onClick: () =>
+            commitFilters({ sel: selectedUnit?.id === unit.id ? null : unit.id }),
+        });
+      }
+      return items;
+    }
+
     groupedByProject.forEach((group, pid) => {
       const project = projectMap.get(pid);
       if (!project) return;
 
-      const label = isUnits
-        ? t("map.unitsCountLabel", { count: group.units.length })
-        : localized(project, locale);
-
-      let subLabel: string | undefined;
-      if (isUnits) {
-        const minPrice = Math.min(...group.units.map((u) => u.price));
-        subLabel = shortMoney(minPrice);
-      } else if (project.from !== null && project.st === "selling") {
-        subLabel = shortMoney(project.from);
-      }
+      const label = localized(project, locale);
+      const subLabel =
+        project.from !== null && project.st === "selling"
+          ? shortMoney(project.from)
+          : undefined;
 
       items.push({
         id: pid,
@@ -356,11 +407,12 @@ export function ListingExplorer({
     });
     return items;
   }, [
+    isUnits,
+    filteredUnits,
     groupedByProject,
     projectMap,
-    isUnits,
-    t,
     locale,
+    selectedUnit,
     selectedProjectId,
     commitFilters,
   ]);
@@ -555,11 +607,6 @@ export function ListingExplorer({
   const sortOptions: SortOption[] = isUnits
     ? ["rec", "low", "high"]
     : ["rec", "low", "high", "avail", "new"];
-
-  const shownMapUnits =
-    isUnits && selectedProjectId
-      ? groupedByProject.get(selectedProjectId)?.units ?? []
-      : filteredUnits;
 
   const minInputDisplay =
     editingPrice?.field === "min"
@@ -1010,20 +1057,8 @@ export function ListingExplorer({
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(300px,380px)_1fr]">
               {/* Side List */}
               <div className="flex max-h-[620px] flex-col gap-2.5 overflow-auto pe-1">
-                {isUnits && selectedProjectId && (
-                  <Button
-                    type="button"
-                    variant="link"
-                    onClick={() => commitFilters({ sel: null })}
-                    className="self-start text-ink2 hover:text-accent-d"
-                  >
-                    <ArrowLeft className="size-4 rtl:rotate-180" />
-                    <span>{t("map.allProjectsOnMap")}</span>
-                  </Button>
-                )}
-
                 {isUnits
-                  ? shownMapUnits.map((unit) => {
+                  ? filteredUnits.map((unit) => {
                       const project = projectMap.get(unit.p);
                       const effectiveStatus =
                         unitStatusOverrides[unit.id] ?? unit.status;
@@ -1035,12 +1070,18 @@ export function ListingExplorer({
                         ? tCommon(`districts.${project.d}`)
                         : "";
                       const isPlan = unit.img === "plan";
+                      const active = selectedUnit?.id === unit.id;
 
                       return (
                         <Link
                           key={unit.id}
                           href={`/units/${unit.id}`}
-                          className="flex items-center gap-3 rounded-[var(--r)] border border-line bg-white p-2.5 text-start transition-all hover:border-ink hover:shadow-[0_8px_24px_rgba(20,17,13,0.08)]"
+                          className={cn(
+                            "flex items-center gap-3 rounded-[var(--r)] border p-2.5 text-start transition-all",
+                            active
+                              ? "border-ink bg-sand shadow-[0_8px_24px_rgba(20,17,13,0.08)]"
+                              : "border-line bg-white hover:border-ink hover:shadow-[0_8px_24px_rgba(20,17,13,0.08)]",
+                          )}
                         >
                           <div
                             className={cn(
@@ -1138,7 +1179,96 @@ export function ListingExplorer({
                   className="h-[620px] w-full"
                 />
 
-                {selectedProject && (
+                {isUnits && selectedUnit && (
+                  <div className="absolute start-3 top-3 z-20 w-[250px] overflow-hidden rounded-[var(--r)] bg-white shadow-[0_16px_40px_rgba(0,0,0,0.2)] animate-pop">
+                    <div
+                      className={cn(
+                        "relative h-[120px] w-full overflow-hidden",
+                        selectedUnit.img === "plan" ? "bg-white" : "bg-stone",
+                      )}
+                    >
+                      <Image
+                        src={ASSETS[selectedUnit.img].src}
+                        alt={`${tCommon(`unitTypes.${selectedUnit.type}`)} ${selectedUnit.id}`}
+                        fill
+                        sizes="250px"
+                        className={
+                          selectedUnit.img === "plan"
+                            ? "object-contain p-2"
+                            : "object-cover"
+                        }
+                      />
+                      <button
+                        type="button"
+                        onClick={() => commitFilters({ sel: null })}
+                        aria-label={tCommon("aria.close")}
+                        className="absolute end-2 top-2 inline-flex size-8 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm transition-colors hover:bg-ink hover:text-white cursor-pointer"
+                      >
+                        <X className="size-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <div className="flex flex-col gap-1.5 p-3 text-start">
+                      <b className="text-sm font-medium text-ink">
+                        {tCommon(`unitTypes.${selectedUnit.type}`)}{" "}
+                        {selectedUnit.id}
+                      </b>
+                      {selectedUnitProject && (
+                        <div className="flex items-center gap-1.5 text-xs text-mute">
+                          <MapPin className="size-3.5 shrink-0" />
+                          <span>
+                            {localized(selectedUnitProject, locale)} ·{" "}
+                            {tCommon(`districts.${selectedUnitProject.d}`)}
+                          </span>
+                        </div>
+                      )}
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-ink2">
+                        <span>
+                          {selectedUnit.beds} {tCommon("units.bed")}
+                        </span>
+                        <span>·</span>
+                        <span>
+                          {selectedUnit.area} {tCommon("units.sqm")}
+                        </span>
+                        <span>·</span>
+                        <span>
+                          {tCommon(
+                            `unitStatuses.${unitStatusOverrides[selectedUnit.id] ?? selectedUnit.status}`,
+                          )}
+                        </span>
+                      </div>
+                      <div className="mt-0.5 flex flex-wrap items-baseline gap-1 text-base font-semibold text-ink">
+                        <CurrencyDisplay amount={selectedUnit.price} />
+                      </div>
+                      <div className="flex flex-col gap-1.5 pt-1">
+                        <Button asChild size="sm" className="w-full">
+                          <Link href={`/units/${selectedUnit.id}`}>
+                            <span>{t("card.viewUnit")}</span>
+                            <ArrowRight className="size-4 rtl:rotate-180" />
+                          </Link>
+                        </Button>
+                        {selectedUnitProject && (
+                          <Button
+                            asChild
+                            variant="outline"
+                            size="sm"
+                            className="w-full"
+                          >
+                            <a
+                              href={`https://www.google.com/maps/search/?api=1&query=${selectedUnitProject.lat},${selectedUnitProject.lon}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <span>{t("map.openInGoogleMaps")}</span>
+                              <ExternalLink className="size-3.5" />
+                            </a>
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {!isUnits && selectedProject && (
                   <div className="absolute start-3 top-3 z-20 w-[250px] overflow-hidden rounded-[var(--r)] bg-white shadow-[0_16px_40px_rgba(0,0,0,0.2)] animate-pop">
                     <div className="relative h-[120px] w-full overflow-hidden bg-stone">
                       <Image

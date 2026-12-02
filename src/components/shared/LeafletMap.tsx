@@ -147,7 +147,7 @@ export function LeafletMap({ pins, hint, className }: LeafletMapProps) {
         const bounds = L.latLngBounds(
           pins.map((p) => [p.lat, p.lon] as [number, number]),
         );
-        map.fitBounds(bounds, { padding: [56, 56], maxZoom: 14, animate: true });
+        map.fitBounds(bounds, { padding: [56, 56], maxZoom: 16, animate: true });
       }
       return;
     }
