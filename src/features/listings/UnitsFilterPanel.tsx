@@ -23,7 +23,6 @@ import {
   AREA_BOUNDS,
   BED_FILTERS,
   PRICE_BOUNDS,
-  type AreaFilter,
   type BedFilter,
   type ListingFilterParams,
 } from "@/lib/schemas/filters";
@@ -75,9 +74,11 @@ export function UnitsFilterPanel({
   const t = useTranslations("Listings");
   const tCommon = useTranslations("Common");
 
-  const [dragArea, setDragArea] = React.useState<number | null>(null);
+  const [dragArea, setDragArea] = React.useState<[number, number] | null>(null);
   const [minPriceDraft, setMinPriceDraft] = React.useState<string | null>(null);
   const [maxPriceDraft, setMaxPriceDraft] = React.useState<string | null>(null);
+  const [minAreaDraft, setMinAreaDraft] = React.useState<string | null>(null);
+  const [maxAreaDraft, setMaxAreaDraft] = React.useState<string | null>(null);
 
   const commitMinPrice = () => {
     if (minPriceDraft === null) return;
@@ -98,21 +99,39 @@ export function UnitsFilterPanel({
     onPriceChange([filters.pmin, clamped]);
     onPriceCommit([filters.pmin, clamped]);
   };
-  const numericArea =
-    filters.area === "any"
-      ? AREA_BOUNDS.min
-      : Number.parseInt(filters.area, 10) || AREA_BOUNDS.min;
-  const displayedArea = dragArea ?? numericArea;
+
+  const commitMinArea = () => {
+    if (minAreaDraft === null) return;
+    const raw = Number(minAreaDraft);
+    setMinAreaDraft(null);
+    if (minAreaDraft.trim() === "" || Number.isNaN(raw)) return;
+    const clamped = Math.max(AREA_BOUNDS.min, Math.min(raw, filters.amax));
+    setDragArea(null);
+    onCommitFilters({ amin: clamped, amax: filters.amax });
+  };
+
+  const commitMaxArea = () => {
+    if (maxAreaDraft === null) return;
+    const raw = Number(maxAreaDraft);
+    setMaxAreaDraft(null);
+    if (maxAreaDraft.trim() === "" || Number.isNaN(raw)) return;
+    const clamped = Math.min(AREA_BOUNDS.max, Math.max(raw, filters.amin));
+    setDragArea(null);
+    onCommitFilters({ amin: filters.amin, amax: clamped });
+  };
+
+  const displayedAmin = dragArea ? dragArea[0] : filters.amin;
+  const displayedAmax = dragArea ? dragArea[1] : filters.amax;
 
   const priceRangeText =
     locale === "ar"
       ? `${formatCompactSar(filters.pmin, locale)} – ${formatCompactSar(filters.pmax, locale)} ر.س`
       : `${formatCompactSar(filters.pmin, locale)} – ${formatCompactSar(filters.pmax, locale)} SAR`;
 
-  const areaRangeText =
-    displayedArea <= AREA_BOUNDS.min
-      ? t("filters.areaAll")
-      : t("filters.areaMin", { min: displayedArea });
+  const areaRangeText = t("filters.areaRangeText", {
+    min: displayedAmin,
+    max: displayedAmax,
+  });
 
   const selectLabelClass =
     "text-[14px] font-normal leading-[22px] text-[#858582]";
@@ -216,18 +235,53 @@ export function UnitsFilterPanel({
               min={AREA_BOUNDS.min}
               max={AREA_BOUNDS.max}
               step={AREA_BOUNDS.step}
-              value={[displayedArea]}
-              onValueChange={([val]) => setDragArea(val)}
-              onValueCommit={([val]) => {
+              minStepsBetweenThumbs={1}
+              value={[displayedAmin, displayedAmax]}
+              onValueChange={([lo, hi]) => setDragArea([lo, hi])}
+              onValueCommit={([lo, hi]) => {
                 setDragArea(null);
-                onCommitFilters({
-                  area: (val <= AREA_BOUNDS.min
-                    ? "any"
-                    : String(val)) as AreaFilter,
-                });
+                onCommitFilters({ amin: lo, amax: hi });
               }}
               aria-label={t("filters.areaLabel")}
             />
+            <div className="mt-1 grid grid-cols-2 gap-2">
+              <Input
+                type="number"
+                inputMode="numeric"
+                min={AREA_BOUNDS.min}
+                max={filters.amax}
+                step={AREA_BOUNDS.step}
+                value={minAreaDraft ?? String(filters.amin)}
+                aria-label={t("filters.minAreaAria")}
+                onChange={(e) => setMinAreaDraft(e.target.value)}
+                onBlur={commitMinArea}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    commitMinArea();
+                  }
+                }}
+                dir="ltr"
+                className="h-9 min-h-0 rounded-none border-[#e4e5e2] bg-white px-2.5 text-[12px] font-light tabular-nums text-[#242725] focus-visible:border-black focus-visible:ring-0"
+              />
+              <Input
+                type="number"
+                inputMode="numeric"
+                min={filters.amin}
+                max={AREA_BOUNDS.max}
+                step={AREA_BOUNDS.step}
+                value={maxAreaDraft ?? String(filters.amax)}
+                aria-label={t("filters.maxAreaAria")}
+                onChange={(e) => setMaxAreaDraft(e.target.value)}
+                onBlur={commitMaxArea}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    commitMaxArea();
+                  }
+                }}
+                dir="ltr"
+                className="h-9 min-h-0 rounded-none border-[#e4e5e2] bg-white px-2.5 text-[12px] font-light tabular-nums text-[#242725] focus-visible:border-black focus-visible:ring-0"
+              />
+            </div>
           </div>
         </div>
       </div>

@@ -201,7 +201,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
                 alt={tHeader("brandAlt")}
                 width={ASSETS.logo_yumn_white.width}
                 height={ASSETS.logo_yumn_white.height}
-                className="h-[66px] w-auto object-contain"
+                className="h-[86px] w-auto object-contain"
               />
             </Link>
             <p className="m-0 max-w-[430px] text-[13px] font-light leading-[20px] text-[#bababa]">

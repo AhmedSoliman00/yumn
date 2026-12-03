@@ -28,6 +28,7 @@ function generateUnits(): Unit[] {
     count: number,
     type: UnitType,
     specs: readonly UnitSpec[],
+    resolvePurpose: (index: number) => "sale" | "rent" = () => "sale",
   ) {
     const perFloor = Math.ceil(count / 4);
     for (let i = 0; i < count; i++) {
@@ -50,6 +51,7 @@ function generateUnits(): Unit[] {
         floor,
         model: spec[4] ?? "",
         bld,
+        purpose: resolvePurpose(i),
         img: idx % 2 ? "plan" : UNIT_IMAGES[(idx >> 1) % UNIT_IMAGES.length],
         ph: UNIT_IMAGES[idx % UNIT_IMAGES.length],
       });
@@ -65,17 +67,31 @@ function generateUnits(): Unit[] {
     [4, 172, 2180000, "available", "C"],
   ]);
 
-  add("m52", "N", 8, "apartment", [
-    [2, 96, 1320000, "available"],
-    [3, 140, 1890000, "reserved"],
-    [1, 62, 890000, "available"],
-    [3, 150, 1980000, "sold"],
-  ]);
+  add(
+    "m52",
+    "N",
+    8,
+    "apartment",
+    [
+      [2, 96, 1320000, "available"],
+      [3, 140, 1890000, "reserved"],
+      [1, 62, 890000, "available"],
+      [3, 150, 1980000, "sold"],
+    ],
+    (i) => (i % 2 === 1 ? "rent" : "sale"),
+  );
 
-  add("mix", "X", 4, "serviced", [
-    [1, 58, 940000, "available"],
-    [2, 92, 1380000, "available"],
-  ]);
+  add(
+    "mix",
+    "X",
+    4,
+    "serviced",
+    [
+      [1, 58, 940000, "available"],
+      [2, 92, 1380000, "available"],
+    ],
+    () => "rent",
+  );
 
   return result;
 }

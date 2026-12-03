@@ -5,6 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { getAllNews } from "@/lib/data/news";
 import { getProjects, getUnits } from "@/lib/data/repository";
+import {
+  SITE_URL,
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { HomeSections } from "@/features/home/HomeSections";
 
@@ -26,36 +31,14 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: {
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
       siteName,
-      locale: locale === "ar" ? "ar_SA" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
-      type: "website",
-      images: [
-        {
-          url: "/images/home_hero.webp",
-          width: 1672,
-          height: 941,
-          alt: siteName,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/images/home_hero.webp"],
-    },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        ar: "/ar",
-        en: "/en",
-        "x-default": "/ar",
-      },
-    },
+      ogImagePath: `/${locale}/opengraph-image`,
+    }),
+    alternates: buildLocalizedAlternates(locale, ""),
   };
 }
 
@@ -79,19 +62,38 @@ export default async function HomePage({
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: locale === "ar" ? "يُمن للاستثمار" : "Yumn Investment",
-    url: "https://yumn.sa",
-    logo: "https://yumn.sa/images/logo_yumn.png",
-    telephone: "+966506093838",
-    email: "info@yumn.sa",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Saud Ibn Faisal Branch Road, Al Sahafah District",
-      addressLocality: "Riyadh",
-      postalCode: "13321",
-      addressCountry: "SA",
-    },
+    "@graph": [
+      {
+        "@type": ["Organization", "RealEstateAgent"],
+        "@id": `${SITE_URL}/#organization`,
+        name: locale === "ar" ? "يُمن للاستثمار" : "Yumn Investment",
+        url: SITE_URL,
+        logo: `${SITE_URL}/images/logo_yumn.png`,
+        telephone: "+966506093838",
+        email: "info@yumn.sa",
+        areaServed: {
+          "@type": "City",
+          name: "Riyadh",
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Saud Ibn Faisal Branch Road, Al Sahafah District",
+          addressLocality: "Riyadh",
+          postalCode: "13321",
+          addressCountry: "SA",
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/${locale}`,
+        name: locale === "ar" ? "يُمن للاستثمار" : "Yumn Investment",
+        inLanguage: locale === "ar" ? "ar-SA" : "en-US",
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+      },
+    ],
   };
 
   return (

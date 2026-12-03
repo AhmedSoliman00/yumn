@@ -7,6 +7,11 @@ import { UnitDetailView } from "@/features/unit-detail/UnitDetailView";
 import { routing } from "@/i18n/routing";
 import { ASSETS } from "@/lib/data/assets";
 import { getProjectBySlug, getUnitById, getUnits } from "@/lib/data/repository";
+import {
+  SITE_URL,
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+} from "@/lib/seo";
 import { formatNumber, localized } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -51,42 +56,20 @@ export async function generateMetadata({
       ? `${unitName} في ${projectName}، حي ${districtName}، الرياض — ${unit.beds} غرف نوم، ${unit.area} ${sqmUnit}، السعر ${formattedPrice} ${currencyCode}.`
       : `${unitName} at ${projectName}, ${districtName}, Riyadh — ${unit.beds} bedrooms, ${unit.area} ${sqmUnit}, ${formattedPrice} ${currencyCode}.`;
 
-  const asset = ASSETS[unit.ph];
   const path = `/units/${unit.id}`;
 
   return {
     title,
     description,
-    openGraph: {
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
       siteName: tMeta("siteName"),
-      locale: locale === "ar" ? "ar_SA" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
-      type: "website",
-      images: [
-        {
-          url: asset.src,
-          width: asset.width,
-          height: asset.height,
-          alt: unitName,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [asset.src],
-    },
-    alternates: {
-      canonical: `/${locale}${path}`,
-      languages: {
-        ar: `/ar${path}`,
-        en: `/en${path}`,
-        "x-default": `/ar${path}`,
-      },
-    },
+      ogImagePath: `/${locale}${path}/opengraph-image`,
+      imageAlt: unitName,
+    }),
+    alternates: buildLocalizedAlternates(locale, path),
   };
 }
 
@@ -116,7 +99,6 @@ export default async function UnitDetailPage({
   const cityName = tCommon(`cities.${project.city}`);
   const unitName = `${tCommon(`unitTypes.${unit.type}`)} ${unit.id}`;
   const asset = ASSETS[unit.ph];
-  const baseUrl = "https://yumn.sa";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -124,8 +106,8 @@ export default async function UnitDetailPage({
       {
         "@type": "RealEstateListing",
         name: `${unitName} — ${projectName}`,
-        url: `${baseUrl}/${locale}/units/${unit.id}`,
-        image: `${baseUrl}${asset.src}`,
+        url: `${SITE_URL}/${locale}/units/${unit.id}`,
+        image: `${SITE_URL}${asset.src}`,
         numberOfRooms: unit.beds,
         floorSize: {
           "@type": "QuantitativeValue",
@@ -134,12 +116,22 @@ export default async function UnitDetailPage({
         },
         offers: {
           "@type": "Offer",
+          url: `${SITE_URL}/${locale}/units/${unit.id}`,
           price: unit.price,
           priceCurrency: "SAR",
+          businessFunction:
+            unit.purpose === "rent"
+              ? "http://purl.org/goodrelations/v1#LeaseOut"
+              : "http://purl.org/goodrelations/v1#Buy",
           availability:
             unit.status === "available"
               ? "https://schema.org/InStock"
               : "https://schema.org/OutOfStock",
+        },
+        containedInPlace: {
+          "@type": "Place",
+          name: projectName,
+          url: `${SITE_URL}/${locale}/projects/${project.slug}`,
         },
         address: {
           "@type": "PostalAddress",
@@ -155,19 +147,19 @@ export default async function UnitDetailPage({
             "@type": "ListItem",
             position: 1,
             name: tUnit("breadcrumbsProjects"),
-            item: `${baseUrl}/${locale}/projects`,
+            item: `${SITE_URL}/${locale}/projects`,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: projectName,
-            item: `${baseUrl}/${locale}/projects/${project.slug}`,
+            item: `${SITE_URL}/${locale}/projects/${project.slug}`,
           },
           {
             "@type": "ListItem",
             position: 3,
             name: unitName,
-            item: `${baseUrl}/${locale}/units/${unit.id}`,
+            item: `${SITE_URL}/${locale}/units/${unit.id}`,
           },
         ],
       },

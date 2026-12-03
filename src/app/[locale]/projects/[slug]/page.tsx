@@ -15,8 +15,13 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { ASSETS } from "@/lib/data/assets";
 import { PROJECTS } from "@/lib/data/projects";
-import { getProjectBySlug } from "@/lib/data/repository";
+import { getProjectBySlug, getUnitsByProject } from "@/lib/data/repository";
 import type { ProjectStatus } from "@/lib/data/types";
+import {
+  SITE_URL,
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+} from "@/lib/seo";
 import { localized } from "@/lib/utils";
 
 const STATUS_BADGE_VARIANT: Record<
@@ -71,42 +76,20 @@ export async function generateMetadata({
       ? `${projectName} — ${kindLabel} في حي ${districtName}، ${cityName}.`
       : `${projectName} — ${kindLabel} in ${districtName}, ${cityName}.`;
 
-  const asset = ASSETS[project.img];
   const path = `/projects/${project.slug}`;
 
   return {
     title,
     description,
-    openGraph: {
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
       siteName: tMeta("siteName"),
-      locale: locale === "ar" ? "ar_SA" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
-      type: "website",
-      images: [
-        {
-          url: asset.src,
-          width: asset.width,
-          height: asset.height,
-          alt: projectName,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [asset.src],
-    },
-    alternates: {
-      canonical: `/${locale}${path}`,
-      languages: {
-        ar: `/ar${path}`,
-        en: `/en${path}`,
-        "x-default": `/ar${path}`,
-      },
-    },
+      ogImagePath: `/${locale}${path}/opengraph-image`,
+      imageAlt: projectName,
+    }),
+    alternates: buildLocalizedAlternates(locale, path),
   };
 }
 
@@ -138,20 +121,38 @@ export default async function ProjectDetailPage({
   const cityName = tCommon(`cities.${project.city}`);
   const kindLabel = locale === "ar" ? project.kar : project.ken;
   const asset = ASSETS[project.img];
-  const baseUrl = "https://yumn.sa";
+  const projectUnits = getUnitsByProject(project.id);
+  const schemaType =
+    project.cat === "commercial"
+      ? "OfficeBuilding"
+      : project.cat === "hospitality"
+        ? "LodgingBusiness"
+        : "Residence";
+  const prices = projectUnits.map((u) => u.price);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Residence",
+        "@type": schemaType,
         name: projectName,
         description:
           project.id === "saleel"
             ? tSaleel("about.description")
             : `${projectName} — ${kindLabel}`,
-        url: `${baseUrl}/${locale}/projects/${project.slug}`,
-        image: `${baseUrl}${asset.src}`,
+        url: `${SITE_URL}/${locale}/projects/${project.slug}`,
+        image: `${SITE_URL}${asset.src}`,
+        ...(prices.length > 0
+          ? {
+              offers: {
+                "@type": "AggregateOffer",
+                priceCurrency: "SAR",
+                lowPrice: Math.min(...prices),
+                highPrice: Math.max(...prices),
+                offerCount: projectUnits.length,
+              },
+            }
+          : {}),
         address: {
           "@type": "PostalAddress",
           addressLocality: districtName,
@@ -171,13 +172,13 @@ export default async function ProjectDetailPage({
             "@type": "ListItem",
             position: 1,
             name: tHeader("projects"),
-            item: `${baseUrl}/${locale}/projects`,
+            item: `${SITE_URL}/${locale}/projects`,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: projectName,
-            item: `${baseUrl}/${locale}/projects/${project.slug}`,
+            item: `${SITE_URL}/${locale}/projects/${project.slug}`,
           },
         ],
       },

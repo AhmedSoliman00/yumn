@@ -8,7 +8,12 @@ import type {
   UnitStatus,
   UnitStatusOverrides,
 } from "./types";
-import { PRICE_BOUNDS, type BedFilter, type ListingFilterParams } from "../schemas/filters";
+import {
+  AREA_BOUNDS,
+  PRICE_BOUNDS,
+  type BedFilter,
+  type ListingFilterParams,
+} from "../schemas/filters";
 
 const UNIT_STATUS_RANK: Record<UnitStatus, number> = {
   available: 0,
@@ -155,6 +160,13 @@ export function filterProjects(
     const projectUnits = allUnits.filter((u) => u.p === project.id);
 
     if (filters.cat !== "all" && project.cat !== filters.cat) return false;
+    if (
+      filters.purpose !== "all" &&
+      project.purpose !== filters.purpose &&
+      !projectUnits.some((u) => u.purpose === filters.purpose)
+    ) {
+      return false;
+    }
     if (filters.city !== "all" && project.city !== filters.city) return false;
     if (filters.dist !== "all" && project.d !== filters.dist) return false;
     if (filters.ptype !== "all" && project.ptype !== filters.ptype) return false;
@@ -213,6 +225,9 @@ export function filterUnits(
     if (!project) return false;
 
     if (filters.cat !== "all" && project.cat !== filters.cat) return false;
+    if (filters.purpose !== "all" && unit.purpose !== filters.purpose) {
+      return false;
+    }
     if (filters.city !== "all" && project.city !== filters.city) return false;
     if (filters.dist !== "all" && project.d !== filters.dist) return false;
     if (filters.ptype !== "all" && project.ptype !== filters.ptype) return false;
@@ -226,7 +241,10 @@ export function filterUnits(
     ) {
       return false;
     }
-    if (filters.area !== "any" && unit.area < Number(filters.area)) {
+    if (
+      (filters.amin > AREA_BOUNDS.min || filters.amax < AREA_BOUNDS.max) &&
+      (unit.area < filters.amin || unit.area > filters.amax)
+    ) {
       return false;
     }
     if (

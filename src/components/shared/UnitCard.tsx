@@ -35,7 +35,7 @@ export function UnitCard({
     savedUnitIds,
     toggleSaveUnit,
     openShare,
-    openBooking,
+    openRegister,
   } = useAppState();
 
   const isList = variant === "list";
@@ -128,7 +128,7 @@ export function UnitCard({
       {effectiveStatus === "available" && (
         <button
           type="button"
-          onClick={() => openBooking(unit.id, false)}
+          onClick={() => openRegister("visit", unit.p, unit.id)}
           className="inline-flex min-h-[44px] flex-1 items-center justify-center border-[0.8px] border-black bg-black px-3 text-[12px] font-normal leading-[17px] text-white transition-colors hover:bg-neutral-800 cursor-pointer"
         >
           {tListings("card.bookUnit")}
@@ -160,6 +160,11 @@ export function UnitCard({
           labelOverride={badgeLabel}
           className="absolute start-[14px] top-[11.6px] z-10"
         />
+        {unit.purpose === "rent" && (
+          <span className="absolute end-[14px] top-[11.6px] z-10 rounded-[3px] bg-accent px-2 py-1 text-[11px] font-medium text-white">
+            {tListings("card.forRent")}
+          </span>
+        )}
 
         <div
           className={cn(

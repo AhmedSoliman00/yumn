@@ -5,6 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { AboutPageView } from "@/features/about/AboutPageView";
 import { routing } from "@/i18n/routing";
+import {
+  SITE_URL,
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+} from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -24,36 +29,14 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: {
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
       siteName,
-      locale: locale === "ar" ? "ar_SA" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
-      type: "website",
-      images: [
-        {
-          url: "/images/about_hero.webp",
-          width: 2048,
-          height: 1152,
-          alt: siteName,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/images/about_hero.webp"],
-    },
-    alternates: {
-      canonical: `/${locale}/about`,
-      languages: {
-        ar: "/ar/about",
-        en: "/en/about",
-        "x-default": "/ar/about",
-      },
-    },
+      ogImagePath: `/${locale}/opengraph-image`,
+    }),
+    alternates: buildLocalizedAlternates(locale, "/about"),
   };
 }
 
@@ -76,7 +59,7 @@ export default async function AboutPage({
       locale === "ar"
         ? "عن يُمن | يُمن للاستثمار"
         : "About Yumn | Yumn Investment",
-    url: `https://yumn.sa/${locale}/about`,
+    url: `${SITE_URL}/${locale}/about`,
     mainEntity: {
       "@type": "Organization",
       name: locale === "ar" ? "يُمن للاستثمار" : "Yumn Investment",

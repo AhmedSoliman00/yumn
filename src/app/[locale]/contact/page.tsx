@@ -5,6 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { ContactPageView } from "@/features/contact/ContactPageView";
 import { routing } from "@/i18n/routing";
+import {
+  SITE_URL,
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+} from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -24,36 +29,14 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: {
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
       siteName,
-      locale: locale === "ar" ? "ar_SA" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
-      type: "website",
-      images: [
-        {
-          url: "/images/contact_map.webp",
-          width: 995,
-          height: 781,
-          alt: siteName,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/images/contact_map.webp"],
-    },
-    alternates: {
-      canonical: `/${locale}/contact`,
-      languages: {
-        ar: "/ar/contact",
-        en: "/en/contact",
-        "x-default": "/ar/contact",
-      },
-    },
+      ogImagePath: `/${locale}/opengraph-image`,
+    }),
+    alternates: buildLocalizedAlternates(locale, "/contact"),
   };
 }
 
@@ -76,7 +59,7 @@ export default async function ContactPage({
       locale === "ar"
         ? "تواصل معنا | يُمن للاستثمار"
         : "Contact Us | Yumn Investment",
-    url: `https://yumn.sa/${locale}/contact`,
+    url: `${SITE_URL}/${locale}/contact`,
     mainEntity: {
       "@type": "Organization",
       name: locale === "ar" ? "يُمن للاستثمار" : "Yumn Investment",

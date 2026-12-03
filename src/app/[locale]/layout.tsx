@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Alexandria } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -9,9 +9,13 @@ import {
 } from "next-intl/server";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { routing } from "@/i18n/routing";
+import {
+  SITE_URL,
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+} from "@/lib/seo";
 import { Toaster } from "@/components/ui/sonner";
 import { AppStateProvider } from "@/features/app-state/AppStateProvider";
-import { PrototypeRibbon } from "@/features/layout/PrototypeRibbon";
 import { SiteHeader } from "@/features/layout/SiteHeader";
 import { SiteFooter } from "@/features/layout/SiteFooter";
 import { FloatingActions } from "@/features/layout/FloatingActions";
@@ -29,6 +33,12 @@ const alexandria = Alexandria({
   variable: "--font-alexandria",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#090c0b",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -50,39 +60,54 @@ export async function generateMetadata({
   const siteName = t("siteName");
 
   return {
-    metadataBase: new URL("https://yumn.sa"),
+    metadataBase: new URL(SITE_URL),
     title,
     description,
-    openGraph: {
+    applicationName: siteName,
+    authors: [{ name: siteName, url: SITE_URL }],
+    creator: siteName,
+    publisher: siteName,
+    keywords:
+      locale === "ar"
+        ? [
+            "يُمن للاستثمار",
+            "عقارات الرياض",
+            "شقق للبيع في الرياض",
+            "شقق للإيجار في الرياض",
+            "سليل التعاون",
+            "التطوير العقاري",
+          ]
+        : [
+            "Yumn Investment",
+            "Riyadh real estate",
+            "apartments in Riyadh",
+            "Saleel Al Taawun",
+            "Saudi real estate development",
+          ],
+    formatDetection: {
+      telephone: false,
+      email: false,
+      address: false,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
       siteName,
-      locale: locale === "ar" ? "ar_SA" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
-      type: "website",
-      images: [
-        {
-          url: "/images/ext_day.jpg",
-          width: 1196,
-          height: 767,
-          alt: siteName,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/images/ext_day.jpg"],
-    },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        ar: "/ar",
-        en: "/en",
-        "x-default": "/ar",
-      },
-    },
+      ogImagePath: `/${locale}/opengraph-image`,
+    }),
+    alternates: buildLocalizedAlternates(locale, ""),
   };
 }
 
@@ -108,7 +133,6 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <DirectionProvider dir={dir}>
             <AppStateProvider>
-              <PrototypeRibbon />
               <SiteHeader />
               {children}
               <SiteFooter />

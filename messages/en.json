@@ -537,6 +537,12 @@
       "projects": "Projects",
       "units": "Units"
     },
+    "purpose": {
+      "ariaLabel": "Offer type",
+      "all": "All",
+      "sale": "For sale",
+      "rent": "For rent"
+    },
     "breadcrumbs": {
       "aria": "Breadcrumb",
       "home": "Home",
@@ -570,8 +576,11 @@
       "minPriceAria": "Min price",
       "maxPriceAria": "Max price",
       "minArea": "Min area",
+      "minAreaAria": "Min area",
+      "maxAreaAria": "Max area",
       "areaLabel": "Area",
-      "areaAll": "1 – 400 m²",
+      "areaAll": "0 – 400 m²",
+      "areaRangeText": "{min} – {max} m²",
       "areaMin": "{min} – 400 m²",
       "anyArea": "Any area",
       "hasAvailableOnly": "With available units only",
@@ -624,8 +633,10 @@
       "from": "From",
       "sample": "sample",
       "discoverProject": "Discover the project",
+      "registerInterest": "Register interest",
+      "forRent": "For rent",
       "viewUnit": "View unit",
-      "bookUnit": "Book unit",
+      "bookUnit": "Register unit",
       "save": "Save",
       "share": "Share"
     }

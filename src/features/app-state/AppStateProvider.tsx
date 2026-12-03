@@ -12,6 +12,7 @@ import type {
 export interface RegisterModalState {
   interest?: string;
   projectId?: string;
+  unitId?: string;
 }
 
 export interface BookingModalState {
@@ -41,7 +42,7 @@ export interface AppStateContextValue {
   unitStatusOverrides: UnitStatusOverrides;
   bookUnit: (unitId: string) => string;
   registerModal: RegisterModalState | null;
-  openRegister: (interest?: string, projectId?: string) => void;
+  openRegister: (interest?: string, projectId?: string, unitId?: string) => void;
   contactOpen: boolean;
   openContact: () => void;
   shareUnitId: string | null;
@@ -141,9 +142,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const openRegister = React.useCallback(
-    (interest?: string, projectId?: string) => {
+    (interest?: string, projectId?: string, unitId?: string) => {
       closeAllModals();
-      setRegisterModal({ interest, projectId });
+      setRegisterModal({ interest, projectId, unitId });
     },
     [closeAllModals],
   );

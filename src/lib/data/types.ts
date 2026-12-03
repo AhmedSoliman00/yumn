@@ -34,6 +34,8 @@ export type DeliveryStatus = "ready" | "construction" | "offplan";
 
 export type ListingScope = "projects" | "units";
 
+export type ListingPurpose = "all" | "sale" | "rent";
+
 export type ListingViewMode = "list" | "grid" | "map";
 
 export type SortOption = "rec" | "low" | "high" | "avail" | "new";
@@ -59,6 +61,7 @@ export interface Project {
   lat: number;
   ptype: ProjectType;
   deliv: DeliveryStatus;
+  purpose: "sale" | "rent";
   prog: number;
   year: number;
   city: CityId;
@@ -81,6 +84,7 @@ export interface Unit {
   floor: FloorIndex;
   model: string;
   bld: BuildingCode;
+  purpose: "sale" | "rent";
   img: AssetKey;
   ph: AssetKey;
 }

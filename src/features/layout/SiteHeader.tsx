@@ -43,7 +43,7 @@ export interface HeaderNavItem {
 export const DEFAULT_HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
   { id: "home", labelKey: "home", href: "/" },
   { id: "projects", labelKey: "projects", href: "/projects", hasProjectDropdown: true },
-  { id: "units", labelKey: "units", href: "/units" },
+  // { id: "units", labelKey: "units", href: "/units" },
   { id: "aboutYumn", labelKey: "aboutYumn", href: "/about" },
   { id: "news", labelKey: "news", href: "/news" },
   { id: "partnerWithUs", labelKey: "partnerWithUs", href: "/partnership" },
@@ -162,7 +162,7 @@ export function SiteHeader({
             width={ASSETS.logo_yumn_white.width}
             height={ASSETS.logo_yumn_white.height}
             priority
-            className="h-[34px] w-auto object-contain"
+            className="h-[44px] w-auto object-contain"
           />
         </Link>
 

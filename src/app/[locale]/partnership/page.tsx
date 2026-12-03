@@ -5,6 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { PartnershipPageView } from "@/features/partnership/PartnershipPageView";
 import { routing } from "@/i18n/routing";
+import {
+  SITE_URL,
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+} from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -24,36 +29,14 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: {
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
       siteName,
-      locale: locale === "ar" ? "ar_SA" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
-      type: "website",
-      images: [
-        {
-          url: "/images/partnership_hero.webp",
-          width: 1920,
-          height: 800,
-          alt: siteName,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/images/partnership_hero.webp"],
-    },
-    alternates: {
-      canonical: `/${locale}/partnership`,
-      languages: {
-        ar: "/ar/partnership",
-        en: "/en/partnership",
-        "x-default": "/ar/partnership",
-      },
-    },
+      ogImagePath: `/${locale}/opengraph-image`,
+    }),
+    alternates: buildLocalizedAlternates(locale, "/partnership"),
   };
 }
 
@@ -76,7 +59,7 @@ export default async function PartnershipPage({
       locale === "ar"
         ? "كن شريكاً مع يُمن | يُمن للاستثمار"
         : "Partner with Yumn | Yumn Investment",
-    url: `https://yumn.sa/${locale}/partnership`,
+    url: `${SITE_URL}/${locale}/partnership`,
     publisher: {
       "@type": "Organization",
       name: locale === "ar" ? "يُمن للاستثمار" : "Yumn Investment",

@@ -28,6 +28,11 @@ export function RegisterModal() {
           <DialogTitle>{tReg("title")}</DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-3.5 p-5.5">
+          {registerModal?.unitId && (
+            <p className="rounded-[var(--r)] border border-line bg-sand px-3 py-2 text-xs font-medium text-ink">
+              {registerModal.unitId}
+            </p>
+          )}
           {registerModal?.interest === "brochure" && (
             <p className="text-sm text-ink2">{tReg("brochureIntro")}</p>
           )}

@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { NewsExplorer } from "@/features/news/NewsExplorer";
 import { NewsFeaturedCarousel } from "@/features/news/NewsFeaturedCarousel";
+import { routing } from "@/i18n/routing";
 import { getAllNews, getFeaturedNews } from "@/lib/data/news";
 import type { Locale } from "@/lib/data/types";
+import {
+  SITE_URL,
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+} from "@/lib/seo";
 
 interface NewsPageProps {
   params: Promise<{ locale: string }>;
@@ -15,46 +23,35 @@ export async function generateMetadata({
   params,
 }: NewsPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const validLocale: Locale = locale === "en" ? "en" : "ar";
-  const t = await getTranslations({
-    locale: validLocale,
-    namespace: "Metadata",
-  });
+  if (!hasLocale(routing.locales, locale)) {
+    return {};
+  }
 
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const title = t("newsTitle");
   const description = t("newsDesc");
+  const siteName = t("siteName");
 
   return {
     title,
     description,
-    openGraph: {
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
-      locale: validLocale === "ar" ? "ar_SA" : "en_US",
-      alternateLocale: validLocale === "ar" ? "en_US" : "ar_SA",
-      type: "website",
-      images: ["/images/news_featured.webp"],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/images/news_featured.webp"],
-    },
-    alternates: {
-      canonical: `/${validLocale}/news`,
-      languages: {
-        ar: "/ar/news",
-        en: "/en/news",
-        "x-default": "/ar/news",
-      },
-    },
+      siteName,
+      ogImagePath: `/${locale}/opengraph-image`,
+    }),
+    alternates: buildLocalizedAlternates(locale, "/news"),
   };
 }
 
 export default async function NewsPage({ params }: NewsPageProps) {
   const { locale } = await params;
-  const validLocale: Locale = locale === "en" ? "en" : "ar";
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+  const validLocale: Locale = locale;
   setRequestLocale(validLocale);
 
   const t = await getTranslations({ locale: validLocale, namespace: "NewsPage" });
@@ -66,11 +63,11 @@ export default async function NewsPage({ params }: NewsPageProps) {
     "@context": "https://schema.org",
     "@type": "Blog",
     name: t("heroTitle"),
-    url: `https://yumn.sa/${validLocale}/news`,
+    url: `${SITE_URL}/${validLocale}/news`,
     publisher: {
       "@type": "Organization",
       name: validLocale === "ar" ? "يُمن للاستثمار" : "Yumn Investment",
-      url: "https://yumn.sa",
+      url: SITE_URL,
     },
   };
 

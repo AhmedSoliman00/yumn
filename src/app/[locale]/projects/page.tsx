@@ -9,16 +9,26 @@ import {
   parseListingFilters,
   type RawSearchParams,
 } from "@/lib/schemas/filters";
+import {
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+  hasEphemeralFilterParams,
+} from "@/lib/seo";
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<RawSearchParams>;
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) {
     return {};
   }
+
+  const resolvedSearchParams = await searchParams;
+  const isEphemeral = hasEphemeralFilterParams(resolvedSearchParams);
 
   const t = await getTranslations({ locale, namespace: "Metadata" });
   const title = t("projectsTitle");
@@ -28,36 +38,15 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: {
+    ...(isEphemeral ? { robots: { index: false, follow: true } } : {}),
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
       siteName,
-      locale: locale === "ar" ? "ar_SA" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
-      type: "website",
-      images: [
-        {
-          url: "/images/ext_wide.jpg",
-          width: 1196,
-          height: 833,
-          alt: siteName,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/images/ext_wide.jpg"],
-    },
-    alternates: {
-      canonical: `/${locale}/projects`,
-      languages: {
-        ar: "/ar/projects",
-        en: "/en/projects",
-        "x-default": "/ar/projects",
-      },
-    },
+      ogImagePath: `/${locale}/opengraph-image`,
+    }),
+    alternates: buildLocalizedAlternates(locale, "/projects"),
   };
 }
 

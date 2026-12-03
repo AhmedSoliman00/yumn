@@ -537,6 +537,12 @@
       "projects": "المشاريع",
       "units": "الوحدات"
     },
+    "purpose": {
+      "ariaLabel": "نوع العرض",
+      "all": "الكل",
+      "sale": "للبيع",
+      "rent": "للإيجار"
+    },
     "breadcrumbs": {
       "aria": "مسار التنقل",
       "home": "الرئيسية",
@@ -570,8 +576,11 @@
       "minPriceAria": "أقل سعر",
       "maxPriceAria": "أعلى سعر",
       "minArea": "أقل مساحة",
+      "minAreaAria": "أقل مساحة",
+      "maxAreaAria": "أعلى مساحة",
       "areaLabel": "المساحة",
-      "areaAll": "1 – 400 م²",
+      "areaAll": "0 – 400 م²",
+      "areaRangeText": "{min} – {max} م²",
       "areaMin": "{min} – 400 م²",
       "anyArea": "أي مساحة",
       "hasAvailableOnly": "المشاريع ذات الوحدات المتاحة فقط",
@@ -624,8 +633,10 @@
       "from": "يبدأ من",
       "sample": "تجريبي",
       "discoverProject": "اكتشف المشروع",
+      "registerInterest": "سجل الاهتمام",
+      "forRent": "للإيجار",
       "viewUnit": "عرض الوحدة",
-      "bookUnit": "احجز الوحدة",
+      "bookUnit": "سجل اهتمام",
       "save": "حفظ",
       "share": "مشاركة"
     }

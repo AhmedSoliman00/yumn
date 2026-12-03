@@ -27,6 +27,16 @@ const PROJECT_VARIANT: Record<
   delivered: "secondary",
 };
 
+const PROJECT_SOLID_VARIANT: Record<
+  ProjectStatus,
+  "solidOk" | "solidWarn" | "solidOff" | "solidNeutral"
+> = {
+  selling: "solidOk",
+  soon: "solidWarn",
+  soldout: "solidOff",
+  delivered: "solidNeutral",
+};
+
 export interface StatusBadgeProps {
   status: UnitStatus | ProjectStatus;
   kind?: "unit" | "project";
@@ -49,8 +59,12 @@ export function StatusBadge({
 
   if (kind === "project") {
     const projectStatus = status as ProjectStatus;
+    const variant =
+      appearance === "solid"
+        ? PROJECT_SOLID_VARIANT[projectStatus]
+        : PROJECT_VARIANT[projectStatus];
     return (
-      <Badge variant={PROJECT_VARIANT[projectStatus]} className={className}>
+      <Badge variant={variant} className={className}>
         {labelOverride ?? tCommon(`projectStatuses.${projectStatus}`)}
       </Badge>
     );

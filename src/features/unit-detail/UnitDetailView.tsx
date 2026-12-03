@@ -24,6 +24,7 @@ import { ASSETS, type AssetKey } from "@/lib/data/assets";
 import { SALEEL_ROOMS } from "@/lib/data/projects";
 import { getSimilarUnits } from "@/lib/data/repository";
 import type { Project, Unit, UnitStatus } from "@/lib/data/types";
+import { SITE_URL } from "@/lib/seo";
 import { cn, formatNumber, localized } from "@/lib/utils";
 
 const UNIT_STATUS_BADGE: Record<UnitStatus, "ok" | "warn" | "off"> = {
@@ -127,7 +128,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
     { label: unitName },
   ];
 
-  const shareUrl = `https://yumn.sa/units/${unit.p}/${unit.id}`;
+  const shareUrl = `${SITE_URL}/${locale}/units/${unit.id}`;
   const shareText = `${unitName} · ${projectName} · ${formatNumber(unit.price)} ${tCommon("units.currencyCode")}`;
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedText = encodeURIComponent(shareText);

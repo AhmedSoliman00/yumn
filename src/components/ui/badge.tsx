@@ -17,6 +17,8 @@ const badgeVariants = cva(
           "h-[31px] rounded-none bg-[#c29959] px-[14px] text-[13.5px] font-light leading-[20.25px] text-white",
         solidOff:
           "h-[31px] rounded-none bg-[#c2595b] px-[14px] text-[13.5px] font-light leading-[20.25px] text-white",
+        solidNeutral:
+          "h-[31px] rounded-none bg-[#4a4a46] px-[14px] text-[13.5px] font-light leading-[20.25px] text-white",
         secondary: "bg-sand text-ink2 border border-line",
         outline: "border border-line bg-white/95 text-ink",
       },

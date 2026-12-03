@@ -3,6 +3,7 @@ import { normalizeArabicDigits } from "./common";
 import type {
   DeliveryStatus,
   DistrictId,
+  ListingPurpose,
   ListingScope,
   ListingViewMode,
   ProjectCategory,
@@ -31,6 +32,7 @@ export type AreaFilter = "any" | `${number}`;
 
 export interface ListingFilterParams {
   scope: ListingScope;
+  purpose: ListingPurpose;
   cat: ProjectCategory;
   q: string;
   city: "all" | "riyadh";
@@ -43,7 +45,8 @@ export interface ListingFilterParams {
   beds: BedFilter;
   pmin: number;
   pmax: number;
-  area: AreaFilter;
+  amin: number;
+  amax: number;
   hasAvail: boolean;
   sort: SortOption;
   view: ListingViewMode;
@@ -52,6 +55,7 @@ export interface ListingFilterParams {
 
 export const DEFAULT_LISTING_FILTERS: ListingFilterParams = {
   scope: "projects",
+  purpose: "all",
   cat: "all",
   q: "",
   city: "all",
@@ -64,7 +68,8 @@ export const DEFAULT_LISTING_FILTERS: ListingFilterParams = {
   beds: "any",
   pmin: PRICE_BOUNDS.min,
   pmax: PRICE_BOUNDS.max,
-  area: "any",
+  amin: AREA_BOUNDS.min,
+  amax: AREA_BOUNDS.max,
   hasAvail: false,
   sort: "rec",
   view: "grid",
@@ -81,6 +86,12 @@ function snapPrice(value: number, fallback: number): number {
   if (!Number.isFinite(value)) return fallback;
   const snapped = Math.round(value / PRICE_BOUNDS.step) * PRICE_BOUNDS.step;
   return Math.max(PRICE_BOUNDS.min, Math.min(PRICE_BOUNDS.max, snapped));
+}
+
+function snapArea(value: number, fallback: number): number {
+  if (!Number.isFinite(value)) return fallback;
+  const snapped = Math.round(value / AREA_BOUNDS.step) * AREA_BOUNDS.step;
+  return Math.max(AREA_BOUNDS.min, Math.min(AREA_BOUNDS.max, snapped));
 }
 
 function parseNumberParam(fallback: number) {
@@ -105,6 +116,7 @@ const booleanParamSchema = z
 
 export const listingFilterSchema = z.object({
   scope: z.enum(["projects", "units"]).catch("projects"),
+  purpose: z.enum(["all", "sale", "rent"]).catch("all"),
   cat: z
     .enum(["all", "residential", "commercial", "hospitality", "mixed"])
     .catch("all"),
@@ -145,26 +157,8 @@ export const listingFilterSchema = z.object({
   beds: z.enum(BED_FILTERS).catch("any"),
   pmin: parseNumberParam(PRICE_BOUNDS.min),
   pmax: parseNumberParam(PRICE_BOUNDS.max),
-  area: z
-    .unknown()
-    .transform((val): AreaFilter => {
-      if (val === "any" || val === undefined || val === null || val === "") {
-        return "any";
-      }
-      const parsed =
-        typeof val === "number"
-          ? val
-          : Number.parseInt(
-              normalizeArabicDigits(String(val)).replace(/[^0-9]/g, ""),
-              10,
-            );
-      if (!Number.isFinite(parsed) || parsed <= AREA_BOUNDS.min) {
-        return "any";
-      }
-      const clamped = Math.min(AREA_BOUNDS.max, Math.max(10, parsed));
-      return String(clamped) as AreaFilter;
-    })
-    .catch("any"),
+  amin: parseNumberParam(AREA_BOUNDS.min),
+  amax: parseNumberParam(AREA_BOUNDS.max),
   hasAvail: booleanParamSchema,
   sort: z.enum(["rec", "low", "high", "avail", "new"]).catch("rec"),
   view: z.enum(["list", "grid", "map"]).catch("grid"),
@@ -181,8 +175,11 @@ export function parseListingFilters(
   rawSearchParams: RawSearchParams = {},
   defaultScope: ListingScope = "projects",
 ): ListingFilterParams {
+  const rawAmin = firstParam(rawSearchParams.amin);
+  const legacyArea = firstParam(rawSearchParams.area);
   const input = {
     scope: firstParam(rawSearchParams.scope) ?? defaultScope,
+    purpose: firstParam(rawSearchParams.purpose),
     cat: firstParam(rawSearchParams.cat),
     q: firstParam(rawSearchParams.q),
     city: firstParam(rawSearchParams.city),
@@ -195,7 +192,8 @@ export function parseListingFilters(
     beds: firstParam(rawSearchParams.beds),
     pmin: firstParam(rawSearchParams.pmin),
     pmax: firstParam(rawSearchParams.pmax),
-    area: firstParam(rawSearchParams.area),
+    amin: rawAmin ?? (legacyArea && legacyArea !== "any" ? legacyArea : undefined),
+    amax: firstParam(rawSearchParams.amax),
     hasAvail: firstParam(rawSearchParams.hasAvail),
     sort: firstParam(rawSearchParams.sort),
     view: firstParam(rawSearchParams.view),
@@ -208,6 +206,12 @@ export function parseListingFilters(
   const pmax = snapPrice(parsed.pmax, PRICE_BOUNDS.max);
   if (pmin > pmax - PRICE_BOUNDS.step) {
     pmin = Math.max(PRICE_BOUNDS.min, pmax - PRICE_BOUNDS.step);
+  }
+
+  let amin = snapArea(parsed.amin, AREA_BOUNDS.min);
+  const amax = snapArea(parsed.amax, AREA_BOUNDS.max);
+  if (amin > amax - AREA_BOUNDS.step) {
+    amin = Math.max(AREA_BOUNDS.min, amax - AREA_BOUNDS.step);
   }
 
   // Normalize scope-specific status and sort just like the prototype
@@ -237,6 +241,8 @@ export function parseListingFilters(
     ...parsed,
     pmin,
     pmax,
+    amin,
+    amax,
     status,
     sort,
   };
@@ -249,6 +255,7 @@ export function serializeListingFilters(
   const params = new URLSearchParams();
 
   if (filters.scope !== defaultScope) params.set("scope", filters.scope);
+  if (filters.purpose !== "all") params.set("purpose", filters.purpose);
   if (filters.cat !== "all") params.set("cat", filters.cat);
   if (filters.q.trim()) params.set("q", filters.q.trim());
   if (filters.city !== "all") params.set("city", filters.city);
@@ -261,7 +268,8 @@ export function serializeListingFilters(
   if (filters.beds !== "any") params.set("beds", filters.beds);
   if (filters.pmin > PRICE_BOUNDS.min) params.set("pmin", String(filters.pmin));
   if (filters.pmax < PRICE_BOUNDS.max) params.set("pmax", String(filters.pmax));
-  if (filters.area !== "any") params.set("area", filters.area);
+  if (filters.amin > AREA_BOUNDS.min) params.set("amin", String(filters.amin));
+  if (filters.amax < AREA_BOUNDS.max) params.set("amax", String(filters.amax));
   if (filters.hasAvail) params.set("hasAvail", "1");
   if (filters.sort !== "rec") params.set("sort", filters.sort);
   if (filters.view !== "grid") params.set("view", filters.view);

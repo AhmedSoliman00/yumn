@@ -5,25 +5,15 @@ import Image from "next/image";
 import { ArrowRight, Building2, MapPin } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CurrencyDisplay } from "@/components/shared/CurrencyDisplay";
+import { StatusBadge } from "@/components/shared/StatusBadge";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { Link } from "@/i18n/navigation";
 import { ASSETS } from "@/lib/data/assets";
 import { getProjectStats } from "@/lib/data/repository";
-import type { ProjectComputed, ProjectStatus } from "@/lib/data/types";
+import type { ProjectComputed } from "@/lib/data/types";
 import { cn, localized } from "@/lib/utils";
-
-const STATUS_BADGE_VARIANT: Record<
-  ProjectStatus,
-  "ok" | "warn" | "off" | "default"
-> = {
-  selling: "ok",
-  soon: "warn",
-  soldout: "off",
-  delivered: "default",
-};
 
 export interface PropertyCardProps {
   project: ProjectComputed;
@@ -39,7 +29,8 @@ export function PropertyCard({
   const locale = useLocale();
   const tCommon = useTranslations("Common");
   const tListings = useTranslations("Listings");
-  const { unitStatusOverrides } = useAppState();
+  const { unitStatusOverrides, openRegister } = useAppState();
+  const canRegister = project.st === "selling" || project.st === "soon";
 
   const isList = variant === "list";
   const asset = ASSETS[project.img];
@@ -53,8 +44,9 @@ export function PropertyCard({
       : `${districtName}, ${cityName}`;
   const kindLabel = locale === "ar" ? project.kar : project.ken;
   const deliveryLabel = tCommon(`deliveryStatuses.${project.deliv}`);
-  const statusLabel = tCommon(`projectStatuses.${project.st}`);
   const categoryLabel = tCommon(`categories.${project.cat}`);
+  const badgeLabel =
+    project.st === "selling" ? tListings("card.availableForSale") : undefined;
   const showStartingPrice =
     project.from !== null &&
     project.st !== "delivered" &&
@@ -93,9 +85,14 @@ export function PropertyCard({
   );
 
   const actionSection = (
-    <div className={cn("flex gap-2", isList ? "w-full" : "mt-auto pt-2.5")}>
+    <div
+      className={cn(
+        "flex flex-wrap gap-2",
+        isList ? "w-full" : "mt-auto pt-2.5",
+      )}
+    >
       {project.hasDetailPage ? (
-        <Button asChild size="sm" className="w-full">
+        <Button asChild size="sm" className="min-w-[120px] flex-1">
           <Link href={`/projects/${project.id}`}>
             <span>{tListings("card.discoverProject")}</span>
             <ArrowRight className="size-4 rtl:rotate-180" />
@@ -105,10 +102,21 @@ export function PropertyCard({
         <Button
           variant="ghost"
           size="sm"
-          className="w-full"
+          className="min-w-[120px] flex-1"
           onClick={() => toast(tCommon("toasts.nextStageSoon"))}
         >
           {tListings("card.discoverProject")}
+        </Button>
+      )}
+      {canRegister && (
+        <Button
+          type="button"
+          variant={project.hasDetailPage ? "outline" : "default"}
+          size="sm"
+          className="min-w-[120px] flex-1"
+          onClick={() => openRegister("visit", project.id)}
+        >
+          {tListings("card.registerInterest")}
         </Button>
       )}
     </div>
@@ -130,14 +138,22 @@ export function PropertyCard({
             : "aspect-[4/3]",
         )}
       >
-        <Badge
-          variant={STATUS_BADGE_VARIANT[project.st]}
-          className="absolute start-3.5 top-3.5 z-10"
-        >
-          {statusLabel}
-        </Badge>
-        <span className="absolute end-3.5 top-3.5 z-10 rounded-[3px] bg-white/92 px-2.5 py-1 text-[11px] font-medium text-ink">
-          {categoryLabel}
+        <StatusBadge
+          status={project.st}
+          kind="project"
+          appearance="solid"
+          labelOverride={badgeLabel}
+          className="absolute start-[14px] top-[11.6px] z-10"
+        />
+        <span className="absolute end-3.5 top-3.5 z-10 flex items-center gap-1.5">
+          {project.purpose === "rent" && (
+            <span className="rounded-[3px] bg-accent px-2 py-1 text-[11px] font-medium text-white">
+              {tListings("card.forRent")}
+            </span>
+          )}
+          <span className="rounded-[3px] bg-white/92 px-2.5 py-1 text-[11px] font-medium text-ink">
+            {categoryLabel}
+          </span>
         </span>
         <Image
           src={asset.src}

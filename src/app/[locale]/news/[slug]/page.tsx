@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { NewsDetailView } from "@/features/news/NewsDetailView";
@@ -7,6 +8,11 @@ import { routing } from "@/i18n/routing";
 import { ASSETS } from "@/lib/data/assets";
 import { getAllNews, getNewsBySlug, getRelatedNews } from "@/lib/data/news";
 import type { Locale } from "@/lib/data/types";
+import {
+  SITE_URL,
+  buildLocalizedAlternates,
+  buildSocialMetadata,
+} from "@/lib/seo";
 
 interface NewsDetailPageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -23,49 +29,37 @@ export async function generateMetadata({
   params,
 }: NewsDetailPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const validLocale: Locale = locale === "en" ? "en" : "ar";
+  if (!hasLocale(routing.locales, locale)) {
+    return {};
+  }
+
   const article = getNewsBySlug(slug);
-  const tMeta = await getTranslations({
-    locale: validLocale,
-    namespace: "Metadata",
-  });
+  const tMeta = await getTranslations({ locale, namespace: "Metadata" });
+  const siteName = tMeta("siteName");
 
   if (!article) {
     return { title: tMeta("newsTitle") };
   }
 
-  const isAr = validLocale === "ar";
+  const isAr = locale === "ar";
   const articleTitle = isAr ? article.titleAr : article.titleEn;
   const description = isAr ? article.excerptAr : article.excerptEn;
-  const title = `${articleTitle} | ${tMeta("siteName")}`;
-  const imageSrc = ASSETS[article.img].src;
+  const title = `${articleTitle} | ${siteName}`;
 
   return {
     title,
     description,
-    openGraph: {
+    ...buildSocialMetadata({
+      locale,
       title,
       description,
-      locale: isAr ? "ar_SA" : "en_US",
-      alternateLocale: isAr ? "en_US" : "ar_SA",
+      siteName,
+      ogImagePath: `/${locale}/news/${slug}/opengraph-image`,
+      imageAlt: articleTitle,
       type: "article",
       publishedTime: article.dateIso,
-      images: [imageSrc],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [imageSrc],
-    },
-    alternates: {
-      canonical: `/${validLocale}/news/${slug}`,
-      languages: {
-        ar: `/ar/news/${slug}`,
-        en: `/en/news/${slug}`,
-        "x-default": `/ar/news/${slug}`,
-      },
-    },
+    }),
+    alternates: buildLocalizedAlternates(locale, `/news/${slug}`),
   };
 }
 
@@ -73,7 +67,10 @@ export default async function NewsDetailPage({
   params,
 }: NewsDetailPageProps) {
   const { locale, slug } = await params;
-  const validLocale: Locale = locale === "en" ? "en" : "ar";
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+  const validLocale: Locale = locale;
   setRequestLocale(validLocale);
 
   const article = getNewsBySlug(slug);
@@ -92,8 +89,8 @@ export default async function NewsDetailPage({
     headline: title,
     description,
     datePublished: article.dateIso,
-    image: `https://yumn.sa${ASSETS[article.img].src}`,
-    url: `https://yumn.sa/${validLocale}/news/${slug}`,
+    image: `${SITE_URL}${ASSETS[article.img].src}`,
+    url: `${SITE_URL}/${validLocale}/news/${slug}`,
     author: {
       "@type": "Organization",
       name: isAr ? article.authorAr : article.authorEn,
@@ -101,7 +98,7 @@ export default async function NewsDetailPage({
     publisher: {
       "@type": "Organization",
       name: isAr ? "يُمن للاستثمار" : "Yumn Investment",
-      url: "https://yumn.sa",
+      url: SITE_URL,
     },
   };
 

@@ -2,8 +2,10 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { getAllNews } from "@/lib/data/news";
 import { getProjects, getUnits } from "@/lib/data/repository";
+import { SITE_URL } from "@/lib/seo";
 
-const BASE_URL = "https://yumn.sa";
+const BASE_URL = SITE_URL;
+const STATIC_LAST_MODIFIED = new Date("2026-12-03T00:00:00Z");
 
 function buildAlternates(path: string) {
   return {
@@ -35,36 +37,40 @@ function createLocalizedEntries(
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const projects = getProjects();
   const units = getUnits();
   const newsArticles = getAllNews();
 
   const staticEntries: MetadataRoute.Sitemap = [
-    ...createLocalizedEntries("", now, "weekly", 1.0),
-    ...createLocalizedEntries("/projects", now, "weekly", 0.9),
-    ...createLocalizedEntries("/units", now, "daily", 0.9),
-    ...createLocalizedEntries("/news", now, "weekly", 0.8),
-    ...createLocalizedEntries("/about", now, "monthly", 0.8),
-    ...createLocalizedEntries("/partnership", now, "monthly", 0.8),
-    ...createLocalizedEntries("/contact", now, "monthly", 0.8),
+    ...createLocalizedEntries("", STATIC_LAST_MODIFIED, "weekly", 1.0),
+    ...createLocalizedEntries("/projects", STATIC_LAST_MODIFIED, "weekly", 0.9),
+    ...createLocalizedEntries("/units", STATIC_LAST_MODIFIED, "daily", 0.9),
+    ...createLocalizedEntries("/news", STATIC_LAST_MODIFIED, "weekly", 0.8),
+    ...createLocalizedEntries("/about", STATIC_LAST_MODIFIED, "monthly", 0.8),
+    ...createLocalizedEntries("/partnership", STATIC_LAST_MODIFIED, "monthly", 0.8),
+    ...createLocalizedEntries("/contact", STATIC_LAST_MODIFIED, "monthly", 0.8),
   ];
 
   const newsEntries: MetadataRoute.Sitemap = newsArticles.flatMap((article) =>
-    createLocalizedEntries(`/news/${article.slug}`, now, "monthly", 0.7),
+    createLocalizedEntries(
+      `/news/${article.slug}`,
+      new Date(article.dateIso),
+      "monthly",
+      0.7,
+    ),
   );
 
   const projectEntries: MetadataRoute.Sitemap = projects.flatMap((project) =>
     createLocalizedEntries(
       `/projects/${project.slug}`,
-      now,
+      STATIC_LAST_MODIFIED,
       "weekly",
       project.id === "saleel" ? 0.9 : 0.8,
     ),
   );
 
   const unitEntries: MetadataRoute.Sitemap = units.flatMap((unit) =>
-    createLocalizedEntries(`/units/${unit.id}`, now, "daily", 0.7),
+    createLocalizedEntries(`/units/${unit.id}`, STATIC_LAST_MODIFIED, "daily", 0.7),
   );
 
   return [...staticEntries, ...newsEntries, ...projectEntries, ...unitEntries];
