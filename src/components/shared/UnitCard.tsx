@@ -9,7 +9,7 @@ import { StatusBadge } from "@/components/shared/StatusBadge";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { Link } from "@/i18n/navigation";
 import { ASSETS } from "@/lib/data/assets";
-import { PROJECTS } from "@/lib/data/projects";
+import { getProjectBySlug } from "@/lib/data/repository";
 import type { Unit } from "@/lib/data/types";
 import { cn, localized } from "@/lib/utils";
 
@@ -43,7 +43,7 @@ export function UnitCard({
   const isSaved = Boolean(savedUnitIds[unit.id]);
   const isPlan = unit.img === "plan";
   const asset = ASSETS[unit.img];
-  const project = PROJECTS.find((p) => p.id === unit.p);
+  const project = getProjectBySlug(unit.p);
   const projectName = project ? localized(project, locale) : unit.p;
   const districtName = project ? tCommon(`districts.${project.d}`) : "";
   const unitName = `${tCommon(`unitTypes.${unit.type}`)} ${unit.id}`;

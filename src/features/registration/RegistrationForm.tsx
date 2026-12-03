@@ -22,7 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PROJECTS } from "@/lib/data/projects";
+import { getProjects } from "@/lib/data/repository";
 import {
   createRegistrationSchema,
   REGISTRATION_INTERESTS,
@@ -93,7 +93,7 @@ export function RegistrationForm({
   const activeSubmitted = submitted?.key === propKey ? submitted : null;
 
   const activeProjects = React.useMemo(
-    () => PROJECTS.filter((p) => p.st === "selling" || p.st === "soon"),
+    () => getProjects().filter((p) => p.st === "selling" || p.st === "soon"),
     [],
   );
 

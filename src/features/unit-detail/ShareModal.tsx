@@ -12,8 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { CurrencyDisplay } from "@/components/shared/CurrencyDisplay";
 import { useAppState } from "@/features/app-state/AppStateProvider";
-import { PROJECTS } from "@/lib/data/projects";
-import { getUnitById } from "@/lib/data/repository";
+import { getProjectBySlug, getUnitById } from "@/lib/data/repository";
 import { formatNumber, localized } from "@/lib/utils";
 
 async function copyToClipboard(text: string): Promise<boolean> {
@@ -53,7 +52,7 @@ export function ShareModal() {
   );
 
   const project = React.useMemo(
-    () => (unit ? PROJECTS.find((p) => p.id === unit.p) : undefined),
+    () => (unit ? getProjectBySlug(unit.p) : undefined),
     [unit],
   );
 

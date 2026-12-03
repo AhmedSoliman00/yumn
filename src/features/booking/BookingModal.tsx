@@ -23,8 +23,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { CurrencyDisplay } from "@/components/shared/CurrencyDisplay";
 import { useAppState } from "@/features/app-state/AppStateProvider";
-import { PROJECTS } from "@/lib/data/projects";
-import { getUnitById } from "@/lib/data/repository";
+import { getProjectBySlug, getUnitById } from "@/lib/data/repository";
 import type { Project, Unit } from "@/lib/data/types";
 import {
   createBookingContactSchema,
@@ -54,7 +53,7 @@ export function BookingModal() {
   );
 
   const project = React.useMemo(
-    () => (unit ? PROJECTS.find((p) => p.id === unit.p) : undefined),
+    () => (unit ? getProjectBySlug(unit.p) : undefined),
     [unit],
   );
 

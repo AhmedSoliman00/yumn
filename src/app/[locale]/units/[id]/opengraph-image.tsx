@@ -1,8 +1,12 @@
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ASSETS } from "@/lib/data/assets";
-import { DISTRICTS } from "@/lib/data/projects";
-import { getProjectBySlug, getUnitById, getUnits } from "@/lib/data/repository";
+import {
+  getDistricts,
+  getProjectBySlug,
+  getUnitById,
+  getUnits,
+} from "@/lib/data/repository";
 import { renderBrandedOgImage } from "@/lib/og";
 import { OG_IMAGE_SIZE } from "@/lib/seo";
 import { formatNumber } from "@/lib/utils";
@@ -49,7 +53,7 @@ export default async function UnitOpenGraphImage({
     notFound();
   }
 
-  const district = DISTRICTS[project.d].en;
+  const district = getDistricts()[project.d].en;
   const typeLabel = UNIT_TYPE_LABEL[unit.type] ?? "Unit";
   const statusInfo = UNIT_STATUS_BADGE[unit.status] ?? {
     label: "UNIT",

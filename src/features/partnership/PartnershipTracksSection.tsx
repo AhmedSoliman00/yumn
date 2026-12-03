@@ -7,17 +7,22 @@ import {
   type PartnershipTrack,
 } from "@/lib/schemas/partnership";
 
-export interface PartnershipTracksSectionProps {
-  onSelectTrack: (track: PartnershipTrack) => void;
-}
-
 /**
  * Collaboration tracks grid allowing visitors to pick a partnership path and jump to the form.
  */
-export function PartnershipTracksSection({
-  onSelectTrack,
-}: PartnershipTracksSectionProps) {
+export function PartnershipTracksSection() {
   const t = useTranslations("PartnershipPage");
+
+  const handleSelectTrack = (track: PartnershipTrack) => {
+    window.dispatchEvent(
+      new CustomEvent<PartnershipTrack>("yumn:select-partnership-track", {
+        detail: track,
+      }),
+    );
+    document
+      .getElementById("partnership-form")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <section className="bg-white pt-16 lg:pt-[112px]">
@@ -58,7 +63,7 @@ export function PartnershipTracksSection({
 
               <button
                 type="button"
-                onClick={() => onSelectTrack(track)}
+                onClick={() => handleSelectTrack(track)}
                 className="group mt-auto inline-flex h-[41px] min-h-[41px] items-center justify-center gap-3 border border-[#242725] bg-transparent px-[22px] text-[14px] font-normal leading-[22px] text-[#242725] transition-colors hover:bg-[#242725] hover:text-white cursor-pointer"
               >
                 <span>{t("trackCta")}</span>

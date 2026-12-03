@@ -1,9 +1,26 @@
-import { DISTRICTS, PROJECTS } from "./projects";
+import {
+  DISTRICTS,
+  KEY_LOCATIONS,
+  PARTNERS,
+  PROJECTS,
+  SALEEL_AMENITIES,
+  SALEEL_DISTANCES,
+  SALEEL_GALLERY,
+  SALEEL_ROOMS,
+} from "./projects";
 import { UNITS } from "./units";
 import type {
+  Amenity,
+  DistrictId,
+  DistrictInfo,
+  GalleryItem,
+  KeyLocation,
+  Partner,
   ProjectComputed,
   ProjectStats,
   ProjectStatus,
+  RoomDimension,
+  SaleelDistance,
   Unit,
   UnitStatus,
   UnitStatusOverrides,
@@ -46,6 +63,34 @@ function getProjectSearchText(project: {
 }): string {
   const district = DISTRICTS[project.d];
   return `${project.ar} ${project.en} ${project.code} ${district.ar} ${district.en}`.toLowerCase();
+}
+
+export function getDistricts(): Record<DistrictId, DistrictInfo> {
+  return DISTRICTS;
+}
+
+export function getKeyLocations(): KeyLocation[] {
+  return KEY_LOCATIONS;
+}
+
+export function getSaleelDistances(): SaleelDistance[] {
+  return SALEEL_DISTANCES;
+}
+
+export function getPartners(): Partner[] {
+  return PARTNERS;
+}
+
+export function getSaleelGallery(): GalleryItem[] {
+  return SALEEL_GALLERY;
+}
+
+export function getSaleelAmenities(): Amenity[] {
+  return SALEEL_AMENITIES;
+}
+
+export function getSaleelRooms(): RoomDimension[] {
+  return SALEEL_ROOMS;
 }
 
 export function getUnits(overrides?: UnitStatusOverrides): Unit[] {

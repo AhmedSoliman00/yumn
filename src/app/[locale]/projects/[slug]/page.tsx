@@ -14,8 +14,11 @@ import { RegistrationForm } from "@/features/registration/RegistrationForm";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { ASSETS } from "@/lib/data/assets";
-import { PROJECTS } from "@/lib/data/projects";
-import { getProjectBySlug, getUnitsByProject } from "@/lib/data/repository";
+import {
+  getProjectBySlug,
+  getProjects,
+  getUnitsByProject,
+} from "@/lib/data/repository";
 import type { ProjectStatus } from "@/lib/data/types";
 import {
   SITE_URL,
@@ -36,7 +39,7 @@ const STATUS_BADGE_VARIANT: Record<
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    PROJECTS.map((project) => ({
+    getProjects().map((project) => ({
       locale,
       slug: project.slug,
     })),

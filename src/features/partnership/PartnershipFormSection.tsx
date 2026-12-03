@@ -31,16 +31,14 @@ import {
   type PartnershipTrack,
 } from "@/lib/schemas/partnership";
 
-export interface PartnershipFormSectionProps {
-  selectedTrack?: PartnershipTrack;
-}
-
 /**
  * Partnership enquiry section with intro statement and Zod-validated shadcn form.
  */
 export function PartnershipFormSection({
   selectedTrack,
-}: PartnershipFormSectionProps) {
+}: {
+  selectedTrack?: PartnershipTrack;
+}) {
   const t = useTranslations("PartnershipPage");
   const tVal = useTranslations("Validation");
   const [submittedName, setSubmittedName] = React.useState<string | null>(null);
@@ -67,6 +65,19 @@ export function PartnershipFormSection({
       form.setValue("track", selectedTrack, { shouldValidate: true });
     }
   }, [selectedTrack, form]);
+
+  React.useEffect(() => {
+    const onSelectTrack = (event: Event) => {
+      const track = (event as CustomEvent<PartnershipTrack>).detail;
+      if (track) {
+        form.setValue("track", track, { shouldValidate: true });
+      }
+    };
+    window.addEventListener("yumn:select-partnership-track", onSelectTrack);
+    return () => {
+      window.removeEventListener("yumn:select-partnership-track", onSelectTrack);
+    };
+  }, [form]);
 
   const handleSubmit = (values: PartnershipFormValues) => {
     const cleanName = values.fullName.trim();

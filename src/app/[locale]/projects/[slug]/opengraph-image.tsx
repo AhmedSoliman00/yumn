@@ -1,8 +1,11 @@
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ASSETS } from "@/lib/data/assets";
-import { DISTRICTS, PROJECTS } from "@/lib/data/projects";
-import { getProjectBySlug } from "@/lib/data/repository";
+import {
+  getDistricts,
+  getProjectBySlug,
+  getProjects,
+} from "@/lib/data/repository";
 import { renderBrandedOgImage } from "@/lib/og";
 import { OG_IMAGE_SIZE } from "@/lib/seo";
 import { formatNumber } from "@/lib/utils";
@@ -24,7 +27,7 @@ const STATUS_BADGE: Record<
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    PROJECTS.map((project) => ({
+    getProjects().map((project) => ({
       locale,
       slug: project.slug,
     })),
@@ -42,7 +45,7 @@ export default async function ProjectOpenGraphImage({
     notFound();
   }
 
-  const district = DISTRICTS[project.d].en;
+  const district = getDistricts()[project.d].en;
   const asset = ASSETS[project.img];
   const statusInfo = STATUS_BADGE[project.st] ?? {
     label: "YUMN PROJECT",

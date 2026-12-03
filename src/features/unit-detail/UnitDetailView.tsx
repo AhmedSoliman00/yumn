@@ -21,8 +21,7 @@ import { SectionHeader } from "@/components/shared/SectionHeader";
 import { UnitCard } from "@/components/shared/UnitCard";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { ASSETS, type AssetKey } from "@/lib/data/assets";
-import { SALEEL_ROOMS } from "@/lib/data/projects";
-import { getSimilarUnits } from "@/lib/data/repository";
+import { getSaleelRooms, getSimilarUnits } from "@/lib/data/repository";
 import type { Project, Unit, UnitStatus } from "@/lib/data/types";
 import { SITE_URL } from "@/lib/seo";
 import { cn, formatNumber, localized } from "@/lib/utils";
@@ -451,7 +450,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {SALEEL_ROOMS.map((room) => (
+                      {getSaleelRooms().map((room) => (
                         <TableRow key={room.index}>
                           <TableCell className="text-mute">
                             {room.index}

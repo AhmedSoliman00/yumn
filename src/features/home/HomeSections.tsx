@@ -8,7 +8,7 @@ import { NewsCard } from "@/features/news/NewsCard";
 import { Link } from "@/i18n/navigation";
 import { ASSETS, type AssetKey } from "@/lib/data/assets";
 import type { NewsArticle } from "@/lib/data/news";
-import { PARTNERS } from "@/lib/data/projects";
+import { getPartners } from "@/lib/data/repository";
 import type {
   Locale,
   ProjectCategoryStrict,
@@ -496,7 +496,7 @@ export function HomeSections({
         </div>
 
         <div className="mt-10 grid grid-cols-3 items-center justify-items-center gap-6 sm:grid-cols-5 lg:gap-12">
-          {PARTNERS.map((partner) => (
+          {getPartners().map((partner) => (
             <div
               key={partner.id}
               className="flex h-[84px] w-full items-center justify-center p-2 opacity-90 transition-opacity hover:opacity-100"
