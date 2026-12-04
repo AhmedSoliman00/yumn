@@ -194,14 +194,14 @@ export function SiteFooter({ className }: SiteFooterProps) {
       <div className="mx-auto w-full max-w-[1252px] px-6">
         {/* Top 4-column grid */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-[55px]">
-          <div className="flex flex-col gap-[22px]">
+          <div className="flex flex-col items-start gap-[22px]">
             <Link href="/" aria-label={tHeader("brandAlt")} className="inline-flex w-fit">
               <Image
                 src={ASSETS.logo_yumn_white.src}
                 alt={tHeader("brandAlt")}
                 width={ASSETS.logo_yumn_white.width}
                 height={ASSETS.logo_yumn_white.height}
-                className="h-[86px] w-auto object-contain"
+                className="h-[58px] w-auto object-contain object-left rtl:object-right"
               />
             </Link>
             <p className="m-0 max-w-[430px] text-[13px] font-light leading-[20px] text-[#bababa]">

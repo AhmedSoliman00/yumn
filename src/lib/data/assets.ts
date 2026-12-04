@@ -85,7 +85,7 @@ export const ASSETS: Record<AssetKey, AssetMeta> = {
   "p_alramz": { src: "/images/p_alramz.webp", width: 420, height: 138 },
   "p_mena": { src: "/images/p_mena.webp", width: 420, height: 127 },
   "founder": { src: "/images/founder.webp", width: 400, height: 400 },
-  "logo_yumn_white": { src: "/images/logo_yumn_white.webp", width: 2172, height: 724 },
+  "logo_yumn_white": { src: "/images/logo_yumn_white.webp", width: 1731, height: 398 },
   "contact_map": { src: "/images/contact_map.webp", width: 995, height: 781 },
   "partnership_hero": { src: "/images/partnership_hero.webp", width: 1920, height: 800 },
   "about_hero": { src: "/images/about_hero.webp", width: 2048, height: 1152 },

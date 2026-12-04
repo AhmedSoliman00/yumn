@@ -158,7 +158,7 @@ export function FeaturedProjectSpotlight() {
           <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row">
             <Link
               href="/projects/saleel"
-              className="inline-flex h-[54px] flex-1 items-center justify-center gap-3 bg-black px-6 text-[14px] font-normal text-white transition-colors hover:bg-neutral-900"
+              className="inline-flex h-[54px] shrink-0 items-center justify-center gap-3 bg-black px-6 text-[14px] font-normal text-white transition-colors hover:bg-neutral-900 sm:flex-1"
             >
               <span>{t("viewProject")}</span>
               <Image

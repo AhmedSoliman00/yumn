@@ -136,8 +136,8 @@ export async function renderBrandedOgImage({
             <img
               src={logoUri}
               alt="Yumn Investment"
-              width={186}
-              height={62}
+              width={200}
+              height={46}
               style={{ objectFit: "contain" }}
             />
           </div>

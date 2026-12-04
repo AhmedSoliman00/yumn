@@ -495,18 +495,18 @@ export function HomeSections({
           />
         </div>
 
-        <div className="mt-10 grid grid-cols-3 items-center justify-items-center gap-6 sm:grid-cols-5 lg:gap-12">
+        <div className="mt-10 grid grid-cols-2 items-center justify-items-center gap-4 sm:grid-cols-3 md:grid-cols-5 lg:gap-12">
           {getPartners().map((partner) => (
             <div
               key={partner.id}
-              className="flex h-[84px] w-full items-center justify-center p-2 opacity-90 transition-opacity hover:opacity-100"
+              className="flex h-[84px] w-full min-w-0 items-center justify-center overflow-hidden p-2 opacity-90 transition-opacity hover:opacity-100"
             >
               <Image
                 src={ASSETS[partner.img].src}
                 alt={localized(partner, locale)}
                 width={ASSETS[partner.img].width}
                 height={ASSETS[partner.img].height}
-                className="h-auto max-h-[64px] w-auto max-w-[130px] object-contain"
+                className="h-auto max-h-[56px] w-auto max-w-full object-contain sm:max-h-[64px] sm:max-w-[140px]"
               />
             </div>
           ))}

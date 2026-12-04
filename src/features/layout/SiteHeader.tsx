@@ -162,7 +162,7 @@ export function SiteHeader({
             width={ASSETS.logo_yumn_white.width}
             height={ASSETS.logo_yumn_white.height}
             priority
-            className="h-[44px] w-auto object-contain"
+            className="h-[34px] w-auto object-contain"
           />
         </Link>
 
