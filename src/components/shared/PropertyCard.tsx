@@ -4,7 +4,6 @@ import * as React from "react";
 import Image from "next/image";
 import { Building2, Heart, MapPin, Share2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CurrencyDisplay } from "@/components/shared/CurrencyDisplay";
 import { StatusBadge } from "@/components/shared/StatusBadge";
@@ -98,30 +97,19 @@ export function PropertyCard({
         isList ? "w-full" : "mt-auto pt-2.5",
       )}
     >
-      {project.hasDetailPage ? (
-        <Button
-          asChild
-          size="sm"
-          className="min-w-0 flex-1 px-3 text-[12.5px] sm:px-4 sm:text-[13px]"
-        >
-          <Link href={`/projects/${project.id}`}>
-            <span>{tListings("card.discoverProject")}</span>
-          </Link>
-        </Button>
-      ) : (
-        <Button
-          variant="ghost"
-          size="sm"
-          className="min-w-0 flex-1 px-3 text-[12.5px] sm:px-4 sm:text-[13px]"
-          onClick={() => toast(tCommon("toasts.nextStageSoon"))}
-        >
-          {tListings("card.discoverProject")}
-        </Button>
-      )}
+      <Button
+        asChild
+        size="sm"
+        className="min-w-0 flex-1 px-3 text-[12.5px] sm:px-4 sm:text-[13px]"
+      >
+        <Link href={`/projects/${project.id}`}>
+          <span>{tListings("card.discoverProject")}</span>
+        </Link>
+      </Button>
       {canRegister && (
         <Button
           type="button"
-          variant={project.hasDetailPage ? "outline" : "default"}
+          variant="outline"
           size="sm"
           className="min-w-0 flex-1 px-3 text-[12.5px] sm:px-4 sm:text-[13px]"
           onClick={() => openRegister("interest", project.id)}

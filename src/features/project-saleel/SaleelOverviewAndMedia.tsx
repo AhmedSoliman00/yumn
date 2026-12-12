@@ -1,18 +1,16 @@
 "use client";
 
 import * as React from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
-import { KeyRound, Leaf, ShieldCheck, Sparkles, Sun, Users } from "lucide-react";
+import { ExternalLink, KeyRound, Leaf, ShieldCheck, Sparkles, Sun, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { AnimatedCounter } from "@/components/shared/AnimatedCounter";
 import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
-import type { MapPinItem } from "@/components/shared/RiyadhVectorMap";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import type { LightboxItem } from "@/features/app-state/AppStateProvider";
 import { ASSETS } from "@/lib/data/assets";
 import {
-  getKeyLocations,
   getSaleelAmenities,
   getSaleelDistances,
   getSaleelGallery,
@@ -23,14 +21,6 @@ import type {
   ProjectStats,
 } from "@/lib/data/types";
 import { cn, localized } from "@/lib/utils";
-
-const RiyadhVectorMap = dynamic(
-  () =>
-    import("@/components/shared/RiyadhVectorMap").then(
-      (mod) => mod.RiyadhVectorMap,
-    ),
-  { ssr: false },
-);
 
 const AMENITY_ICON_MAP: Record<
   AmenityIcon,
@@ -64,11 +54,11 @@ export function SaleelOverviewAndMedia({
 }: SaleelOverviewAndMediaProps) {
   const locale = useLocale();
   const tSaleel = useTranslations("Saleel");
+  const tListings = useTranslations("Listings");
 
   const distances = React.useMemo(() => getSaleelDistances(), []);
   const gallery = React.useMemo(() => getSaleelGallery(), []);
   const amenities = React.useMemo(() => getSaleelAmenities(), []);
-  const keyLocations = React.useMemo(() => getKeyLocations(), []);
 
   const galleryItems: LightboxItem[] = React.useMemo(
     () =>
@@ -94,33 +84,16 @@ export function SaleelOverviewAndMedia({
     [tSaleel],
   );
 
-  const mapPins: MapPinItem[] = React.useMemo(() => {
-    const sitePin: MapPinItem = {
-      id: "saleel-site",
-      lon: project.lon,
-      lat: project.lat,
-      label: localized(project, locale),
-      kind: "site",
-    };
-
-    const landmarkPins: MapPinItem[] = keyLocations.map((loc, idx) => ({
-      id: `key-loc-${idx}`,
-      lon: loc.lon,
-      lat: loc.lat,
-      label: localized(loc, locale),
-      subLabel: formatMinutesLabel(loc.minutes),
-      kind: "key",
-    }));
-
-    return [sitePin, ...landmarkPins];
-  }, [project, keyLocations, locale, formatMinutesLabel]);
+  const projectName = localized(project, locale);
+  const embedMapUrl = `https://maps.google.com/maps?q=${project.lat},${project.lon}&hl=${locale}&z=15&output=embed`;
+  const externalMapUrl = `https://www.google.com/maps/search/?api=1&query=${project.lat},${project.lon}`;
 
   const donutStrokeDash = `${((stats.spct / 100) * DONUT_CIRCUMFERENCE).toFixed(1)} ${DONUT_CIRCUMFERENCE.toFixed(1)}`;
 
   return (
     <>
       {/* Availability Section (#p-avail) */}
-      <section id="p-avail" className="scroll-mt-[126px] bg-sand py-14">
+      <section id="p-avail" className="relative z-10 scroll-mt-[126px] bg-sand py-14">
         <div className="wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <RevealOnScroll>
             <div className="flex flex-col items-center gap-7 rounded-none border border-line bg-white p-7 sm:flex-row">
@@ -153,7 +126,7 @@ export function SaleelOverviewAndMedia({
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-tight">
                   <span className="text-[26px] font-bold text-ink">
-                    {stats.spct}%
+                    <AnimatedCounter target={stats.spct} suffix="%" />
                   </span>
                   <small className="mt-1 max-w-[110px] text-xs font-semibold text-mute">
                     {tSaleel("availability.soldAndReserved")}
@@ -166,31 +139,41 @@ export function SaleelOverviewAndMedia({
                   <span className="text-ink2">
                     {tSaleel("availability.totalUnits")}
                   </span>
-                  <b className="text-xl text-ink">{stats.total}</b>
+                  <b className="text-xl text-ink">
+                    <AnimatedCounter target={stats.total} />
+                  </b>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-2.5 font-semibold">
                   <span className="text-ink2">
                     {tSaleel("availability.available")}
                   </span>
-                  <b className="text-xl text-ink">{stats.avail}</b>
+                  <b className="text-xl text-ink">
+                    <AnimatedCounter target={stats.avail} />
+                  </b>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-2.5 font-semibold">
                   <span className="text-ink2">
                     {tSaleel("availability.reserved")}
                   </span>
-                  <b className="text-xl text-ink">{stats.reserved}</b>
+                  <b className="text-xl text-ink">
+                    <AnimatedCounter target={stats.reserved} />
+                  </b>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-2.5 font-semibold">
                   <span className="text-ink2">
                     {tSaleel("availability.sold")}
                   </span>
-                  <b className="text-xl text-ink">{stats.sold}</b>
+                  <b className="text-xl text-ink">
+                    <AnimatedCounter target={stats.sold} />
+                  </b>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-2.5 font-semibold">
                   <span className="text-ink2">
                     {tSaleel("availability.constructionProgress")}
                   </span>
-                  <b className="text-xl text-ink">{project.prog}%</b>
+                  <b className="text-xl text-ink">
+                    <AnimatedCounter target={project.prog} suffix="%" />
+                  </b>
                 </div>
               </div>
             </div>
@@ -204,7 +187,7 @@ export function SaleelOverviewAndMedia({
                 className="mb-5"
               />
             </RevealOnScroll>
-            <RevealOnScroll delay={120}>
+            <RevealOnScroll variant="curtain" delay={120}>
               <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
                 <Button onClick={() => onScrollToSection("p-units")}>
                   {tSaleel("availability.viewAllUnits")}
@@ -222,7 +205,7 @@ export function SaleelOverviewAndMedia({
       </section>
 
       {/* Discover Saleel (#p-about) */}
-      <section id="p-about" className="scroll-mt-[126px] py-22">
+      <section id="p-about" className="relative z-10 scroll-mt-[126px] bg-white py-22">
         <div className="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-14">
           <div>
             <RevealOnScroll>
@@ -240,7 +223,7 @@ export function SaleelOverviewAndMedia({
             </RevealOnScroll>
           </div>
 
-          <RevealOnScroll delay={120}>
+          <RevealOnScroll variant="curtain" delay={120}>
             <div className="relative aspect-[4/5] overflow-hidden rounded-none bg-stone">
               <Image
                 src={ASSETS.dining.src}
@@ -255,15 +238,39 @@ export function SaleelOverviewAndMedia({
       </section>
 
       {/* Location (#p-loc) */}
-      <section id="p-loc" className="scroll-mt-[126px] bg-sand py-22">
+      <section id="p-loc" className="relative z-10 scroll-mt-[126px] bg-sand py-22">
         <div className="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-14">
           <RevealOnScroll>
-            <RiyadhVectorMap
-              theme="gold"
-              pins={mapPins}
-              pad={210}
-              className="aspect-square w-full"
-            />
+            <div className="w-full">
+              <div className="relative aspect-square w-full min-h-[320px] overflow-hidden border border-line bg-[#eef0ed]">
+                <iframe
+                  src={embedMapUrl}
+                  title={projectName}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="size-full border-0"
+                  allowFullScreen
+                />
+                <a
+                  href={externalMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex absolute bottom-4 end-4 z-10 min-h-[44px] items-center gap-2 border border-black bg-white px-4 py-2 text-[13px] font-medium text-black shadow-md transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:bg-black hover:text-white"
+                >
+                  <span>{tListings("map.openInGoogleMaps")}</span>
+                  <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+              <a
+                href={externalMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-black bg-white px-4 py-2 text-[13px] font-medium text-black transition-colors hover:bg-black hover:text-white sm:hidden"
+              >
+                <span>{tListings("map.openInGoogleMaps")}</span>
+                <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </RevealOnScroll>
 
           <div>
@@ -295,7 +302,7 @@ export function SaleelOverviewAndMedia({
       </section>
 
       {/* Design Gallery (#p-design) */}
-      <section id="p-design" className="scroll-mt-[126px] py-22">
+      <section id="p-design" className="relative z-10 scroll-mt-[126px] bg-white py-22">
         <div className="wrap">
           <RevealOnScroll>
             <SectionHeader
@@ -349,7 +356,7 @@ export function SaleelOverviewAndMedia({
       </section>
 
       {/* Masterplan (#p-master) */}
-      <section id="p-master" className="scroll-mt-[126px] bg-sand py-22">
+      <section id="p-master" className="relative z-10 scroll-mt-[126px] bg-sand py-22">
         <div className="wrap">
           <RevealOnScroll>
             <SectionHeader
@@ -358,7 +365,7 @@ export function SaleelOverviewAndMedia({
             />
           </RevealOnScroll>
 
-          <RevealOnScroll delay={100}>
+          <RevealOnScroll variant="curtain" delay={100}>
             <button
               type="button"
               onClick={() =>
@@ -390,7 +397,7 @@ export function SaleelOverviewAndMedia({
       </section>
 
       {/* Amenities (#p-amen) */}
-      <section id="p-amen" className="scroll-mt-[126px] py-22">
+      <section id="p-amen" className="relative z-10 scroll-mt-[126px] bg-white py-22">
         <div className="wrap">
           <RevealOnScroll>
             <SectionHeader
@@ -399,15 +406,12 @@ export function SaleelOverviewAndMedia({
             />
           </RevealOnScroll>
 
-          <RevealOnScroll delay={100}>
-            <div className="grid grid-cols-1 gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
-              {amenities.map((amenity) => {
-                const Icon = AMENITY_ICON_MAP[amenity.icon];
-                return (
-                  <div
-                    key={amenity.id}
-                    className="group bg-white px-6 py-7 transition-colors duration-300 hover:bg-ink hover:text-white"
-                  >
+          <div className="grid grid-cols-1 gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
+            {amenities.map((amenity, idx) => {
+              const Icon = AMENITY_ICON_MAP[amenity.icon];
+              return (
+                <RevealOnScroll key={amenity.id} delay={idx * 70} className="bg-white">
+                  <div className="group h-full bg-white px-6 py-7 transition-colors duration-300 hover:bg-ink hover:text-white">
                     <Icon
                       className="mb-3 size-6 text-accent transition-all duration-300 group-hover:-translate-y-1 group-hover:text-hl"
                       strokeWidth={1.6}
@@ -419,15 +423,15 @@ export function SaleelOverviewAndMedia({
                       {locale === "ar" ? amenity.descAr : amenity.descEn}
                     </p>
                   </div>
-                );
-              })}
-            </div>
-          </RevealOnScroll>
+                </RevealOnScroll>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* 360° Tour CTA (#p-tour) */}
-      <section id="p-tour" className="scroll-mt-[126px] py-14">
+      <section id="p-tour" className="relative z-10 scroll-mt-[126px] bg-white py-14">
         <div className="wrap">
           <RevealOnScroll>
             <div className="group relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-none bg-ink text-center text-white">

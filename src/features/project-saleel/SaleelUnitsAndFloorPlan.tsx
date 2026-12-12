@@ -97,7 +97,7 @@ export function SaleelUnitsAndFloorPlan({
   return (
     <>
       {/* Project Units (#p-units) */}
-      <section id="p-units" className="scroll-mt-[126px] py-22">
+      <section id="p-units" className="relative z-10 scroll-mt-[126px] bg-white py-22">
         <div className="wrap">
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -266,7 +266,7 @@ export function SaleelUnitsAndFloorPlan({
       </section>
 
       {/* Floor Plan A/1 (#p-plan) */}
-      <section id="p-plan" className="scroll-mt-[126px] bg-sand py-22">
+      <section id="p-plan" className="relative z-10 scroll-mt-[126px] bg-sand py-22">
         <div className="wrap">
           <RevealOnScroll>
             <SectionHeader

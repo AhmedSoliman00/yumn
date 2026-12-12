@@ -19,7 +19,8 @@ export function AboutPageView() {
   return (
     <main className="flex flex-col bg-white">
       <AboutHero />
-      <AboutStatsStrip />
+      <div className="relative z-10 bg-white shadow-[0_-18px_48px_rgba(0,0,0,0.14)]">
+        <AboutStatsStrip />
 
       <div className="flex flex-col gap-6 pt-4">
         <RevealOnScroll>
@@ -86,6 +87,7 @@ export function AboutPageView() {
       <RevealOnScroll>
         <AboutPhilosophySection />
       </RevealOnScroll>
+      </div>
     </main>
   );
 }

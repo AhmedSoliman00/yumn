@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
 import { Link } from "@/i18n/navigation";
 import type { AssetMeta } from "@/lib/data/assets";
 import { cn } from "@/lib/utils";
@@ -72,7 +73,8 @@ export function AboutEditorialSplit({
           </Link>
         </div>
 
-        <div
+        <RevealOnScroll
+          variant="curtain"
           className={cn(
             "lg:col-span-7",
             imageFirstOnDesktop ? "lg:order-1" : "lg:order-2",
@@ -87,7 +89,7 @@ export function AboutEditorialSplit({
               className={cn("object-cover", imageClassName)}
             />
           </div>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

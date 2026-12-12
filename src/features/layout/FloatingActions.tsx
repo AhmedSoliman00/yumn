@@ -46,58 +46,59 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* Floating Phone Call Button */}
-      <a
-        href="tel:+966506093838"
-        aria-label={tChat("callAria")}
-        className={cn(
-          "fixed bottom-[68px] z-[60] flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white text-[var(--ink)] shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5 hover:scale-110 hover:bg-[var(--accent)] hover:text-white md:bottom-[92px] md:h-[58px] md:w-[58px]",
-          sideClass,
-          saleelTheme && "max-md:bottom-[126px]",
-        )}
-      >
-        <Phone
-          className="size-[19px] md:size-6"
-          strokeWidth={1.8}
-          aria-hidden="true"
-        />
-      </a>
+      {/* Floating Phone Call & WhatsApp Buttons (hidden on Project Details where the Project Rail provides them) */}
+      {!saleelTheme && (
+        <>
+          <a
+            href="tel:+966506093838"
+            aria-label={tChat("callAria")}
+            className={cn(
+              "fixed bottom-[68px] z-[60] flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white text-[var(--ink)] shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5 hover:scale-110 hover:bg-[var(--accent)] hover:text-white md:bottom-[92px] md:h-[58px] md:w-[58px]",
+              sideClass,
+            )}
+          >
+            <Phone
+              className="size-[19px] md:size-6"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </a>
 
-      {/* Floating WhatsApp Button */}
-      <a
-        href="https://wa.me/966506093838"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={tChat("whatsapp")}
-        className={cn(
-          "fixed bottom-[16px] z-[60] flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[#1fa855] text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:scale-110 hover:shadow-[0_16px_36px_rgba(0,0,0,0.34)] md:bottom-[22px] md:h-[58px] md:w-[58px]",
-          sideClass,
-          saleelTheme && "max-md:bottom-[74px]",
-        )}
-      >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#1fa855] animate-ping-ring"
-        />
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 28 28"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          className="size-[21px] md:size-[28px]"
-        >
-          <path d="M4 24l1.6-5.2A10.5 10.5 0 1110 22.4L4 24z" />
-          <path
-            d="M10.5 9.5c0 4 3.5 7.5 7.5 7.5l1.2-2-2.4-1.2-1 1c-1.4-.6-2.5-1.7-3.1-3.1l1-1-1.2-2.4-2 1.2z"
-            fill="currentColor"
-            stroke="none"
-          />
-        </svg>
-      </a>
+          <a
+            href="https://wa.me/966506093838"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={tChat("whatsapp")}
+            className={cn(
+              "fixed bottom-[16px] z-[60] flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[#1fa855] text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:scale-110 hover:shadow-[0_16px_36px_rgba(0,0,0,0.34)] md:bottom-[22px] md:h-[58px] md:w-[58px]",
+              sideClass,
+            )}
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#1fa855] animate-ping-ring"
+            />
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 28 28"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="size-[21px] md:size-[28px]"
+            >
+              <path d="M4 24l1.6-5.2A10.5 10.5 0 1110 22.4L4 24z" />
+              <path
+                d="M10.5 9.5c0 4 3.5 7.5 7.5 7.5l1.2-2-2.4-1.2-1 1c-1.4-.6-2.5-1.7-3.1-3.1l1-1-1.2-2.4-2 1.2z"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+          </a>
+        </>
+      )}
 
       {/* Floating Chat Toggle Button */}
       {!chatOpen && (
@@ -106,9 +107,11 @@ export function FloatingActions() {
           onClick={handleOpenChat}
           aria-label={tChat("bubbleAria")}
           className={cn(
-            "fixed bottom-[120px] z-[60] flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[var(--ink)] text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:scale-110 hover:bg-[var(--accent)] md:bottom-[162px] md:h-[58px] md:w-[58px] cursor-pointer",
+            "fixed z-[60] flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[var(--ink)] text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:scale-110 hover:bg-[var(--accent)] md:h-[58px] md:w-[58px] cursor-pointer",
             sideClass,
-            saleelTheme && "max-md:bottom-[178px]",
+            saleelTheme
+              ? "bottom-[74px] md:bottom-[22px]"
+              : "bottom-[120px] md:bottom-[162px]",
           )}
         >
           <MessageCircle

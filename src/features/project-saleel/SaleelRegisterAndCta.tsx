@@ -22,7 +22,7 @@ export function SaleelRegisterAndCta({
   return (
     <>
       {/* 4-Action CTA Band (#p-cta) */}
-      <section id="p-cta" className="py-14">
+      <section id="p-cta" className="relative z-10 bg-white py-14">
         <div className="wrap">
           <RevealOnScroll>
             <div className="grid grid-cols-1 gap-px overflow-hidden rounded-none border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
@@ -101,7 +101,7 @@ export function SaleelRegisterAndCta({
       {/* Dark Registration Section (#p-register) */}
       <section
         id="p-register"
-        className="scroll-mt-[126px] bg-ink py-22 text-white"
+        className="relative z-10 scroll-mt-[126px] bg-ink py-22 text-white"
       >
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-14">
           <div>

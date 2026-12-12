@@ -11,6 +11,7 @@ export function PartnershipHero() {
 
   return (
     <SplitPageHero
+      className="md:sticky md:top-[68px] md:z-0"
       breadcrumbAria={t("breadcrumbAria")}
       breadcrumbItems={[
         { label: t("breadcrumbHome"), href: "/" },

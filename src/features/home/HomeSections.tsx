@@ -107,8 +107,8 @@ export function HomeSections({
 
   return (
     <main className="bg-white">
-      {/* 1. Hero Banner */}
-      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-black text-white sm:min-h-[660px] lg:min-h-[737px]">
+      {/* 1. Hero Banner (Sticky Curtain Base) */}
+      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-black text-white sm:min-h-[660px] md:sticky md:top-[68px] md:z-0 lg:min-h-[737px]">
         <Image
           src={ASSETS.home_hero.src}
           alt={t("hero.titleLine1")}
@@ -145,10 +145,12 @@ export function HomeSections({
         </div>
       </section>
 
-      {/* 2. Quick Search Panel */}
-      <RevealOnScroll>
-        <QuickSearchBar />
-      </RevealOnScroll>
+      {/* Curtain-Over Content */}
+      <div className="relative z-10 bg-white shadow-[0_-18px_48px_rgba(0,0,0,0.14)]">
+        {/* 2. Quick Search Panel */}
+        <RevealOnScroll>
+          <QuickSearchBar />
+        </RevealOnScroll>
 
       {/* 3. Featured Project Spotlight (Saleel Al Taawun) */}
       <RevealOnScroll>
@@ -222,15 +224,16 @@ export function HomeSections({
         </RevealOnScroll>
 
         <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          {SECTOR_TILES.map((sector) => (
-            <Link
+          {SECTOR_TILES.map((sector, idx) => (
+            <RevealOnScroll
               key={sector.key}
-              href={`/projects?cat=${sector.key}`}
-              className={cn(
-                "group relative flex items-end overflow-hidden bg-black text-white",
-                sector.gridClass,
-              )}
+              delay={idx * 80}
+              className={sector.gridClass}
             >
+              <Link
+                href={`/projects?cat=${sector.key}`}
+                className="group relative flex h-full w-full items-end overflow-hidden bg-black text-white"
+              >
               <Image
                 src={ASSETS[sector.img].src}
                 alt={t(`sectors.items.${sector.key}.title`)}
@@ -274,7 +277,8 @@ export function HomeSections({
                   />
                 </span>
               </div>
-            </Link>
+              </Link>
+            </RevealOnScroll>
           ))}
         </div>
       </section>
@@ -337,7 +341,11 @@ export function HomeSections({
             </div>
           </RevealOnScroll>
 
-          <RevealOnScroll delay={120} className="grid grid-cols-12 items-start gap-4 lg:col-span-7">
+          <RevealOnScroll
+            variant="curtain"
+            delay={120}
+            className="grid grid-cols-12 items-start gap-4 lg:col-span-7"
+          >
             <div className="relative col-span-7 h-[300px] overflow-hidden bg-[#e5e5e5] sm:h-[460px] lg:h-[540px]">
               <Image
                 src={ASSETS.home_about_1.src}
@@ -532,6 +540,7 @@ export function HomeSections({
           </Link>
         </div>
       </section>
+      </div>
     </main>
   );
 }

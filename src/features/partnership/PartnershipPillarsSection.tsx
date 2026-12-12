@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
 
 const PILLAR_KEYS = ["expertise", "transparency", "longTerm"] as const;
 
@@ -22,20 +23,22 @@ export function PartnershipPillarsSection() {
         </div>
 
         <div className="grid w-full grid-cols-1 gap-10 sm:grid-cols-3 lg:max-w-[727px]">
-          {PILLAR_KEYS.map((key) => (
-            <div key={key} className="flex flex-col items-start">
-              <span className="text-[11px] font-normal leading-[16.5px] text-[#777777]">
-                {t(`pillars.${key}.number`)}
-              </span>
+          {PILLAR_KEYS.map((key, idx) => (
+            <RevealOnScroll key={key} delay={idx * 80}>
+              <div className="flex flex-col items-start">
+                <span className="text-[11px] font-normal leading-[16.5px] text-[#777777]">
+                  {t(`pillars.${key}.number`)}
+                </span>
 
-              <h3 className="mt-1.5 text-[18px] font-medium leading-[27px] text-black">
-                {t(`pillars.${key}.title`)}
-              </h3>
+                <h3 className="mt-1.5 text-[18px] font-medium leading-[27px] text-black">
+                  {t(`pillars.${key}.title`)}
+                </h3>
 
-              <p className="mt-3 text-[15px] font-light leading-[28.5px] text-[#777777]">
-                {t(`pillars.${key}.description`)}
-              </p>
-            </div>
+                <p className="mt-3 text-[15px] font-light leading-[28.5px] text-[#777777]">
+                  {t(`pillars.${key}.description`)}
+                </p>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

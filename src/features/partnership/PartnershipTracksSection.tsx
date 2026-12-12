@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
 import {
   PARTNERSHIP_TRACKS,
   type PartnershipTrack,
@@ -43,31 +44,30 @@ export function PartnershipTracksSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {PARTNERSHIP_TRACKS.map((track) => (
-            <article
-              key={track}
-              className="flex flex-col items-start border-t-[0.8px] border-[#e5e5e1] pt-[25px]"
-            >
-              <span className="text-[11px] font-normal leading-[16.5px] text-[#777777]">
-                {t(`tracks.${track}.number`)}
-              </span>
+          {PARTNERSHIP_TRACKS.map((track, idx) => (
+            <RevealOnScroll key={track} delay={idx * 80} className="h-full">
+              <article className="flex h-full flex-col items-start border-t-[0.8px] border-[#e5e5e1] pt-[25px]">
+                <span className="text-[11px] font-normal leading-[16.5px] text-[#777777]">
+                  {t(`tracks.${track}.number`)}
+                </span>
 
-              <h3 className="mt-5 text-[24px] font-normal leading-[42px] text-black">
-                {t(`tracks.${track}.title`)}
-              </h3>
+                <h3 className="mt-5 text-[24px] font-normal leading-[42px] text-black">
+                  {t(`tracks.${track}.title`)}
+                </h3>
 
-              <p className="py-[15px] text-[13px] font-normal leading-[26.65px] text-[#60605d]">
-                {t(`tracks.${track}.description`)}
-              </p>
+                <p className="py-[15px] text-[13px] font-normal leading-[26.65px] text-[#60605d]">
+                  {t(`tracks.${track}.description`)}
+                </p>
 
-              <button
-                type="button"
-                onClick={() => handleSelectTrack(track)}
-                className="mt-auto inline-flex h-[44px] min-h-[44px] items-center justify-center border border-[#242725] bg-transparent px-[24px] text-[14px] font-normal leading-[22px] text-[#242725] transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] active:scale-[0.98] cursor-pointer"
-              >
-                <span>{t("trackCta")}</span>
-              </button>
-            </article>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTrack(track)}
+                  className="mt-auto inline-flex h-[44px] min-h-[44px] items-center justify-center border border-[#242725] bg-transparent px-[24px] text-[14px] font-normal leading-[22px] text-[#242725] transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] active:scale-[0.98] cursor-pointer"
+                >
+                  <span>{t("trackCta")}</span>
+                </button>
+              </article>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

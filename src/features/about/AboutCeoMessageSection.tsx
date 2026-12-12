@@ -14,7 +14,7 @@ export function AboutCeoMessageSection() {
   return (
     <section className="bg-[#fff9f3] py-16 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1252px] grid-cols-1 items-center gap-10 px-6 lg:grid-cols-12 lg:gap-14">
-        <RevealOnScroll className="lg:col-span-5">
+        <RevealOnScroll variant="curtain" className="lg:col-span-5">
           {/* Portrait container — ready to replace with final CEO headshot */}
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden border-[14px] border-[#f7e3ce] bg-stone sm:border-[20px]">
             <Image

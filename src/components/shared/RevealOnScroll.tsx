@@ -6,10 +6,12 @@ import { cn } from "@/lib/utils";
 export function RevealOnScroll({
   children,
   delay = 0,
+  variant = "slide",
   className,
 }: {
   children: React.ReactNode;
   delay?: number;
+  variant?: "slide" | "curtain";
   className?: string;
 }) {
   const ref = React.useRef<HTMLDivElement | null>(null);
@@ -48,7 +50,11 @@ export function RevealOnScroll({
     <div
       ref={ref}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={cn("reveal", visible && "is", className)}
+      className={cn(
+        variant === "curtain" ? "reveal-curtain" : "reveal",
+        visible && "is",
+        className,
+      )}
     >
       {children}
     </div>

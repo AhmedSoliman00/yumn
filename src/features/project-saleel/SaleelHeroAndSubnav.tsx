@@ -103,7 +103,7 @@ export function SaleelHeroAndSubnav({
             setHeroPaused(false);
           }
         }}
-        className="relative flex min-h-[min(86vh,760px)] items-end overflow-hidden bg-ink text-white"
+        className="relative flex min-h-[min(86vh,760px)] items-end overflow-hidden bg-ink text-white md:sticky md:top-[68px] md:z-0"
       >
         {SALEEL_HERO_SLIDES.map((slideKey, idx) => {
           const isActive = idx === heroSlide;
@@ -216,8 +216,8 @@ export function SaleelHeroAndSubnav({
         </div>
       </section>
 
-      {/* 6-column Key Info Bar */}
-      <div className="bg-ink text-white">
+      {/* 6-column Key Info Bar (Curtain Base) */}
+      <div className="relative z-10 bg-ink text-white shadow-[0_-18px_48px_rgba(0,0,0,0.28)]">
         <div className="wrap grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
           <div className="flex flex-col gap-1.5 py-6.5 pe-4.5">
             <small className="text-[15px] sm:text-[16px] font-medium text-white">

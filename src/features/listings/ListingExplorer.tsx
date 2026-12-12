@@ -426,7 +426,7 @@ export function ListingExplorer({
           containerClassName="pt-8 pb-8 lg:pb-10"
         />
       ) : (
-        <section className="relative flex min-h-[clamp(420px,62vh,640px)] items-end overflow-hidden bg-[#111] text-white">
+        <section className="relative flex min-h-[clamp(420px,62vh,640px)] items-end overflow-hidden bg-[#111] text-white md:sticky md:top-[68px] md:z-0">
           <div className="absolute inset-0">
             <Image
               key={bannerKey}
@@ -457,7 +457,14 @@ export function ListingExplorer({
       )}
 
       {/* Main Listings Block */}
-      <section className={cn(isUnits ? "pt-2 pb-[110px]" : "pt-7 pb-[88px]")}>
+      <section
+        className={cn(
+          "relative z-10 bg-white",
+          isUnits
+            ? "pt-2 pb-[110px]"
+            : "pt-7 pb-[88px] shadow-[0_-18px_48px_rgba(0,0,0,0.14)]",
+        )}
+      >
         <div
           className={cn(
             "flex flex-col",

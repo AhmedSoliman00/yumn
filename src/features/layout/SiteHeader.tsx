@@ -10,6 +10,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { ASSETS } from "@/lib/data/assets";
 import { cn } from "@/lib/utils";
 import { useAppState } from "@/features/app-state/AppStateProvider";
+import { ScrollProgressBar } from "./ScrollProgressBar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -384,6 +385,7 @@ export function SiteHeader({
           </div>
         </nav>
       )}
+      <ScrollProgressBar />
     </header>
   );
 }

@@ -293,6 +293,19 @@
   transform: none;
 }
 
+.reveal-curtain {
+  clip-path: inset(12% 0 0 0);
+  opacity: 0;
+  transition:
+    clip-path 0.9s var(--ease),
+    opacity 0.7s var(--ease);
+}
+
+.reveal-curtain.is {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
 /* Riyadh vector map pins & controls (Cartesian LTR layer) */
 .rmap-pin-site::after {
   content: "";
@@ -340,9 +353,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal {
+  .reveal,
+  .reveal-curtain {
     opacity: 1;
     transform: none;
+    clip-path: none;
   }
   html {
     scroll-behavior: auto;

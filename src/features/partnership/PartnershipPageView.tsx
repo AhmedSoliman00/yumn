@@ -11,15 +11,17 @@ export function PartnershipPageView() {
   return (
     <main className="flex flex-col bg-white">
       <PartnershipHero />
-      <RevealOnScroll>
-        <PartnershipTracksSection />
-      </RevealOnScroll>
-      <RevealOnScroll>
-        <PartnershipFormSection />
-      </RevealOnScroll>
-      <RevealOnScroll>
-        <PartnershipPillarsSection />
-      </RevealOnScroll>
+      <div className="relative z-10 bg-white shadow-[0_-18px_48px_rgba(0,0,0,0.14)]">
+        <RevealOnScroll>
+          <PartnershipTracksSection />
+        </RevealOnScroll>
+        <RevealOnScroll>
+          <PartnershipFormSection />
+        </RevealOnScroll>
+        <RevealOnScroll>
+          <PartnershipPillarsSection />
+        </RevealOnScroll>
+      </div>
     </main>
   );
 }

@@ -12,6 +12,7 @@ export function AboutHero() {
   return (
     <SplitPageHero
       layout="centered"
+      className="md:sticky md:top-[68px] md:z-0"
       title={
         <>
           {t("heroTitleLine1")}
