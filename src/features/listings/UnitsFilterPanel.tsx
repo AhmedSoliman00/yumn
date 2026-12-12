@@ -109,7 +109,10 @@ export function UnitsFilterPanel({
           <div className="flex flex-col gap-[7px]">
             <div className="flex items-center justify-between gap-3 text-[13px] font-light leading-[20px] text-[#1f3b34]">
               <span>{t("filters.priceRangeUnits")}</span>
-              <span dir="ltr" className="tabular-nums whitespace-nowrap">
+              <span
+                dir={locale === "ar" ? "rtl" : "ltr"}
+                className="tabular-nums whitespace-nowrap"
+              >
                 {priceRangeText}
               </span>
             </div>

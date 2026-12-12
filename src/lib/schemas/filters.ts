@@ -55,7 +55,7 @@ export interface ListingFilterParams {
 
 export const DEFAULT_LISTING_FILTERS: ListingFilterParams = {
   scope: "projects",
-  purpose: "all",
+  purpose: "sale",
   cat: "all",
   q: "",
   city: "all",
@@ -116,7 +116,7 @@ const booleanParamSchema = z
 
 export const listingFilterSchema = z.object({
   scope: z.enum(["projects", "units"]).catch("projects"),
-  purpose: z.enum(["all", "sale", "rent"]).catch("all"),
+  purpose: z.enum(["sale", "rent"]).catch("sale"),
   cat: z
     .enum(["all", "residential", "commercial", "hospitality", "mixed"])
     .catch("all"),
@@ -255,7 +255,7 @@ export function serializeListingFilters(
   const params = new URLSearchParams();
 
   if (filters.scope !== defaultScope) params.set("scope", filters.scope);
-  if (filters.purpose !== "all") params.set("purpose", filters.purpose);
+  if (filters.purpose !== "sale") params.set("purpose", filters.purpose);
   if (filters.cat !== "all") params.set("cat", filters.cat);
   if (filters.q.trim()) params.set("q", filters.q.trim());
   if (filters.city !== "all") params.set("city", filters.city);

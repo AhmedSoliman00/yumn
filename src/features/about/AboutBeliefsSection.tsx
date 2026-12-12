@@ -9,7 +9,7 @@ export function AboutBeliefsSection() {
   return (
     <section className="bg-white pt-10 lg:pt-[30px]">
       <div className="mx-auto w-full max-w-[1252px] px-6 pb-8 text-center">
-        <h2 className="text-[28px] font-medium leading-[1.45] tracking-[-0.02em] text-black sm:text-[36px] lg:leading-[63px]">
+        <h2 className="text-[28px] font-medium leading-[1.45] ltr:tracking-[-0.02em] rtl:tracking-normal text-black sm:text-[36px] lg:leading-[63px]">
           {t("heading")}
         </h2>
       </div>

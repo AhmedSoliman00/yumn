@@ -14,6 +14,7 @@ import { SplitPageHero } from "@/components/shared/SplitPageHero";
 import { UnitCard } from "@/components/shared/UnitCard";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { ASSETS, type AssetKey } from "@/lib/data/assets";
+import { useIsMobile } from "@/lib/hooks/useIsMobile";
 import {
   filterProjects,
   filterUnits,
@@ -71,7 +72,8 @@ export function ListingExplorer({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { unitStatusOverrides, openRegister } = useAppState();
+  const { unitStatusOverrides, openRegister, openCallback } = useAppState();
+  const isMobile = useIsMobile();
 
   const searchParamsString = searchParams.toString();
 
@@ -246,7 +248,7 @@ export function ListingExplorer({
           commitFilters({ cat: "all" });
           break;
         case "purpose":
-          commitFilters({ purpose: "all" });
+          commitFilters({ purpose: "sale" });
           break;
         case "q":
           handleClearSearch();
@@ -297,7 +299,7 @@ export function ListingExplorer({
       label: tCommon(`categories.${filters.cat}`),
     });
   }
-  if (filters.purpose !== "all") {
+  if (filters.purpose !== "sale") {
     activeChips.push({
       key: "purpose",
       label: t(`purpose.${filters.purpose}`),
@@ -404,6 +406,8 @@ export function ListingExplorer({
   const sortOptions: SortOption[] = isUnits
     ? ["rec", "low", "high"]
     : ["rec", "low", "high", "avail", "new"];
+  const effectiveView =
+    isMobile && filters.view === "list" ? "grid" : filters.view;
 
   return (
     <main className="bg-white">
@@ -516,7 +520,7 @@ export function ListingExplorer({
                   key={chip.key}
                   type="button"
                   onClick={() => handleRemoveChip(chip.key)}
-                  className="inline-flex min-h-[36px] items-center gap-2 rounded-[20px] border border-ink bg-white px-3 text-[13px] text-ink transition-colors animate-pop hover:bg-ink hover:text-white cursor-pointer"
+                  className="inline-flex min-h-[36px] items-center gap-2 rounded-none border border-ink bg-white px-3 text-[13px] text-ink transition-colors animate-pop hover:bg-ink hover:text-white cursor-pointer"
                 >
                   <span>{chip.label}</span>
                   <X className="size-3.5 shrink-0" aria-hidden="true" />
@@ -538,7 +542,7 @@ export function ListingExplorer({
             resultCount={resultCount}
             sort={filters.sort}
             sortOptions={sortOptions}
-            view={filters.view}
+            view={effectiveView}
             onSortChange={(sort) => commitFilters({ sort })}
             onViewChange={(view) => commitFilters({ view })}
             variant={isUnits ? "classic" : "default"}
@@ -554,13 +558,13 @@ export function ListingExplorer({
                   <Button onClick={handleResetAll}>
                     {t("results.resetFilters")}
                   </Button>
-                  <Button variant="ghost" onClick={() => openRegister()}>
+                  <Button variant="ghost" onClick={() => openRegister("interest")}>
                     {t("results.registerInterest")}
                   </Button>
                 </>
               }
             />
-          ) : filters.view === "map" ? (
+          ) : effectiveView === "map" ? (
             <ListingsMapView
               isUnits={isUnits}
               filteredUnits={filteredUnits}
@@ -574,7 +578,7 @@ export function ListingExplorer({
           ) : (
             <div
               className={cn(
-                filters.view === "list"
+                effectiveView === "list"
                   ? "flex flex-col gap-4"
                   : isUnits
                     ? "grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
@@ -586,7 +590,7 @@ export function ListingExplorer({
                     <UnitCard
                       key={unit.id}
                       unit={unit}
-                      variant={filters.view === "list" ? "list" : "grid"}
+                      variant={effectiveView === "list" ? "list" : "grid"}
                       index={index}
                     />
                   ))
@@ -594,7 +598,7 @@ export function ListingExplorer({
                     <PropertyCard
                       key={project.id}
                       project={project}
-                      variant={filters.view === "list" ? "list" : "grid"}
+                      variant={effectiveView === "list" ? "list" : "grid"}
                       index={index}
                     />
                   ))}
@@ -602,16 +606,16 @@ export function ListingExplorer({
           )}
 
           {/* Bottom Help Bar */}
-          <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5 text-ink2">
+          <div className="mt-9 flex flex-col items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5 text-center text-ink2 sm:flex-row sm:text-start">
             <span>{t("results.helpText")}</span>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap justify-center gap-2.5">
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
-                onClick={() => openRegister("visit")}
+                onClick={openCallback}
               >
-                {t("results.bookVisit")}
+                {t("results.scheduleCall")}
               </Button>
               <Button asChild variant="ghost" size="sm">
                 <a

@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,18 +27,19 @@ import { CurrencyDisplay } from "@/components/shared/CurrencyDisplay";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { Link } from "@/i18n/navigation";
 import { ASSETS } from "@/lib/data/assets";
-import { getUnitById } from "@/lib/data/repository";
+import { getProjectBySlug, getUnitById } from "@/lib/data/repository";
 import {
   createAuthMobileSchema,
   createOtpSchema,
   type AuthMobileFormValues,
   type OtpFormValues,
 } from "@/lib/schemas/auth";
-import { cn } from "@/lib/utils";
+import { cn, localized } from "@/lib/utils";
 
 type AuthStep = 1 | 2 | 3;
 
 export function AuthModal() {
+  const locale = useLocale();
   const tAuth = useTranslations("Auth");
   const tVal = useTranslations("Validation");
   const tCommon = useTranslations("Common");
@@ -50,6 +51,7 @@ export function AuthModal() {
     signOut,
     bookings,
     savedUnitIds,
+    savedProjectIds,
     unitStatusOverrides,
     closeAllModals,
   } = useAppState();
@@ -106,6 +108,11 @@ export function AuthModal() {
   const savedIds = React.useMemo(
     () => Object.keys(savedUnitIds).filter((id) => savedUnitIds[id]),
     [savedUnitIds],
+  );
+
+  const savedProjIds = React.useMemo(
+    () => Object.keys(savedProjectIds).filter((id) => savedProjectIds[id]),
+    [savedProjectIds],
   );
 
   const title =
@@ -237,9 +244,9 @@ export function AuthModal() {
                           key={booking.ref}
                           href={`/units/${unit.id}`}
                           onClick={closeAllModals}
-                          className="flex items-center gap-3.5 rounded-[6px] border border-line bg-white p-2.5 transition-all hover:-translate-y-0.5 hover:border-transparent hover:shadow-[0_14px_30px_rgba(0,0,0,0.1)]"
+                          className="flex items-center gap-3.5 rounded-none border border-line bg-white p-2.5 transition-all hover:-translate-y-0.5 hover:border-transparent hover:shadow-[0_14px_30px_rgba(0,0,0,0.1)]"
                         >
-                          <div className="relative h-[64px] w-[84px] shrink-0 overflow-hidden rounded-[4px] bg-white">
+                          <div className="relative h-[64px] w-[84px] shrink-0 overflow-hidden rounded-none bg-white">
                             <Image
                               src={asset.src}
                               alt={unitName}
@@ -288,9 +295,9 @@ export function AuthModal() {
                           key={unit.id}
                           href={`/units/${unit.id}`}
                           onClick={closeAllModals}
-                          className="flex items-center gap-3.5 rounded-[6px] border border-line bg-white p-2.5 transition-all hover:-translate-y-0.5 hover:border-transparent hover:shadow-[0_14px_30px_rgba(0,0,0,0.1)]"
+                          className="flex items-center gap-3.5 rounded-none border border-line bg-white p-2.5 transition-all hover:-translate-y-0.5 hover:border-transparent hover:shadow-[0_14px_30px_rgba(0,0,0,0.1)]"
                         >
-                          <div className="relative h-[64px] w-[84px] shrink-0 overflow-hidden rounded-[4px] bg-white">
+                          <div className="relative h-[64px] w-[84px] shrink-0 overflow-hidden rounded-none bg-white">
                             <Image
                               src={asset.src}
                               alt={unitName}
@@ -309,6 +316,52 @@ export function AuthModal() {
                             </b>
                             <small className="text-xs text-mute">
                               <CurrencyDisplay amount={unit.price} />
+                            </small>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <h4 className="text-sm font-semibold text-ink">
+                  {tAuth("savedProjects")}
+                </h4>
+                {savedProjIds.length === 0 ? (
+                  <small className="text-xs text-mute">
+                    {tAuth("noSavedProjects")}
+                  </small>
+                ) : (
+                  <div className="flex flex-col gap-2">
+                    {savedProjIds.map((id) => {
+                      const project = getProjectBySlug(id, unitStatusOverrides);
+                      if (!project) return null;
+                      const asset = ASSETS[project.img];
+                      const projectName = localized(project, locale);
+                      return (
+                        <Link
+                          key={project.id}
+                          href={`/projects/${project.slug}`}
+                          onClick={closeAllModals}
+                          className="flex items-center gap-3.5 rounded-none border border-line bg-white p-2.5 transition-all hover:-translate-y-0.5 hover:border-transparent hover:shadow-[0_14px_30px_rgba(0,0,0,0.1)]"
+                        >
+                          <div className="relative h-[64px] w-[84px] shrink-0 overflow-hidden rounded-none bg-white">
+                            <Image
+                              src={asset.src}
+                              alt={projectName}
+                              fill
+                              sizes="84px"
+                              className="object-cover"
+                            />
+                          </div>
+                          <span className="min-w-0 flex-1 text-start">
+                            <b className="block truncate text-sm font-semibold text-ink">
+                              {projectName}
+                            </b>
+                            <small className="text-xs text-mute">
+                              {tCommon(`districts.${project.d}`)}
                             </small>
                           </span>
                         </Link>

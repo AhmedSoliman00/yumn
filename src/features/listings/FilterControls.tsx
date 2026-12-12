@@ -7,7 +7,7 @@ import { BED_FILTERS, type BedFilter } from "@/lib/schemas/filters";
 import { cn } from "@/lib/utils";
 
 export const FILTER_PANEL_CLASS =
-  "flex flex-col gap-4 rounded-[4px] border-[0.8px] border-[#e0e2df] bg-white p-[22px] shadow-[0px_10px_35px_0px_rgba(0,0,0,0.02)]";
+  "flex flex-col gap-4 rounded-none border-[0.8px] border-[#e0e2df] bg-white p-[22px] shadow-[0px_10px_35px_0px_rgba(0,0,0,0.02)]";
 
 export const FILTER_LABEL_CLASS =
   "text-[14px] font-normal leading-[22px] text-[#858582]";
@@ -32,7 +32,7 @@ export function FilterSearchBox({
   placeholder: string;
 }) {
   return (
-    <div className="flex h-[56px] items-center gap-2.5 border border-[#e4e5e2] bg-white px-4 focus-within:border-black">
+    <div className="flex min-h-[56px] items-center gap-2.5 border border-[#e4e5e2] bg-white px-4 py-1.5 focus-within:border-black">
       <Image
         src="/icons/search.svg"
         alt=""
@@ -48,7 +48,7 @@ export function FilterSearchBox({
         onChange={onChange}
         aria-label={ariaLabel}
         placeholder={placeholder}
-        className="h-full min-h-0 flex-1 border-0 bg-transparent px-0 text-[13px] font-light text-black placeholder:text-[#777777] focus-visible:ring-0"
+        className="h-auto min-h-[40px] flex-1 border-0 bg-transparent px-0 py-1.5 text-[13.5px] leading-[1.6] font-light text-black placeholder:text-[#777777] focus-visible:ring-0"
       />
     </div>
   );

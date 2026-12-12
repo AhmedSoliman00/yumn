@@ -19,7 +19,7 @@
   --warnbg: #fbe8c6;
   --off: #4a453e;
   --offbg: #e6e1d9;
-  --r: 4px;
+  --r: 0px;
   --max: 1240px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -103,18 +103,25 @@
   }
 }
 
-.wrap {
-  max-width: var(--max);
-  margin-inline: auto;
-  padding-inline: 24px;
-}
+@layer components {
+  .wrap {
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
 
-.kicker {
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: var(--accent);
-  font-weight: 600;
-  text-transform: uppercase;
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  [dir="rtl"] .kicker {
+    letter-spacing: 0;
+    text-transform: none;
+  }
 }
 
 /* Animations */
@@ -205,6 +212,24 @@
   }
 }
 
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tab-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .animate-kb {
   animation: kb 18s ease-out forwards;
 }
@@ -235,6 +260,23 @@
 
 .animate-scd {
   animation: scd 1.8s var(--ease) infinite;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-tab-fill {
+  transform-origin: left center;
+  animation: tab-fill 6s linear forwards;
+}
+
+[dir="rtl"] .animate-tab-fill {
+  transform-origin: right center;
 }
 
 /* Reveal transitions */

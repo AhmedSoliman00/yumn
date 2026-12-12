@@ -206,7 +206,6 @@ export function filterProjects(
 
     if (filters.cat !== "all" && project.cat !== filters.cat) return false;
     if (
-      filters.purpose !== "all" &&
       project.purpose !== filters.purpose &&
       !projectUnits.some((u) => u.purpose === filters.purpose)
     ) {
@@ -270,7 +269,7 @@ export function filterUnits(
     if (!project) return false;
 
     if (filters.cat !== "all" && project.cat !== filters.cat) return false;
-    if (filters.purpose !== "all" && unit.purpose !== filters.purpose) {
+    if (unit.purpose !== filters.purpose) {
       return false;
     }
     if (filters.city !== "all" && project.city !== filters.city) return false;

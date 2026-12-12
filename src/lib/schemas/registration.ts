@@ -6,6 +6,7 @@ import {
 } from "./common";
 
 export const REGISTRATION_INTERESTS = [
+  "interest",
   "visit",
   "call",
   "brochure",

@@ -93,18 +93,10 @@ export function ContactInfoPanel() {
         </p>
         <button
           type="button"
-          onClick={() => openRegister("visit")}
-          className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-3 border border-white bg-white px-4 py-3 text-[14px] font-normal leading-[22px] text-black transition-colors hover:bg-neutral-200 cursor-pointer"
+          onClick={() => openRegister("interest")}
+          className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center border border-white bg-white px-4 py-3 text-[14px] font-normal leading-[22px] text-black transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.2)] active:scale-[0.98] cursor-pointer"
         >
           <span>{t("visitCardCta")}</span>
-          <Image
-            src="/icons/arrow-left-dark.svg"
-            alt=""
-            width={18}
-            height={18}
-            aria-hidden="true"
-            className="shrink-0 ltr:rotate-180"
-          />
         </button>
       </div>
     </div>

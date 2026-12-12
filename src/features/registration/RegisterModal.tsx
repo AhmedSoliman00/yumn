@@ -38,7 +38,7 @@ export function RegisterModal() {
           )}
           <RegistrationForm
             defaultProjectId={registerModal?.projectId ?? ""}
-            defaultInterest={registerModal?.interest || "visit"}
+            defaultInterest={registerModal?.interest || "interest"}
             variant="light"
           />
         </div>

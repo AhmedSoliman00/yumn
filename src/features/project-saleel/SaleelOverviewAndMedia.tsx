@@ -123,7 +123,7 @@ export function SaleelOverviewAndMedia({
       <section id="p-avail" className="scroll-mt-[126px] bg-sand py-14">
         <div className="wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <RevealOnScroll>
-            <div className="flex flex-wrap items-center gap-7 rounded-[8px] border border-line bg-white p-7">
+            <div className="flex flex-col items-center gap-7 rounded-none border border-line bg-white p-7 sm:flex-row">
               <div className="relative size-[170px] shrink-0">
                 <svg
                   viewBox="0 0 128 128"
@@ -161,7 +161,7 @@ export function SaleelOverviewAndMedia({
                 </div>
               </div>
 
-              <div className="flex min-w-[220px] flex-1 flex-col divide-y divide-line">
+              <div className="flex w-full min-w-0 flex-1 flex-col divide-y divide-line">
                 <div className="flex items-center justify-between gap-4 py-2.5 font-semibold">
                   <span className="text-ink2">
                     {tSaleel("availability.totalUnits")}
@@ -205,13 +205,13 @@ export function SaleelOverviewAndMedia({
               />
             </RevealOnScroll>
             <RevealOnScroll delay={120}>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
                 <Button onClick={() => onScrollToSection("p-units")}>
                   {tSaleel("availability.viewAllUnits")}
                 </Button>
                 <Button
                   variant="ghost"
-                  onClick={() => onOpenRegister("visit", "saleel")}
+                  onClick={() => onOpenRegister("interest", "saleel")}
                 >
                   {tSaleel("availability.bookVisit")}
                 </Button>
@@ -241,7 +241,7 @@ export function SaleelOverviewAndMedia({
           </div>
 
           <RevealOnScroll delay={120}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--r)] bg-stone">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-none bg-stone">
               <Image
                 src={ASSETS.dining.src}
                 alt={tSaleel("about.title")}
@@ -322,7 +322,7 @@ export function SaleelOverviewAndMedia({
                     onClick={() => onOpenLightbox(galleryItems, idx)}
                     aria-label={label}
                     className={cn(
-                      "group relative cursor-pointer overflow-hidden rounded-[var(--r)] bg-stone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                      "group relative cursor-pointer overflow-hidden rounded-none bg-stone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                       spanClass,
                     )}
                   >
@@ -374,7 +374,7 @@ export function SaleelOverviewAndMedia({
                 )
               }
               aria-label={tSaleel("masterplan.enlargeAria")}
-              className="group block w-full cursor-zoom-in overflow-hidden rounded-[8px] border border-line bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="group block w-full cursor-zoom-in overflow-hidden rounded-none border border-line bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Image
                 src={ASSETS.master.src}
@@ -430,7 +430,7 @@ export function SaleelOverviewAndMedia({
       <section id="p-tour" className="scroll-mt-[126px] py-14">
         <div className="wrap">
           <RevealOnScroll>
-            <div className="group relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-[8px] bg-ink text-center text-white">
+            <div className="group relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-none bg-ink text-center text-white">
               <Image
                 src={ASSETS.living2.src}
                 alt={tSaleel("tour360.title")}

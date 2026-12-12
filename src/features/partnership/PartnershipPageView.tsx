@@ -1,3 +1,4 @@
+import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
 import { PartnershipFormSection } from "./PartnershipFormSection";
 import { PartnershipHero } from "./PartnershipHero";
 import { PartnershipPillarsSection } from "./PartnershipPillarsSection";
@@ -10,9 +11,15 @@ export function PartnershipPageView() {
   return (
     <main className="flex flex-col bg-white">
       <PartnershipHero />
-      <PartnershipTracksSection />
-      <PartnershipFormSection />
-      <PartnershipPillarsSection />
+      <RevealOnScroll>
+        <PartnershipTracksSection />
+      </RevealOnScroll>
+      <RevealOnScroll>
+        <PartnershipFormSection />
+      </RevealOnScroll>
+      <RevealOnScroll>
+        <PartnershipPillarsSection />
+      </RevealOnScroll>
     </main>
   );
 }

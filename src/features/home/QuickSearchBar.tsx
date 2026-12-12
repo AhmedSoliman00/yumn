@@ -170,7 +170,7 @@ export function QuickSearchBar() {
 
         <button
           type="submit"
-          className="col-span-2 inline-flex h-[48px] items-center justify-center gap-3 bg-black px-6 text-[13px] font-light text-white transition-colors hover:bg-neutral-900 lg:col-span-1 lg:h-[48px] lg:min-w-[168px] cursor-pointer"
+          className="col-span-2 inline-flex h-[48px] items-center justify-center gap-3 bg-black px-6 text-[13px] font-light text-white transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:bg-accent hover:shadow-[0_10px_24px_rgba(0,0,0,0.16)] active:scale-[0.98] lg:col-span-1 lg:h-[48px] lg:min-w-[168px] cursor-pointer"
         >
           <Image
             src="/icons/search.svg"
@@ -178,7 +178,7 @@ export function QuickSearchBar() {
             width={18}
             height={18}
             aria-hidden="true"
-            className="shrink-0 invert"
+            className="shrink-0 brightness-0 invert"
           />
           <span>{t("searchCta")}</span>
         </button>

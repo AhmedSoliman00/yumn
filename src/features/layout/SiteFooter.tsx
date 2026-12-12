@@ -108,7 +108,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
   const tVal = useTranslations("Validation");
   const tCommon = useTranslations("Common");
   const tHeader = useTranslations("Header");
-  const { openRegister, saleelTheme } = useAppState();
+  const { openRegister, openCallback, saleelTheme } = useAppState();
 
   const [subscribed, setSubscribed] = React.useState(false);
 
@@ -149,7 +149,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
     {
       id: "visit",
       label: tFooter("requestVisit"),
-      onClick: () => openRegister("visit"),
+      onClick: () => openCallback(),
     },
   ];
 

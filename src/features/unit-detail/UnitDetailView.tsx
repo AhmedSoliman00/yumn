@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Copy, Heart } from "lucide-react";
+import { ChevronLeft, ChevronRight, Copy, Heart } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -11,12 +11,14 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/shared/Breadcrumbs";
 import { CurrencyDisplay } from "@/components/shared/CurrencyDisplay";
+import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { UnitCard } from "@/components/shared/UnitCard";
 import { useAppState } from "@/features/app-state/AppStateProvider";
@@ -100,7 +102,9 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
   const [selection, setSelection] = React.useState<{
     unitId: string;
     key: AssetKey;
+    manual: boolean;
   } | null>(null);
+  const [galleryPaused, setGalleryPaused] = React.useState(false);
 
   const activeImageKey =
     selection &&
@@ -108,6 +112,50 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
     galleryKeys.includes(selection.key)
       ? selection.key
       : galleryKeys[0];
+
+  const activeGalleryIndex = Math.max(0, galleryKeys.indexOf(activeImageKey));
+
+  const rooms = React.useMemo(() => getSaleelRooms(), []);
+  const totalAreaSqm = React.useMemo(
+    () =>
+      rooms.reduce((sum, room) => {
+        const parts = room.dimensions.split("×").map((s) => Number.parseFloat(s.trim()));
+        if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+          return sum + parts[0] * parts[1];
+        }
+        return sum;
+      }, 0),
+    [rooms],
+  );
+
+  React.useEffect(() => {
+    if (galleryPaused || (selection?.unitId === unit.id && selection.manual)) {
+      return;
+    }
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || galleryKeys.length <= 1) return;
+
+    const timer = window.setInterval(() => {
+      setSelection((prev) => {
+        const curIdx =
+          prev && prev.unitId === unit.id
+            ? Math.max(0, galleryKeys.indexOf(prev.key))
+            : 0;
+        const nextKey = galleryKeys[(curIdx + 1) % galleryKeys.length];
+        return { unitId: unit.id, key: nextKey, manual: false };
+      });
+    }, 5500);
+
+    return () => window.clearInterval(timer);
+  }, [galleryPaused, selection, unit.id, galleryKeys]);
+
+  const stepGallery = (delta: number) => {
+    const nextIdx =
+      (activeGalleryIndex + delta + galleryKeys.length) % galleryKeys.length;
+    setSelection({ unitId: unit.id, key: galleryKeys[nextIdx], manual: true });
+  };
 
   const effectiveStatus = unitStatusOverrides[unit.id] ?? unit.status;
   const isSaved = Boolean(savedUnitIds[unit.id]);
@@ -162,10 +210,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
   ];
 
   const shareCircleClass =
-    "inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-xs font-bold tracking-wide text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white cursor-pointer";
-
-  const activeAsset = ASSETS[activeImageKey];
-  const isActivePlan = activeImageKey === "plan";
+    "inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-xs font-bold ltr:tracking-wide rtl:tracking-normal text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white cursor-pointer";
 
   return (
     <main
@@ -178,26 +223,64 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
         {/* 2-Column Unit Overview */}
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.25fr_1fr]">
           {/* Left / Start: Gallery */}
-          <div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-line bg-white">
+          <RevealOnScroll>
+            <div
+              onMouseEnter={() => setGalleryPaused(true)}
+              onMouseLeave={() => setGalleryPaused(false)}
+              className="group relative aspect-[4/3] overflow-hidden rounded-none border border-line bg-white"
+            >
               <Badge
                 variant={UNIT_STATUS_BADGE[effectiveStatus]}
                 className="absolute start-3.5 top-3.5 z-10"
               >
                 {statusLabel}
               </Badge>
-              <Image
-                key={activeImageKey}
-                src={activeAsset.src}
-                alt={unitName}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 680px"
-                className={cn(
-                  "animate-fade",
-                  isActivePlan ? "object-contain p-5" : "object-cover",
-                )}
-              />
+              {galleryKeys.map((key, idx) => {
+                const isCurrent = key === activeImageKey;
+                const slideAsset = ASSETS[key];
+                const isSlidePlan = key === "plan";
+                return (
+                  <Image
+                    key={key}
+                    src={slideAsset.src}
+                    alt={isCurrent ? unitName : ""}
+                    fill
+                    priority={idx === 0}
+                    sizes="(max-width: 1024px) 100vw, 680px"
+                    aria-hidden={!isCurrent}
+                    className={cn(
+                      "transition-all duration-700",
+                      isSlidePlan
+                        ? "bg-white object-contain p-5"
+                        : "object-cover",
+                      isCurrent
+                        ? "opacity-100 scale-100"
+                        : "pointer-events-none opacity-0 scale-[1.03]",
+                    )}
+                  />
+                );
+              })}
+
+              {galleryKeys.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => stepGallery(-1)}
+                    aria-label={tCommon("aria.previous")}
+                    className="absolute start-3 top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-md opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all hover:bg-ink hover:text-white cursor-pointer"
+                  >
+                    <ChevronLeft className="size-5 rtl:rotate-180" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepGallery(1)}
+                    aria-label={tCommon("aria.next")}
+                    className="absolute end-3 top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-md opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all hover:bg-ink hover:text-white cursor-pointer"
+                  >
+                    <ChevronRight className="size-5 rtl:rotate-180" />
+                  </button>
+                </>
+              )}
             </div>
 
             <div className="mt-2.5 grid grid-cols-5 gap-2">
@@ -209,11 +292,13 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
                   <button
                     key={key}
                     type="button"
-                    onClick={() => setSelection({ unitId: unit.id, key })}
+                    onClick={() =>
+                      setSelection({ unitId: unit.id, key, manual: true })
+                    }
                     aria-label={`${unitName} (${idx + 1})`}
                     aria-pressed={isSelected}
                     className={cn(
-                      "aspect-[4/3] cursor-pointer overflow-hidden rounded-[6px] border-2 bg-white p-0 transition-all duration-200",
+                      "aspect-[4/3] cursor-pointer overflow-hidden rounded-none border-2 bg-white p-0 transition-all duration-200",
                       isSelected
                         ? "border-accent opacity-100"
                         : "border-transparent opacity-70 hover:-translate-y-0.5 hover:opacity-100",
@@ -234,7 +319,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
                 );
               })}
             </div>
-          </div>
+          </RevealOnScroll>
 
           {/* Right / End: Sticky Panel */}
           <aside className="flex flex-col gap-3.5 lg:sticky lg:top-24">
@@ -388,7 +473,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
             </div>
 
             {/* Summary Box */}
-            <div className="flex flex-col gap-1.5 rounded-[var(--r)] bg-sand px-4 py-3.5 text-sm">
+            <div className="flex flex-col gap-1.5 rounded-none bg-sand px-4 py-3.5 text-sm">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-ink2">{tUnit("bookingFee")}</span>
                 <b className="font-semibold text-ink">
@@ -412,7 +497,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
         </div>
 
         {/* Unit Floor Plan Section */}
-        <section className="mt-18">
+        <RevealOnScroll className="mt-18">
           <SectionHeader
             kicker={tUnit("unitPlanKicker")}
             title={
@@ -423,7 +508,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
           />
 
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
-            <div className="group overflow-hidden rounded-[var(--r)] border border-line bg-white p-6">
+            <div className="group overflow-hidden rounded-none border border-line bg-white p-6">
               <Image
                 src={ASSETS.plan.src}
                 alt={
@@ -440,7 +525,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
 
             <div>
               {unit.model === "A/1" ? (
-                <div className="overflow-hidden rounded-[var(--r)] border border-line bg-white">
+                <div className="overflow-hidden rounded-none border border-line bg-white">
                   <Table>
                     <TableHeader>
                       <TableRow className="hover:bg-ink">
@@ -450,7 +535,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {getSaleelRooms().map((room) => (
+                      {rooms.map((room) => (
                         <TableRow key={room.index}>
                           <TableCell className="text-mute">
                             {room.index}
@@ -458,12 +543,24 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
                           <TableCell className="font-medium text-ink">
                             {localized(room, locale)}
                           </TableCell>
-                          <TableCell dir="ltr" className="text-start font-medium">
-                            {room.dimensions}
+                          <TableCell className="text-start font-medium tabular-nums">
+                            <bdi dir="ltr">{room.dimensions}</bdi>
                           </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
+                    <TableFooter>
+                      <TableRow>
+                        <TableCell colSpan={2} className="font-semibold text-ink">
+                          {tUnit("totalAreaLabel")}
+                        </TableCell>
+                        <TableCell className="text-start font-semibold text-ink tabular-nums">
+                          <bdi dir="ltr">
+                            {totalAreaSqm.toFixed(1)} {tCommon("units.sqm")}
+                          </bdi>
+                        </TableCell>
+                      </TableRow>
+                    </TableFooter>
                   </Table>
                 </div>
               ) : (
@@ -473,7 +570,7 @@ export function UnitDetailView({ unit, project }: UnitDetailViewProps) {
               )}
             </div>
           </div>
-        </section>
+        </RevealOnScroll>
 
         {/* Similar Units Section */}
         {similarUnits.length > 0 && (

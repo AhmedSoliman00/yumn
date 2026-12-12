@@ -33,6 +33,7 @@ export const PROJECTS: Project[] = [
     ken: "Luxury apartments",
     st: "selling",
     img: "ext_wide",
+    logo: "logo_saleel",
     hasDetailPage: true,
     lon: 46.693,
     lat: 24.752,

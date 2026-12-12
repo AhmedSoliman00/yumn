@@ -4,7 +4,7 @@ import * as React from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, ExternalLink, MapPin, X } from "lucide-react";
+import { ExternalLink, MapPin, X } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -340,7 +340,6 @@ export function ListingsMapView({
                 <Button asChild size="sm" className="w-full">
                   <Link href={`/units/${selectedUnit.id}`}>
                     <span>{t("card.viewUnit")}</span>
-                    <ArrowRight className="size-4 rtl:rotate-180" />
                   </Link>
                 </Button>
                 {(unitStatusOverrides[selectedUnit.id] ??
@@ -351,7 +350,7 @@ export function ListingsMapView({
                     size="sm"
                     className="w-full"
                     onClick={() =>
-                      onOpenRegister("visit", selectedUnit.p, selectedUnit.id)
+                      onOpenRegister("interest", selectedUnit.p, selectedUnit.id)
                     }
                   >
                     {t("card.bookUnit")}
@@ -423,7 +422,6 @@ export function ListingsMapView({
                   <Button asChild size="sm" className="w-full">
                     <Link href={`/projects/${selectedProject.id}`}>
                       <span>{t("card.discoverProject")}</span>
-                      <ArrowRight className="size-4 rtl:rotate-180" />
                     </Link>
                   </Button>
                 ) : (

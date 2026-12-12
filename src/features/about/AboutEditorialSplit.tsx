@@ -39,7 +39,7 @@ export function AboutEditorialSplit({
       <div className="mx-auto grid w-full max-w-[1252px] grid-cols-1 items-center gap-10 px-6 lg:grid-cols-12 lg:gap-14">
         <div
           className={cn(
-            "flex flex-col items-start lg:col-span-5",
+            "flex flex-col items-center text-center sm:items-start sm:text-start lg:col-span-5",
             imageFirstOnDesktop ? "lg:order-2" : "lg:order-1",
           )}
         >
@@ -47,7 +47,7 @@ export function AboutEditorialSplit({
             {eyebrow}
           </span>
 
-          <h2 className="mt-5 text-[28px] font-medium leading-[1.55] tracking-[-0.02em] text-black sm:text-[36px] lg:leading-[63px]">
+          <h2 className="mt-5 text-[26px] font-medium leading-[1.45] ltr:tracking-[-0.02em] rtl:tracking-normal text-black sm:text-[32px] lg:text-[34px] lg:leading-[1.48]">
             {title}
           </h2>
 
@@ -62,28 +62,13 @@ export function AboutEditorialSplit({
           <Link
             href={ctaHref}
             className={cn(
-              "group mt-6 inline-flex min-h-[52px] items-center justify-center gap-3 border px-5 text-[14px] font-normal leading-[22px] transition-colors",
+              "mt-6 inline-flex min-h-[52px] items-center justify-center border px-6 text-[14px] font-normal leading-[22px] transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 active:scale-[0.98]",
               isPrimary
-                ? "border-[#242725] bg-black text-white hover:bg-neutral-900"
-                : "min-w-[226px] border-[#242725] bg-white text-[#242725] hover:bg-[#242725] hover:text-white",
+                ? "border-[#242725] bg-black text-white hover:border-accent hover:bg-accent hover:shadow-[0_10px_24px_rgba(0,0,0,0.16)]"
+                : "min-w-[226px] border-[#242725] bg-white text-[#242725] hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)]",
             )}
           >
             <span>{ctaLabel}</span>
-            <Image
-              src={
-                isPrimary
-                  ? "/icons/arrow-left-white.svg"
-                  : "/icons/arrow-left-outline.svg"
-              }
-              alt=""
-              width={18}
-              height={18}
-              aria-hidden="true"
-              className={cn(
-                "shrink-0 ltr:rotate-180",
-                !isPrimary && "transition-[filter] group-hover:invert",
-              )}
-            />
           </Link>
         </div>
 

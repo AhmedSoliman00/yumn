@@ -24,9 +24,6 @@ export function FeaturedProjectSpotlight() {
   const { openRegister } = useAppState();
   const [activeSlide, setActiveSlide] = React.useState(0);
 
-  const currentKey = SALEEL_GALLERY[activeSlide];
-  const currentAsset = ASSETS[currentKey];
-
   return (
     <section className="mx-auto w-full max-w-[1252px] px-5 pt-14 pb-16 sm:px-6 sm:pt-20 lg:pt-24">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
@@ -35,15 +32,27 @@ export function FeaturedProjectSpotlight() {
           <Link
             href="/projects/saleel"
             aria-label={t("title")}
-            className="block h-full w-full"
+            className="relative block h-full w-full"
           >
-            <Image
-              src={currentAsset.src}
-              alt={t("title")}
-              fill
-              sizes="(max-width: 1024px) 100vw, 768px"
-              className="object-cover transition-all duration-500"
-            />
+            {SALEEL_GALLERY.map((key, idx) => {
+              const isActive = idx === activeSlide;
+              return (
+                <Image
+                  key={key}
+                  src={ASSETS[key].src}
+                  alt={t("title")}
+                  fill
+                  priority={idx === 0}
+                  sizes="(max-width: 1024px) 100vw, 768px"
+                  className={cn(
+                    "object-cover transition-all duration-700",
+                    isActive
+                      ? "opacity-100 scale-100"
+                      : "pointer-events-none opacity-0 scale-[1.03]",
+                  )}
+                />
+              );
+            })}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
@@ -54,13 +63,13 @@ export function FeaturedProjectSpotlight() {
           <div className="pointer-events-none absolute start-5 top-5 z-10 flex items-center gap-2.5 sm:start-6 sm:top-6">
             <Badge
               variant="solidOk"
-              className="h-[36px] px-3.5 text-[13.5px] font-normal"
+              className="h-[36px] min-w-[100px] justify-center rounded-none px-3.5 text-[13.5px] font-normal"
             >
               {t("featuredBadge")}
             </Badge>
             <Badge
               variant="default"
-              className="h-[36px] rounded-none bg-black/88 px-3.5 text-[13.5px] font-normal text-white backdrop-blur-md"
+              className="h-[36px] min-w-[100px] justify-center rounded-none bg-black/88 px-3.5 text-[13.5px] font-normal text-white backdrop-blur-md"
             >
               {t("residentialBadge")}
             </Badge>
@@ -92,13 +101,15 @@ export function FeaturedProjectSpotlight() {
                       key={key}
                       type="button"
                       onClick={() => setActiveSlide(idx)}
+                      onMouseEnter={() => setActiveSlide(idx)}
+                      onFocus={() => setActiveSlide(idx)}
                       aria-label={t("thumbAria", { index: idx + 1 })}
                       aria-pressed={isActive}
                       className={cn(
                         "relative h-[50px] w-[62px] overflow-hidden p-[2px] transition-all sm:h-[58px] sm:w-[72px] cursor-pointer",
                         isActive
-                          ? "border-2 border-[#a2d5c6] bg-black/20"
-                          : "border border-white/50 opacity-85 hover:opacity-100",
+                          ? "border-2 border-[#a2d5c6] bg-black/20 opacity-100 scale-[1.03]"
+                          : "border border-white/50 opacity-80 hover:opacity-100",
                       )}
                     >
                       <span className="relative block h-full w-full overflow-hidden">
@@ -158,23 +169,15 @@ export function FeaturedProjectSpotlight() {
           <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row">
             <Link
               href="/projects/saleel"
-              className="inline-flex h-[54px] shrink-0 items-center justify-center gap-3 bg-black px-6 text-[14px] font-normal text-white transition-colors hover:bg-neutral-900 sm:flex-1"
+              className="inline-flex h-[54px] shrink-0 items-center justify-center bg-black px-6 text-[14px] font-normal text-white transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:bg-accent hover:shadow-[0_10px_24px_rgba(0,0,0,0.16)] active:scale-[0.98] sm:flex-1"
             >
               <span>{t("viewProject")}</span>
-              <Image
-                src="/icons/arrow-left-white.svg"
-                alt=""
-                width={18}
-                height={18}
-                aria-hidden="true"
-                className="shrink-0 ltr:rotate-180"
-              />
             </Link>
 
             <button
               type="button"
-              onClick={() => openRegister("saleel")}
-              className="inline-flex h-[54px] items-center justify-center border border-[#242725] bg-white px-6 text-[14px] font-normal text-[#242725] transition-colors hover:bg-[#242725] hover:text-white sm:min-w-[160px] cursor-pointer"
+              onClick={() => openRegister("interest", "saleel")}
+              className="inline-flex h-[54px] items-center justify-center border border-[#242725] bg-white px-6 text-[14px] font-normal text-[#242725] transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] active:scale-[0.98] sm:min-w-[160px] cursor-pointer"
             >
               {t("registerInterest")}
             </button>

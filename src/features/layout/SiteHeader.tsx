@@ -70,7 +70,7 @@ function LanguageSwitchButton({ className }: { className?: string }) {
       onClick={handleSwitch}
       aria-label={t("switchLangAria")}
       className={cn(
-        "inline-flex min-h-[44px] items-center justify-center rounded-[var(--r)] border border-[#5a5247] bg-transparent px-[14px] text-[13px] font-normal text-white transition-colors hover:border-white hover:bg-white/10 cursor-pointer",
+        "inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-none border border-[#5a5247] bg-transparent px-[14px] text-[13px] font-normal text-white transition-colors hover:border-white hover:bg-white/10 cursor-pointer",
         className,
       )}
     >
@@ -229,7 +229,7 @@ export function SiteHeader({
           <button
             type="button"
             onClick={handleOpenRegister}
-            className="hidden min-[1024px]:inline-flex min-h-[38px] items-center justify-center whitespace-nowrap rounded-[var(--r)] bg-white px-4 text-[13px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--sand)] cursor-pointer"
+            className="hidden min-[1024px]:inline-flex h-[44px] min-h-[44px] min-w-[132px] items-center justify-center whitespace-nowrap rounded-none bg-white px-4 text-[13px] font-medium text-[var(--ink)] transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:bg-accent hover:text-white active:scale-[0.98] cursor-pointer"
           >
             {t("registerInterest")}
           </button>
@@ -238,7 +238,7 @@ export function SiteHeader({
             type="button"
             onClick={openAuth}
             aria-label={user ? t("myAccount") : t("signIn")}
-            className="hidden sm:inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--r)] border border-[#5a5247] bg-transparent px-3 text-[13px] font-normal text-white transition-colors hover:border-white hover:bg-white/10 cursor-pointer"
+            className="hidden sm:inline-flex h-[44px] min-h-[44px] min-[1024px]:min-w-[132px] items-center justify-center gap-1.5 whitespace-nowrap rounded-none border border-[#5a5247] bg-transparent px-4 text-[13px] font-normal text-white transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-white hover:bg-white/15 active:scale-[0.98] cursor-pointer"
           >
             <Image
               src="/icons/user.svg"
@@ -257,7 +257,7 @@ export function SiteHeader({
             fallback={
               <span
                 aria-hidden="true"
-                className="inline-flex min-h-[44px] min-w-[54px] rounded-[var(--r)] border border-[#5a5247]"
+                className="inline-flex h-[44px] min-h-[44px] min-w-[54px] rounded-none border border-[#5a5247]"
               />
             }
           >

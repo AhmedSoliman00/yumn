@@ -25,7 +25,7 @@ export function SaleelRegisterAndCta({
       <section id="p-cta" className="py-14">
         <div className="wrap">
           <RevealOnScroll>
-            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[8px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-none border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
               <button
                 type="button"
                 onClick={() => onOpenRegister("brochure", "saleel")}
@@ -45,7 +45,7 @@ export function SaleelRegisterAndCta({
 
               <button
                 type="button"
-                onClick={() => onOpenRegister("visit", "saleel")}
+                onClick={() => onOpenRegister("interest", "saleel")}
                 className="group flex cursor-pointer flex-col items-start gap-1.5 bg-white px-5.5 py-6.5 text-start text-ink transition-colors duration-300 hover:bg-ink hover:text-white"
               >
                 <Calendar
@@ -131,13 +131,13 @@ export function SaleelRegisterAndCta({
       {/* Floating Project Rail */}
       <aside
         aria-label={tChat("railAria")}
-        className="fixed inset-x-0 bottom-0 z-55 flex flex-row overflow-hidden bg-[rgba(40,28,14,0.86)] shadow-[0_10px_30px_rgba(0,0,0,0.25)] backdrop-blur-md md:inset-x-auto md:top-1/2 md:bottom-auto md:end-0 md:-translate-y-1/2 md:flex-col md:rounded-s-[10px]"
+        className="fixed inset-x-0 bottom-0 z-55 flex flex-row overflow-hidden bg-[rgba(40,28,14,0.86)] shadow-[0_10px_30px_rgba(0,0,0,0.25)] backdrop-blur-md md:inset-x-auto md:top-1/2 md:bottom-auto md:end-0 md:-translate-y-1/2 md:flex-col md:rounded-none"
       >
         <a
           href="https://wa.me/966506093838"
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex min-h-[62px] flex-1 flex-col items-center justify-center gap-1.5 border-e border-white/15 px-1 py-2 text-center text-[9px] leading-tight uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-ink md:min-h-[76px] md:w-[86px] md:flex-none md:border-e-0 md:border-b md:px-1.5 md:py-2.5 md:text-[10.5px]"
+          className="group flex min-h-[62px] flex-1 flex-col items-center justify-center gap-1.5 border-e border-white/15 px-1 py-2 text-center text-[9px] leading-tight uppercase ltr:tracking-wider rtl:tracking-normal text-white transition-colors hover:bg-white hover:text-ink md:min-h-[76px] md:w-[86px] md:flex-none md:border-e-0 md:border-b md:px-1.5 md:py-2.5 md:text-[10.5px]"
         >
           <svg
             width="22"
@@ -163,7 +163,7 @@ export function SaleelRegisterAndCta({
         <button
           type="button"
           onClick={() => onOpenRegister("brochure", "saleel")}
-          className="group flex min-h-[62px] flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 border-e border-white/15 px-1 py-2 text-center text-[9px] leading-tight uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-ink md:min-h-[76px] md:w-[86px] md:flex-none md:border-e-0 md:border-b md:px-1.5 md:py-2.5 md:text-[10.5px]"
+          className="group flex min-h-[62px] flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 border-e border-white/15 px-1 py-2 text-center text-[9px] leading-tight uppercase ltr:tracking-wider rtl:tracking-normal text-white transition-colors hover:bg-white hover:text-ink md:min-h-[76px] md:w-[86px] md:flex-none md:border-e-0 md:border-b md:px-1.5 md:py-2.5 md:text-[10.5px]"
         >
           <Download
             className="size-[22px] transition-transform duration-300 group-hover:-translate-y-0.5"
@@ -174,7 +174,7 @@ export function SaleelRegisterAndCta({
 
         <a
           href="tel:+966506093838"
-          className="group flex min-h-[62px] flex-1 flex-col items-center justify-center gap-1.5 border-e border-white/15 px-1 py-2 text-center text-[9px] leading-tight uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-ink md:min-h-[76px] md:w-[86px] md:flex-none md:border-e-0 md:border-b md:px-1.5 md:py-2.5 md:text-[10.5px]"
+          className="group flex min-h-[62px] flex-1 flex-col items-center justify-center gap-1.5 border-e border-white/15 px-1 py-2 text-center text-[9px] leading-tight uppercase ltr:tracking-wider rtl:tracking-normal text-white transition-colors hover:bg-white hover:text-ink md:min-h-[76px] md:w-[86px] md:flex-none md:border-e-0 md:border-b md:px-1.5 md:py-2.5 md:text-[10.5px]"
         >
           <Phone
             className="size-[22px] transition-transform duration-300 group-hover:-translate-y-0.5"
@@ -185,8 +185,8 @@ export function SaleelRegisterAndCta({
 
         <button
           type="button"
-          onClick={() => onOpenRegister("visit", "saleel")}
-          className="group flex min-h-[62px] flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 px-1 py-2 text-center text-[9px] leading-tight uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-ink md:min-h-[76px] md:w-[86px] md:flex-none md:border-b md:border-white/15 md:px-1.5 md:py-2.5 md:text-[10.5px]"
+          onClick={() => onOpenRegister("interest", "saleel")}
+          className="group flex min-h-[62px] flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 px-1 py-2 text-center text-[9px] leading-tight uppercase ltr:tracking-wider rtl:tracking-normal text-white transition-colors hover:bg-white hover:text-ink md:min-h-[76px] md:w-[86px] md:flex-none md:border-b md:border-white/15 md:px-1.5 md:py-2.5 md:text-[10.5px]"
         >
           <Calendar
             className="size-[22px] transition-transform duration-300 group-hover:-translate-y-0.5"
@@ -201,7 +201,7 @@ export function SaleelRegisterAndCta({
             e.preventDefault();
             onScrollToSection("p-units");
           }}
-          className="group hidden min-h-[76px] w-[86px] flex-col items-center justify-center gap-1.5 border-b border-white/15 px-1.5 py-2.5 text-center text-[10.5px] leading-tight uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-ink md:flex"
+          className="group hidden min-h-[76px] w-[86px] flex-col items-center justify-center gap-1.5 border-b border-white/15 px-1.5 py-2.5 text-center text-[10.5px] leading-tight uppercase ltr:tracking-wider rtl:tracking-normal text-white transition-colors hover:bg-white hover:text-ink md:flex"
         >
           <Building2
             className="size-[22px] transition-transform duration-300 group-hover:-translate-y-0.5"
@@ -213,7 +213,7 @@ export function SaleelRegisterAndCta({
         <button
           type="button"
           onClick={onOpenContact}
-          className="group hidden min-h-[76px] w-[86px] cursor-pointer flex-col items-center justify-center gap-1.5 px-1.5 py-2.5 text-center text-[10.5px] leading-tight uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-ink md:flex"
+          className="group hidden min-h-[76px] w-[86px] cursor-pointer flex-col items-center justify-center gap-1.5 px-1.5 py-2.5 text-center text-[10.5px] leading-tight uppercase ltr:tracking-wider rtl:tracking-normal text-white transition-colors hover:bg-white hover:text-ink md:flex"
         >
           <Mail
             className="size-[22px] transition-transform duration-300 group-hover:-translate-y-0.5"

@@ -58,7 +58,7 @@
     "careers": "Careers",
     "partnerWithUs": "Partner with us",
     "registerInterest": "Register interest",
-    "requestVisit": "Request a visit",
+    "requestVisit": "Schedule a call",
     "followYumn": "Follow Yumn news",
     "phone": "+966 50 609 3838",
     "officePhone": "+966 11 200 0000",
@@ -96,7 +96,8 @@
     "breadcrumbAria": "Breadcrumb",
     "heroTitle": "Every beginning starts with a conversation.",
     "heroSubtitle": "We look forward to hearing from you and learning about your aspirations.",
-    "mapAlt": "Map of Yumn Investment locations and projects in Riyadh",
+    "mapAlt": "Yumn Investment headquarters location on Google Maps in Riyadh",
+    "openInMaps": "Open in Google Maps",
     "infoTitle": "We'd love to hear from you.",
     "infoSubtitle": "To inquire about projects, discuss a partnership, or learn more about Yumn.",
     "callUsLabel": "Call us",
@@ -105,10 +106,10 @@
     "emailUsValue": "info@yumn.sa",
     "locationLabel": "Our location",
     "locationValue": "Riyadh, Kingdom of Saudi Arabia",
-    "visitCardTitle": "Want to visit a project?",
-    "visitCardLine1": "Choose the project and preferred time,",
-    "visitCardLine2": "and we will arrange the visit with you.",
-    "visitCardCta": "Send request",
+    "visitCardTitle": "Interested in a project?",
+    "visitCardLine1": "Choose the project and share your details,",
+    "visitCardLine2": "and our advisor will reach out to you.",
+    "visitCardCta": "Register interest",
     "formIntro": "We are pleased to learn about your aspirations and help you take the next step.",
     "fullNameLabel": "Full name",
     "fullNamePlaceholder": "Your full name",
@@ -150,6 +151,11 @@
         "number": "03",
         "title": "Development Partners",
         "description": "Integrated expertise from concept to execution."
+      },
+      "referrals": {
+        "number": "04",
+        "title": "Referrals",
+        "description": "Refer qualified clients or real estate opportunities and share in creating lasting value."
       }
     },
     "formEyebrow": "Let's start the conversation",
@@ -235,6 +241,15 @@
       "cta": "Partner with Yumn",
       "imageAlt": "Yumn Investment founders and leadership meeting"
     },
+    "ceoMessage": {
+      "eyebrow": "CEO Message",
+      "title": "Creating lasting urban value through long-term vision and disciplined craft.",
+      "p1": "At Yumn Investment, we view real estate development as a responsibility that goes far beyond construction—shaping balanced environments that elevate everyday living while delivering enduring returns for our partners.",
+      "p2": "Guided by governance, architectural rigor, and a dedicated multidisciplinary team, we continue to build destinations aligned with the Kingdom's ambitious urban transformation.",
+      "ceoName": "[Chief Executive Officer Name]",
+      "ceoRole": "Chief Executive Officer — Yumn Investment",
+      "imageAlt": "Chief Executive Officer of Yumn Investment"
+    },
     "values": {
       "eyebrow": "Why Yumn?",
       "titleLine1": "We build with care.",
@@ -296,6 +311,7 @@
   },
   "Share": {
     "title": "Share this unit",
+    "projectTitle": "Share this project",
     "copyLink": "Copy link",
     "whatsapp": "WhatsApp",
     "x": "X",
@@ -320,11 +336,13 @@
     "noBookings": "No bookings yet.",
     "savedUnits": "Saved units",
     "noSavedUnits": "You have not saved any units yet.",
+    "savedProjects": "Saved projects",
+    "noSavedProjects": "You have not saved any projects yet.",
     "reservedTag": "Reserved",
     "signOut": "Sign out"
   },
   "Booking": {
-    "visitTitle": "Book a visit",
+    "visitTitle": "Register interest",
     "visitSuccess": "Request received (demo). A sales advisor will contact you to confirm the time.",
     "close": "Close",
     "unitLabel": "Unit",
@@ -349,6 +367,22 @@
     "bookingRefLabel": "Booking reference",
     "advisorFollowup": "A sales advisor will contact you to complete the contract and payment."
   },
+  "Callback": {
+    "title": "Schedule a Call with an Advisor",
+    "subtitle": "Pick your preferred date and time slot and a Yumn advisor will call you.",
+    "preferredDateLabel": "Preferred date",
+    "preferredTimeLabel": "Preferred time",
+    "timeSlots": {
+      "morning": "Morning (9:00 AM – 12:00 PM)",
+      "afternoon": "Afternoon (12:00 PM – 4:00 PM)",
+      "evening": "Evening (4:00 PM – 9:00 PM)"
+    },
+    "notesLabel": "Additional notes (optional)",
+    "notesPlaceholder": "Share any questions or specific project you'd like to discuss...",
+    "submitCta": "Confirm callback",
+    "success": "Thank you, {name}. Your callback is scheduled for {date} ({time}) (demo).",
+    "close": "Close"
+  },
   "Registration": {
     "title": "Register interest",
     "brochureIntro": "Leave your details and we will send the brochure by WhatsApp and email.",
@@ -359,6 +393,7 @@
     "anyProject": "Any project",
     "interestLabel": "I am interested in",
     "interests": {
+      "interest": "Register interest",
       "visit": "Booking a site visit",
       "call": "A call from a sales advisor",
       "brochure": "Receiving the brochure and prices",
@@ -377,7 +412,9 @@
     "termsRequired": "Please accept the terms.",
     "emailInvalid": "Enter a valid email address.",
     "messageRequired": "Enter your message (at least 10 characters).",
-    "trackRequired": "Select a partnership track."
+    "trackRequired": "Select a partnership track.",
+    "dateRequired": "Select a preferred date.",
+    "timeRequired": "Select a preferred time."
   },
   "Home": {
     "hero": {
@@ -457,9 +494,9 @@
     },
     "journey": {
       "eyebrow": "Your journey with us",
-      "title": "From Discovery to Visit",
-      "subtitle": "Three clear steps helping you move from browsing to a personal tour.",
-      "cta": "Schedule a visit",
+      "title": "From Discovery to Registering Interest",
+      "subtitle": "Three clear steps helping you move from browsing to connecting with us.",
+      "cta": "Register interest",
       "steps": {
         "step1": {
           "number": "01",
@@ -473,8 +510,8 @@
         },
         "step3": {
           "number": "03",
-          "title": "Book a Visit",
-          "description": "Pick a convenient time to tour the project and experience it in person."
+          "title": "Register Your Interest",
+          "description": "Share your details and our sales advisor will reach out with full information."
         }
       }
     },
@@ -614,7 +651,8 @@
       "resetFilters": "Reset filters",
       "registerInterest": "Register interest",
       "helpText": "Cannot find the right fit? An advisor can shortlist for you.",
-      "bookVisit": "Book a visit",
+      "bookVisit": "Register interest",
+      "scheduleCall": "Schedule a call",
       "whatsapp": "WhatsApp"
     },
     "map": {
@@ -628,7 +666,7 @@
     },
     "card": {
       "availableOf": "available of",
-      "availableForSale": "Now selling",
+      "availableForSale": "Available",
       "unitsWord": "units",
       "from": "From",
       "sample": "sample",
@@ -646,7 +684,7 @@
       "kicker": "Al Taawun, Riyadh",
       "title": "Saleel Al Taawun",
       "viewAvailableUnits": "View available units",
-      "bookVisit": "Book a visit",
+      "bookVisit": "Register interest",
       "downloadBrochure": "Download brochure"
     },
     "kinfo": {
@@ -675,7 +713,7 @@
       "kicker": "Availability",
       "title": "Available units in this project",
       "viewAllUnits": "View all units",
-      "bookVisit": "Book a visit",
+      "bookVisit": "Register interest",
       "soldAndReserved": "sold and reserved",
       "totalUnits": "Total units",
       "available": "Available",
@@ -738,6 +776,7 @@
       "listAria": "List",
       "gridAria": "Grid",
       "countNote": "{count} units · prices and availability are sample data",
+      "countNoteSingle": "1 unit · prices and availability are sample data",
       "emptyTitle": "No matching units",
       "resetFilters": "Reset filters"
     },
@@ -746,14 +785,15 @@
       "title": "Type A/1 · 2 bedrooms",
       "spaceCol": "Space",
       "dimensionsCol": "Dimensions (m)",
+      "totalAreaLabel": "Total net area",
       "areaNote": "Room dimensions are from the project brochure. Net room area is about 83 m², calculated from these dimensions; confirm the official unit area with the sales team.",
       "seeUnitsCta": "See A/1 units"
     },
     "ctaBand": {
       "downloadBrochureTitle": "Download the brochure",
       "downloadBrochureDesc": "Plans, finishes and location in one file",
-      "bookVisitTitle": "Book a site visit",
-      "bookVisitDesc": "See the project with a sales advisor",
+      "bookVisitTitle": "Register project interest",
+      "bookVisitDesc": "Leave your details for a dedicated sales advisor",
       "tour360Title": "Book a 360° tour",
       "tour360Desc": "A guided virtual walk-through with an advisor",
       "callbackTitle": "Request a call back",
@@ -777,7 +817,7 @@
     "delivery": "Delivery",
     "sample": "sample",
     "bookUnit": "Book unit",
-    "bookVisit": "Book a visit",
+    "bookVisit": "Register interest",
     "saveUnit": "Save unit",
     "saved": "Saved",
     "book360Tour": "Book 360° tour",
@@ -795,6 +835,7 @@
     "floorPlanTitle": "Floor plan",
     "spaceCol": "Space",
     "dimensionsCol": "Dimensions (m)",
+    "totalAreaLabel": "Total net area",
     "examplePlanNote": "The plan shown is type A/1 as an example. This type's own plan will be added when supplied.",
     "similarKicker": "Similar units",
     "similarTitle": "You may also like"
@@ -813,7 +854,7 @@
     "mainMenu": "Main menu",
     "menu": {
       "find": "Find a unit",
-      "visit": "Book a visit",
+      "visit": "Register interest",
       "status": "My booking status",
       "finance": "Payment and finance",
       "maint": "Maintenance request",
@@ -824,7 +865,7 @@
     "findAsk": "How many bedrooms are you looking for?",
     "findFound": "I found {count} available units and opened them on the Units page.",
     "anyBedrooms": "Any",
-    "visitOpening": "I will open the visit request form for you.",
+    "visitOpening": "I will open the interest registration form for you.",
     "statusSignInPrompt": "Sign in with your mobile to see your bookings.",
     "signIn": "Sign in",
     "statusBookingsFound": "You have {count} booking(s): ",
@@ -854,7 +895,8 @@
     "railBrochure": "Brochure",
     "railAvailableUnits": "Available units",
     "railGetInTouch": "Get in touch",
-    "callAria": "Call"
+    "callAria": "Call",
+    "scrollTopAria": "Scroll to top"
   },
   "Common": {
     "categories": {
@@ -877,7 +919,7 @@
       "yarmuk": "Al Yarmuk"
     },
     "projectStatuses": {
-      "selling": "Now selling",
+      "selling": "Available",
       "soon": "Coming soon",
       "soldout": "Sold out",
       "delivered": "Delivered"
@@ -926,6 +968,10 @@
       "linkCopied": "Link copied",
       "unitSaved": "Unit saved",
       "unitRemoved": "Removed from saved",
+      "projectSaved": "Project saved",
+      "projectRemoved": "Project removed from saved",
+      "articleSaved": "Article saved",
+      "articleRemoved": "Article removed from saved",
       "signedIn": "Signed in",
       "signedOut": "Signed out",
       "accountSoon": "The account link will be added when supplied.",
@@ -956,6 +1002,8 @@
     "breadcrumbArticle": "Article",
     "shareArticle": "Share article",
     "shareCopied": "Article link copied",
+    "saveArticle": "Save article",
+    "savedArticle": "Saved",
     "horizonsTitle": "Worth Reading",
     "heroTitle": "News & Insights",
     "featuredBadge": "Featured article",

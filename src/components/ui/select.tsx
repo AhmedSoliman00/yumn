@@ -118,7 +118,7 @@ export function SelectItem({
   return (
     <SelectPrimitive.Item
       className={cn(
-        "relative flex min-h-[40px] w-full cursor-pointer select-none items-center rounded-[3px] ps-8 pe-3 py-1.5 text-start text-sm text-ink outline-none transition-colors focus:bg-sand focus:text-accent-d data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex min-h-[40px] w-full cursor-pointer select-none items-center rounded-none ps-8 pe-3 py-1.5 text-start text-sm text-ink outline-none transition-colors focus:bg-sand focus:text-accent-d data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className,
       )}
       {...props}

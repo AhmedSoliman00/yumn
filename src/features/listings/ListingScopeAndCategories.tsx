@@ -17,7 +17,7 @@ const CATEGORIES: readonly ProjectCategory[] = [
   "mixed",
 ];
 
-const PURPOSES: readonly ListingPurpose[] = ["all", "sale", "rent"];
+const PURPOSES: readonly ListingPurpose[] = ["sale", "rent"];
 
 export interface ListingScopeAndCategoriesProps {
   scope: ListingScope;
@@ -97,13 +97,9 @@ export function ListingScopeAndCategories({
                   key={purpose}
                   type="button"
                   aria-pressed={active}
-                  onClick={() =>
-                    onSelectPurpose(
-                      active && purpose !== "all" ? "all" : purpose,
-                    )
-                  }
+                  onClick={() => onSelectPurpose(purpose)}
                   className={cn(
-                    "min-h-[48px] border-[0.8px] px-[18px] text-[13px] font-normal leading-[22.1px] transition-colors cursor-pointer",
+                    "min-h-[48px] rounded-none border-[0.8px] px-[18px] text-[13px] font-normal leading-[22.1px] transition-colors cursor-pointer",
                     active
                       ? "border-accent bg-accent text-white"
                       : "border-[#e0e2df] bg-white text-black hover:border-black",
@@ -126,10 +122,10 @@ export function ListingScopeAndCategories({
             href={projectsHref}
             aria-current={!isUnits ? "page" : undefined}
             className={cn(
-              "inline-flex h-[54px] flex-1 items-center justify-center border px-[22px] text-[14px] font-normal leading-[22px] transition-colors",
+              "inline-flex h-[54px] flex-1 items-center justify-center rounded-none border px-[22px] text-[14px] font-normal leading-[22px] transition-colors",
               !isUnits
                 ? "border-black bg-black text-white"
-                : "rounded-[4px] border-[#242725] bg-white text-[#242725] hover:bg-neutral-50",
+                : "border-[#242725] bg-white text-[#242725] hover:bg-neutral-50",
             )}
           >
             {t("scope.projects")}
@@ -138,10 +134,10 @@ export function ListingScopeAndCategories({
             href={unitsHref}
             aria-current={isUnits ? "page" : undefined}
             className={cn(
-              "inline-flex h-[54px] flex-1 items-center justify-center border px-[22px] text-[14px] font-normal leading-[22px] transition-colors",
+              "inline-flex h-[54px] flex-1 items-center justify-center rounded-none border px-[22px] text-[14px] font-normal leading-[22px] transition-colors",
               isUnits
                 ? "border-black bg-black text-white"
-                : "rounded-[4px] border-[#242725] bg-white text-[#242725] hover:bg-neutral-50",
+                : "border-[#242725] bg-white text-[#242725] hover:bg-neutral-50",
             )}
           >
             {t("scope.units")}
@@ -161,7 +157,7 @@ export function ListingScopeAndCategories({
       <div
         role="group"
         aria-label={t("scope.ariaLabel")}
-        className="inline-flex overflow-hidden rounded-[var(--r)] border border-ink"
+        className="inline-flex overflow-hidden rounded-none border border-ink"
       >
         <Link
           href={projectsHref}
@@ -200,7 +196,7 @@ export function ListingScopeAndCategories({
                 aria-pressed={active}
                 onClick={() => onSelectCategory(category)}
                 className={cn(
-                  "min-h-[44px] rounded-[24px] border px-[18px] text-sm transition-all duration-200 cursor-pointer",
+                  "min-h-[44px] rounded-none border px-[18px] text-sm transition-all duration-200 cursor-pointer",
                   active
                     ? "border-ink bg-ink text-white"
                     : "border-line bg-white text-ink hover:-translate-y-px hover:border-accent hover:text-accent-d",
@@ -224,13 +220,9 @@ export function ListingScopeAndCategories({
                 key={purpose}
                 type="button"
                 aria-pressed={active}
-                onClick={() =>
-                  onSelectPurpose(
-                    active && purpose !== "all" ? "all" : purpose,
-                  )
-                }
+                onClick={() => onSelectPurpose(purpose)}
                 className={cn(
-                  "min-h-[44px] rounded-[24px] border px-[16px] text-sm transition-all duration-200 cursor-pointer",
+                  "min-h-[44px] rounded-none border px-[16px] text-sm transition-all duration-200 cursor-pointer",
                   active
                     ? "border-accent bg-accent text-white"
                     : "border-line bg-white text-ink hover:-translate-y-px hover:border-accent hover:text-accent-d",

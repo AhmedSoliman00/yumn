@@ -44,7 +44,7 @@ export function AboutStatsStrip() {
   const t = useTranslations("AboutPage.stats");
 
   return (
-    <section className="bg-[#fff9f3] pt-[30px]">
+    <section className="bg-[#faf1e6]">
       <div className="flex min-h-[235px] items-center bg-[#faf1e6] py-8">
         <div className="mx-auto grid w-full max-w-[1252px] grid-cols-2 gap-y-8 px-6 lg:grid-cols-4 lg:gap-y-0">
           {ABOUT_STATS.map((stat, index) => (

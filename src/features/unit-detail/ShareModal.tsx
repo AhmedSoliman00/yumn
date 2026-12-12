@@ -43,27 +43,46 @@ export function ShareModal() {
   const locale = useLocale();
   const tShare = useTranslations("Share");
   const tCommon = useTranslations("Common");
-  const { shareUnitId, unitStatusOverrides, closeAllModals } = useAppState();
+  const { shareTarget, unitStatusOverrides, closeAllModals } = useAppState();
 
   const unit = React.useMemo(
     () =>
-      shareUnitId ? getUnitById(shareUnitId, unitStatusOverrides) : undefined,
-    [shareUnitId, unitStatusOverrides],
+      shareTarget?.kind === "unit"
+        ? getUnitById(shareTarget.id, unitStatusOverrides)
+        : undefined,
+    [shareTarget, unitStatusOverrides],
   );
 
   const project = React.useMemo(
-    () => (unit ? getProjectBySlug(unit.p) : undefined),
-    [unit],
+    () =>
+      shareTarget?.kind === "project"
+        ? getProjectBySlug(shareTarget.id, unitStatusOverrides)
+        : unit
+          ? getProjectBySlug(unit.p)
+          : undefined,
+    [shareTarget, unit, unitStatusOverrides],
   );
 
+  const isProjectShare = shareTarget?.kind === "project" && Boolean(project);
   const unitName = unit
     ? `${tCommon(`unitTypes.${unit.type}`)} ${unit.id}`
     : "";
   const projectName = project ? localized(project, locale) : unit?.p ?? "";
-  const shareUrl = unit ? `https://yumn.sa/units/${unit.p}/${unit.id}` : "";
-  const shareText = unit
-    ? `${unitName} · ${projectName} · ${formatNumber(unit.price)} ${tCommon("units.currencyCode")}`
-    : "";
+  const shareTitle = isProjectShare ? projectName : unitName;
+  const shareUrl = isProjectShare && project
+    ? `https://yumn.sa/projects/${project.slug}`
+    : unit
+      ? `https://yumn.sa/units/${unit.p}/${unit.id}`
+      : "";
+  const shareText = isProjectShare && project
+    ? `${projectName} · ${tCommon(`districts.${project.d}`)}, ${tCommon(`cities.${project.city}`)}${
+        project.from !== null
+          ? ` · ${formatNumber(project.from)} ${tCommon("units.currencyCode")}`
+          : ""
+      }`
+    : unit
+      ? `${unitName} · ${projectName} · ${formatNumber(unit.price)} ${tCommon("units.currencyCode")}`
+      : "";
 
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedText = encodeURIComponent(shareText);
@@ -80,21 +99,30 @@ export function ShareModal() {
 
   return (
     <Dialog
-      open={Boolean(unit)}
+      open={Boolean(unit || isProjectShare)}
       onOpenChange={(open) => {
         if (!open) closeAllModals();
       }}
     >
       <DialogContent closeLabel={tCommon("aria.close")}>
         <DialogHeader>
-          <DialogTitle>{tShare("title")}</DialogTitle>
+          <DialogTitle>
+            {isProjectShare ? tShare("projectTitle") : tShare("title")}
+          </DialogTitle>
         </DialogHeader>
-        {unit && (
+        {(unit || isProjectShare) && (
           <div className="flex flex-col gap-4 p-5.5">
-            <div className="flex flex-col gap-1.5 rounded-[var(--r)] bg-sand px-4 py-3.5 text-sm">
+            <div className="flex flex-col gap-1.5 rounded-none bg-sand px-4 py-3.5 text-sm">
               <div className="flex items-center justify-between gap-3">
-                <b className="font-semibold text-ink">{unitName}</b>
-                <CurrencyDisplay amount={unit.price} className="font-semibold" />
+                <b className="font-semibold text-ink">{shareTitle}</b>
+                {unit ? (
+                  <CurrencyDisplay amount={unit.price} className="font-semibold" />
+                ) : (
+                  project?.from !== null &&
+                  project?.from !== undefined && (
+                    <CurrencyDisplay amount={project.from} className="font-semibold" />
+                  )
+                )}
               </div>
               <span
                 dir="ltr"

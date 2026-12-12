@@ -101,7 +101,10 @@ export function ProjectsFilterPanel({
               <span>{t("filters.priceRangeProjects")}</span>
               <SarSymbol label={tCommon("units.currencyName")} />
             </span>
-            <span dir="ltr" className="tabular-nums whitespace-nowrap">
+            <span
+              dir={priceActive ? "ltr" : undefined}
+              className="tabular-nums whitespace-nowrap"
+            >
               {priceActive
                 ? `${formatNumber(filters.pmin)} – ${formatNumber(filters.pmax)}`
                 : t("filters.anyPrice")}

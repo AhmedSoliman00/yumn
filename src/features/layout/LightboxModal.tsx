@@ -103,7 +103,7 @@ export function LightboxModal() {
           width={1400}
           height={1000}
           sizes="92vw"
-          className="max-h-[82vh] w-auto max-w-[92vw] rounded-[4px] object-contain"
+          className="max-h-[82vh] w-auto max-w-[92vw] rounded-none object-contain"
           priority
         />
         {currentItem.caption && (

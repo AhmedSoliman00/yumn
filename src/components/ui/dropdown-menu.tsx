@@ -23,7 +23,7 @@ export function DropdownMenuSubTrigger({
   return (
     <DropdownMenuPrimitive.SubTrigger
       className={cn(
-        "flex min-h-[40px] cursor-pointer select-none items-center rounded-[3px] px-3 py-1.5 text-start text-sm text-ink outline-none focus:bg-sand focus:text-accent-d data-[state=open]:bg-sand",
+        "flex min-h-[40px] cursor-pointer select-none items-center rounded-none px-3 py-1.5 text-start text-sm text-ink outline-none focus:bg-sand focus:text-accent-d data-[state=open]:bg-sand",
         inset && "ps-8",
         className,
       )}
@@ -79,7 +79,7 @@ export function DropdownMenuItem({
   return (
     <DropdownMenuPrimitive.Item
       className={cn(
-        "relative flex min-h-[42px] cursor-pointer select-none items-center gap-2 rounded-[3px] px-3 py-2 text-start text-sm text-ink outline-none transition-colors focus:bg-sand focus:text-accent-d data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex min-h-[42px] cursor-pointer select-none items-center gap-2 rounded-none px-3 py-2 text-start text-sm text-ink outline-none transition-colors focus:bg-sand focus:text-accent-d data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         inset && "ps-8",
         className,
       )}
@@ -98,7 +98,7 @@ export function DropdownMenuCheckboxItem({
     <DropdownMenuPrimitive.CheckboxItem
       checked={checked}
       className={cn(
-        "relative flex min-h-[40px] cursor-pointer select-none items-center rounded-[3px] ps-8 pe-3 py-1.5 text-start text-sm text-ink outline-none transition-colors focus:bg-sand focus:text-accent-d data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex min-h-[40px] cursor-pointer select-none items-center rounded-none ps-8 pe-3 py-1.5 text-start text-sm text-ink outline-none transition-colors focus:bg-sand focus:text-accent-d data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className,
       )}
       {...props}
@@ -121,7 +121,7 @@ export function DropdownMenuRadioItem({
   return (
     <DropdownMenuPrimitive.RadioItem
       className={cn(
-        "relative flex min-h-[40px] cursor-pointer select-none items-center rounded-[3px] ps-8 pe-3 py-1.5 text-start text-sm text-ink outline-none transition-colors focus:bg-sand focus:text-accent-d data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex min-h-[40px] cursor-pointer select-none items-center rounded-none ps-8 pe-3 py-1.5 text-start text-sm text-ink outline-none transition-colors focus:bg-sand focus:text-accent-d data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className,
       )}
       {...props}

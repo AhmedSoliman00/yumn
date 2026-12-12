@@ -32,38 +32,47 @@ export function SaleelShowcase() {
     };
   }, [setSaleelTheme]);
 
-  const [activeSection, setActiveSection] = React.useState<string>("p-about");
+  const [activeSection, setActiveSection] = React.useState<string>("p-avail");
 
   React.useEffect(() => {
     const sectionIds = SALEEL_SUBNAV_SECTIONS.map((s) => s.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const offset = 170;
 
-    if (elements.length === 0 || typeof IntersectionObserver === "undefined") {
-      return;
-    }
+    const updateActiveSection = () => {
+      const scrollBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (scrollBottom) {
+        const lastId = sectionIds[sectionIds.length - 1];
+        if (lastId) setActiveSection(lastId);
+        return;
+      }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
+      let currentId: string = sectionIds[0];
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= offset) {
+          currentId = id;
         }
-      },
-      {
-        rootMargin: "-140px 0px -55% 0px",
-        threshold: [0, 0.25],
-      },
-    );
+      }
+      setActiveSection(currentId);
+    };
 
-    for (const el of elements) {
-      observer.observe(el);
-    }
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateActiveSection);
+    };
 
-    return () => observer.disconnect();
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const saleelProject = React.useMemo(
@@ -110,7 +119,7 @@ export function SaleelShowcase() {
   return (
     <div
       data-theme="saleel"
-      className="min-h-screen bg-white text-ink max-md:pb-16"
+      className="min-h-screen bg-white text-ink"
     >
       <SaleelHeroAndSubnav
         project={saleelProject}

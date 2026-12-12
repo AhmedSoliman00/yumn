@@ -2,8 +2,10 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -12,6 +14,7 @@ import {
   type NewsCategory,
 } from "@/lib/data/news";
 import type { Locale } from "@/lib/data/types";
+import { useIsMobile } from "@/lib/hooks/useIsMobile";
 import { cn } from "@/lib/utils";
 import { NewsCard } from "./NewsCard";
 
@@ -28,9 +31,11 @@ type NewsViewMode = "grid" | "list";
  */
 export function NewsExplorer({ articles, locale }: NewsExplorerProps) {
   const t = useTranslations("NewsPage");
+  const isMobile = useIsMobile();
   const [category, setCategory] = React.useState<CategoryFilter>("all");
   const [query, setQuery] = React.useState("");
   const [view, setView] = React.useState<NewsViewMode>("grid");
+  const effectiveView: NewsViewMode = isMobile ? "grid" : view;
 
   const filteredArticles = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -58,12 +63,12 @@ export function NewsExplorer({ articles, locale }: NewsExplorerProps) {
   return (
     <section className="mx-auto w-full max-w-[1252px] px-6 pb-20">
       {/* Toolbar: Category Tabs + Search + Grid/List Controls */}
-      <div className="flex flex-col gap-5 border-b border-[#e6e6e6] pb-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col items-center gap-5 border-b border-[#e6e6e6] pb-6 sm:items-stretch lg:flex-row lg:items-center lg:justify-between">
         {/* Category Tabs */}
         <div
           role="tablist"
           aria-label={t("allCategories")}
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center justify-center gap-2 sm:justify-start"
         >
           <button
             type="button"
@@ -103,28 +108,34 @@ export function NewsExplorer({ articles, locale }: NewsExplorerProps) {
         </div>
 
         {/* Search + View Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-4 sm:justify-end">
-          <div className="flex h-[44px] w-full items-center gap-2 border-b border-black/20 pe-2 sm:w-[280px] lg:w-[300px] focus-within:border-black">
+        <div className="flex w-full flex-wrap items-center justify-center gap-4 sm:w-auto sm:justify-end">
+          <div className="relative flex min-h-[48px] w-full items-center gap-2.5 border-b border-black/25 bg-transparent pb-2 pt-1 sm:w-[280px] lg:w-[300px] focus-within:border-black">
+            <Search
+              className="size-4 shrink-0 text-[#555555]"
+              aria-hidden="true"
+            />
             <Input
-              type="search"
+              type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("searchPlaceholder")}
               aria-label={t("searchAria")}
-              className="h-full min-h-0 flex-1 border-0 bg-transparent px-1 text-[15px] font-light text-black placeholder:text-[#a1a1a1] focus-visible:ring-0"
+              className="h-auto min-h-[34px] flex-1 border-0 bg-transparent px-0 py-1.5 text-start text-[14.5px] leading-[1.6] font-normal text-black placeholder:text-[#666666] focus-visible:ring-0"
             />
-            <Image
-              src="/icons/search.svg"
-              alt=""
-              width={17}
-              height={17}
-              aria-hidden="true"
-              className="shrink-0 opacity-75"
-            />
+            {query.trim().length > 0 && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label={t("resetFilters")}
+                className="inline-flex size-7 shrink-0 items-center justify-center text-[#555555] transition-colors hover:text-black cursor-pointer"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
 
-          {/* Grid / List View Controls */}
-          <div className="flex shrink-0 items-center gap-2">
+          {/* Grid / List View Controls (Desktop / Tablet only) */}
+          <div className="hidden shrink-0 items-center gap-2 md:flex">
             <button
               type="button"
               onClick={() => setView("grid")}
@@ -184,30 +195,32 @@ export function NewsExplorer({ articles, locale }: NewsExplorerProps) {
           }
           className="mt-10"
         />
-      ) : view === "list" ? (
+      ) : effectiveView === "list" ? (
         <div className="mt-10 flex flex-col gap-6">
-          {filteredArticles.map((article) => (
-            <NewsCard
-              key={article.slug}
-              article={article}
-              locale={locale}
-              categoryLabel={t(`categories.${article.category}`)}
-              readArticleLabel={t("readArticle")}
-              layout="list"
-            />
+          {filteredArticles.map((article, idx) => (
+            <RevealOnScroll key={article.slug} delay={idx * 60}>
+              <NewsCard
+                article={article}
+                locale={locale}
+                categoryLabel={t(`categories.${article.category}`)}
+                readArticleLabel={t("readArticle")}
+                layout="list"
+              />
+            </RevealOnScroll>
           ))}
         </div>
       ) : (
         <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          {filteredArticles.map((article) => (
-            <NewsCard
-              key={article.slug}
-              article={article}
-              locale={locale}
-              categoryLabel={t(`categories.${article.category}`)}
-              readArticleLabel={t("readArticle")}
-              layout="grid"
-            />
+          {filteredArticles.map((article, idx) => (
+            <RevealOnScroll key={article.slug} delay={idx * 60} className="h-full">
+              <NewsCard
+                article={article}
+                locale={locale}
+                categoryLabel={t(`categories.${article.category}`)}
+                readArticleLabel={t("readArticle")}
+                layout="grid"
+              />
+            </RevealOnScroll>
           ))}
         </div>
       )}

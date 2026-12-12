@@ -34,7 +34,7 @@ export type DeliveryStatus = "ready" | "construction" | "offplan";
 
 export type ListingScope = "projects" | "units";
 
-export type ListingPurpose = "all" | "sale" | "rent";
+export type ListingPurpose = "sale" | "rent";
 
 export type ListingViewMode = "list" | "grid" | "map";
 
@@ -56,6 +56,7 @@ export interface Project {
   ken: string;
   st: ProjectStatus;
   img: AssetKey;
+  logo?: AssetKey;
   hasDetailPage: boolean;
   lon: number;
   lat: number;

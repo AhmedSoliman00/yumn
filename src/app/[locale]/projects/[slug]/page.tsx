@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Building2, Calendar, MapPin } from "lucide-react";
+import { Building2, Calendar, MapPin } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
@@ -218,14 +218,14 @@ export default async function ProjectDetailPage({
         />
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.15fr_1fr]">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-line bg-stone">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-none border border-line bg-stone">
             <Badge
               variant={STATUS_BADGE_VARIANT[project.st]}
-              className="absolute start-3.5 top-3.5 z-10"
+              className="absolute start-3.5 top-3.5 z-10 h-[31px] min-w-[100px] justify-center px-[14px] text-[13px] font-normal"
             >
               {statusLabel}
             </Badge>
-            <span className="absolute end-3.5 top-3.5 z-10 rounded-[3px] bg-white/92 px-2.5 py-1 text-xs font-medium text-ink">
+            <span className="absolute end-3.5 top-3.5 z-10 inline-flex h-[31px] min-w-[100px] items-center justify-center rounded-none bg-white/95 px-[14px] text-[13px] font-normal leading-none text-ink">
               {categoryLabel}
             </span>
             <Image
@@ -293,7 +293,6 @@ export default async function ProjectDetailPage({
             <div className="flex flex-wrap gap-3">
               <Button asChild variant="ghost">
                 <Link href="/projects">
-                  <ArrowLeft className="size-4 rtl:rotate-180" />
                   <span>{tHeader("allProjects")}</span>
                 </Link>
               </Button>
@@ -308,7 +307,7 @@ export default async function ProjectDetailPage({
           </div>
         </div>
 
-        <section className="mt-16 rounded-[8px] border border-line bg-sand p-6 md:p-10">
+        <section className="mt-16 rounded-none border border-line bg-sand p-6 md:p-10">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
             <div>
               <div className="kicker">{tReg("title")}</div>

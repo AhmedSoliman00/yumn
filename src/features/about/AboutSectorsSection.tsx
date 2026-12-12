@@ -22,7 +22,7 @@ export function AboutSectorsSection() {
   return (
     <section className="bg-white py-12 lg:py-16">
       <div className="mx-auto flex w-full max-w-[1252px] flex-col gap-8 px-6">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-end sm:justify-between sm:text-start">
           <div className="flex flex-col gap-2.5">
             <span className="text-[14px] font-normal leading-[22px] text-black">
               {t("eyebrow")}
@@ -40,17 +40,9 @@ export function AboutSectorsSection() {
 
           <Link
             href="/projects"
-            className="group inline-flex h-[54px] w-fit shrink-0 items-center justify-center gap-3 rounded-[4px] border border-[#777777] bg-white px-[22px] text-[15px] font-normal leading-[22px] text-[#242725] transition-colors hover:border-black hover:bg-black hover:text-white"
+            className="inline-flex h-[54px] w-fit shrink-0 items-center justify-center rounded-none border border-[#777777] bg-white px-[26px] text-[15px] font-normal leading-[22px] text-[#242725] transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] active:scale-[0.98]"
           >
             <span>{t("viewAll")}</span>
-            <Image
-              src="/icons/arrow-left-outline.svg"
-              alt=""
-              width={18}
-              height={18}
-              aria-hidden="true"
-              className="shrink-0 transition-[filter] ltr:rotate-180 group-hover:invert"
-            />
           </Link>
         </div>
 

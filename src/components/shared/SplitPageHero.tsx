@@ -6,8 +6,8 @@ export interface SplitPageHeroProps {
   breadcrumbItems?: BreadcrumbItem[];
   breadcrumbAria?: string;
   title: React.ReactNode;
-  subtitle: React.ReactNode;
-  layout?: "split" | "stacked";
+  subtitle?: React.ReactNode;
+  layout?: "split" | "stacked" | "centered";
   titleClassName?: string;
   subtitleClassName?: string;
   containerClassName?: string;
@@ -16,7 +16,7 @@ export interface SplitPageHeroProps {
 }
 
 /**
- * Reusable page intro hero with optional slash breadcrumbs, split or stacked title/subtitle row, and optional banner.
+ * Reusable page intro hero with optional slash breadcrumbs, split, stacked, or centered title/subtitle row, and optional banner.
  */
 export function SplitPageHero({
   breadcrumbItems,
@@ -31,6 +31,7 @@ export function SplitPageHero({
   className,
 }: SplitPageHeroProps) {
   const isStacked = layout === "stacked";
+  const isCentered = layout === "centered";
 
   return (
     <section className={cn("bg-white", className)}>
@@ -53,28 +54,34 @@ export function SplitPageHero({
           className={cn(
             "flex flex-col",
             breadcrumbItems && breadcrumbItems.length > 0 ? "pt-4" : "pt-0",
-            isStacked
-              ? "items-start gap-4"
-              : "gap-3 md:flex-row md:items-center md:justify-between md:gap-8",
+            isCentered
+              ? "items-center justify-center gap-4 text-center"
+              : isStacked
+                ? "items-start gap-4"
+                : "gap-3 md:flex-row md:items-center md:justify-between md:gap-8",
           )}
         >
           <h1
             className={cn(
               "max-w-[680px] text-[34px] font-normal leading-[1.4] text-black sm:text-[44px] lg:text-[54px] lg:leading-[89.1px]",
+              isCentered && "mx-auto text-center",
               titleClassName,
             )}
           >
             {title}
           </h1>
-          <p
-            className={cn(
-              "max-w-[520px] text-[15px] font-normal leading-[30.75px] text-[#777777]",
-              !isStacked && "md:text-end",
-              subtitleClassName,
-            )}
-          >
-            {subtitle}
-          </p>
+          {subtitle && (
+            <p
+              className={cn(
+                "max-w-[520px] text-[15px] font-normal leading-[30.75px] text-[#777777]",
+                isCentered && "mx-auto text-center",
+                !isStacked && !isCentered && "md:text-end",
+                subtitleClassName,
+              )}
+            >
+              {subtitle}
+            </p>
+          )}
         </div>
       </div>
 

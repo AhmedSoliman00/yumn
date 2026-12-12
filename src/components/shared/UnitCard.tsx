@@ -50,7 +50,7 @@ export function UnitCard({
   const floorLabel = tCommon(`floors.${unit.floor}Full`);
   const badgeLabel =
     effectiveStatus === "available"
-      ? tListings("card.availableForSale")
+      ? tCommon("unitStatuses.available")
       : undefined;
 
   const specsSection = (
@@ -121,15 +121,15 @@ export function UnitCard({
     <div className={cn("flex gap-[9px]", isList ? "w-full" : "mt-auto w-full")}>
       <Link
         href={`/units/${unit.id}`}
-        className="inline-flex min-h-[44px] flex-1 items-center justify-center border-[0.8px] border-black bg-white px-3 text-[12px] font-normal leading-[17px] text-black transition-colors hover:bg-neutral-100"
+        className="inline-flex min-h-[44px] flex-1 items-center justify-center border-[0.8px] border-black bg-white px-3 text-[12px] font-normal leading-[17px] text-black transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:bg-black hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] active:scale-[0.98]"
       >
         {tListings("card.viewUnit")}
       </Link>
       {effectiveStatus === "available" && (
         <button
           type="button"
-          onClick={() => openRegister("visit", unit.p, unit.id)}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center border-[0.8px] border-black bg-black px-3 text-[12px] font-normal leading-[17px] text-white transition-colors hover:bg-neutral-800 cursor-pointer"
+          onClick={() => openRegister("interest", unit.p, unit.id)}
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center border-[0.8px] border-black bg-black px-3 text-[12px] font-normal leading-[17px] text-white transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:shadow-[0_10px_24px_rgba(0,0,0,0.14)] active:scale-[0.98] cursor-pointer"
         >
           {tListings("card.bookUnit")}
         </button>
@@ -141,7 +141,7 @@ export function UnitCard({
     <article
       style={{ animationDelay: `${index * 60}ms` }}
       className={cn(
-        "group flex overflow-hidden rounded-[3px] border-[0.8px] border-[#e0e2df] bg-white transition-all duration-300 animate-card-in hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(20,17,13,0.1)]",
+        "group flex h-full w-full overflow-hidden rounded-none border-[0.8px] border-[#e0e2df] bg-white transition-all duration-300 animate-card-in hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(20,17,13,0.1)]",
         isList ? "flex-col md:flex-row" : "flex-col",
       )}
     >
@@ -158,13 +158,8 @@ export function UnitCard({
           status={effectiveStatus}
           appearance="solid"
           labelOverride={badgeLabel}
-          className="absolute start-[14px] top-[11.6px] z-10"
+          className="absolute start-[14px] top-[11.6px] z-10 min-w-[96px] justify-center"
         />
-        {unit.purpose === "rent" && (
-          <span className="absolute end-[14px] top-[11.6px] z-10 rounded-[3px] bg-accent px-2 py-1 text-[11px] font-medium text-white">
-            {tListings("card.forRent")}
-          </span>
-        )}
 
         <div
           className={cn(
@@ -230,7 +225,7 @@ export function UnitCard({
       {isList ? (
         <div className="flex flex-1 flex-col justify-between gap-4 p-5 md:flex-row md:items-center md:gap-7 md:px-6">
           <div className="flex min-w-[240px] flex-1 flex-col text-start">
-            <h3 className="text-[19px] font-medium leading-[32.3px] tracking-[-0.02em] text-black">
+            <h3 className="text-[19px] font-medium leading-[32.3px] ltr:tracking-[-0.02em] rtl:tracking-normal text-black">
               <Link
                 href={`/units/${unit.id}`}
                 className="transition-colors hover:text-accent"
@@ -261,7 +256,7 @@ export function UnitCard({
         </div>
       ) : (
         <div className="flex flex-1 flex-col px-[21px] pt-5 pb-[22px] text-start">
-          <h3 className="text-[19px] font-medium leading-[32.3px] tracking-[-0.02em] text-black">
+          <h3 className="text-[19px] font-medium leading-[32.3px] ltr:tracking-[-0.02em] rtl:tracking-normal text-black">
             <Link
               href={`/units/${unit.id}`}
               className="transition-colors hover:text-accent"

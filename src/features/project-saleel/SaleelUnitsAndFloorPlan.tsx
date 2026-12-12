@@ -16,6 +16,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -27,6 +28,7 @@ import { UnitCard } from "@/components/shared/UnitCard";
 import { ASSETS } from "@/lib/data/assets";
 import { getSaleelRooms } from "@/lib/data/repository";
 import type { Unit, UnitStatus } from "@/lib/data/types";
+import { useIsMobile } from "@/lib/hooks/useIsMobile";
 import { cn, localized } from "@/lib/utils";
 
 const UNIT_STATUS_ORDER: Record<UnitStatus, number> = {
@@ -47,14 +49,27 @@ export function SaleelUnitsAndFloorPlan({
   const locale = useLocale();
   const tSaleel = useTranslations("Saleel");
   const tCommon = useTranslations("Common");
+  const isMobile = useIsMobile();
 
   const [buildingFilter, setBuildingFilter] = React.useState<string>("all");
   const [bedsFilter, setBedsFilter] = React.useState<string>("any");
   const [floorFilter, setFloorFilter] = React.useState<string>("all");
   const [statusFilter, setStatusFilter] = React.useState<string>("all");
   const [viewMode, setViewMode] = React.useState<"list" | "grid">("grid");
+  const effectiveViewMode = isMobile ? "grid" : viewMode;
 
   const rooms = React.useMemo(() => getSaleelRooms(), []);
+  const totalAreaSqm = React.useMemo(
+    () =>
+      rooms.reduce((sum, room) => {
+        const parts = room.dimensions.split("×").map((s) => Number.parseFloat(s.trim()));
+        if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+          return sum + parts[0] * parts[1];
+        }
+        return sum;
+      }, 0),
+    [rooms],
+  );
 
   const filteredUnits = React.useMemo(() => {
     return units
@@ -181,14 +196,14 @@ export function SaleelUnitsAndFloorPlan({
                 </SelectContent>
               </Select>
 
-              <div className="inline-flex gap-1.5">
+              <div className="hidden md:inline-flex gap-1.5">
                 <button
                   type="button"
                   onClick={() => setViewMode("list")}
                   aria-label={tSaleel("unitsSection.listAria")}
                   aria-pressed={viewMode === "list"}
                   className={cn(
-                    "inline-flex size-12 items-center justify-center rounded-[var(--r)] border transition-all cursor-pointer",
+                    "inline-flex size-12 items-center justify-center rounded-none border transition-all cursor-pointer",
                     viewMode === "list"
                       ? "border-ink bg-ink text-white"
                       : "border-line bg-white text-ink hover:border-ink",
@@ -202,7 +217,7 @@ export function SaleelUnitsAndFloorPlan({
                   aria-label={tSaleel("unitsSection.gridAria")}
                   aria-pressed={viewMode === "grid"}
                   className={cn(
-                    "inline-flex size-12 items-center justify-center rounded-[var(--r)] border transition-all cursor-pointer",
+                    "inline-flex size-12 items-center justify-center rounded-none border transition-all cursor-pointer",
                     viewMode === "grid"
                       ? "border-ink bg-ink text-white"
                       : "border-line bg-white text-ink hover:border-ink",
@@ -214,14 +229,16 @@ export function SaleelUnitsAndFloorPlan({
             </div>
           </div>
 
-          <div className="mb-3.5 text-[13px] text-mute">
-            {tSaleel("unitsSection.countNote", { count: filteredUnits.length })}
+          <div className="mb-3.5 text-[13px] text-mute text-center sm:text-start">
+            {filteredUnits.length === 1
+              ? tSaleel("unitsSection.countNoteSingle")
+              : tSaleel("unitsSection.countNote", { count: filteredUnits.length })}
           </div>
 
           {filteredUnits.length > 0 ? (
             <div
               className={cn(
-                viewMode === "list"
+                effectiveViewMode === "list"
                   ? "flex flex-col gap-4"
                   : "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
               )}
@@ -230,7 +247,7 @@ export function SaleelUnitsAndFloorPlan({
                 <UnitCard
                   key={unit.id}
                   unit={unit}
-                  variant={viewMode}
+                  variant={effectiveViewMode}
                   index={idx}
                 />
               ))}
@@ -260,7 +277,7 @@ export function SaleelUnitsAndFloorPlan({
 
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
             <RevealOnScroll>
-              <div className="group overflow-hidden rounded-[var(--r)] border border-line bg-white p-6">
+              <div className="group overflow-hidden rounded-none border border-line bg-white p-6">
                 <Image
                   src={ASSETS.plan.src}
                   alt={tSaleel("floorPlan.title")}
@@ -274,7 +291,7 @@ export function SaleelUnitsAndFloorPlan({
 
             <RevealOnScroll delay={150}>
               <div>
-                <div className="overflow-hidden rounded-[var(--r)] border border-line bg-white">
+                <div className="overflow-hidden rounded-none border border-line bg-white">
                   <Table>
                     <TableHeader>
                       <TableRow className="hover:bg-ink">
@@ -294,12 +311,24 @@ export function SaleelUnitsAndFloorPlan({
                           <TableCell className="font-medium text-ink">
                             {localized(room, locale)}
                           </TableCell>
-                          <TableCell dir="ltr" className="text-start font-medium">
-                            {room.dimensions}
+                          <TableCell className="text-start font-medium tabular-nums">
+                            <bdi dir="ltr">{room.dimensions}</bdi>
                           </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
+                    <TableFooter>
+                      <TableRow>
+                        <TableCell colSpan={2} className="font-semibold text-ink">
+                          {tSaleel("floorPlan.totalAreaLabel")}
+                        </TableCell>
+                        <TableCell className="text-start font-semibold text-ink tabular-nums">
+                          <bdi dir="ltr">
+                            {totalAreaSqm.toFixed(1)} {tCommon("units.sqm")}
+                          </bdi>
+                        </TableCell>
+                      </TableRow>
+                    </TableFooter>
                   </Table>
                 </div>
 

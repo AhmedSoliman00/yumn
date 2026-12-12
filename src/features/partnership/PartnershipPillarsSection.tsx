@@ -12,7 +12,7 @@ export function PartnershipPillarsSection() {
     <section className="bg-white py-16 lg:py-[120px]">
       <div className="mx-auto flex w-full max-w-[1252px] flex-col gap-12 px-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
         <div className="w-full lg:max-w-[395px]">
-          <span className="text-[13px] font-normal leading-[19.5px] tracking-[0.325px] text-[#777777]">
+          <span className="text-[13px] font-normal leading-[19.5px] ltr:tracking-[0.325px] rtl:tracking-normal text-[#777777]">
             {t("pillarsEyebrow")}
           </span>
 

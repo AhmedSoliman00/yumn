@@ -9,6 +9,7 @@ export const PARTNERSHIP_TRACKS = [
   "investment",
   "landowner",
   "developer",
+  "referrals",
 ] as const;
 
 export type PartnershipTrack = (typeof PARTNERSHIP_TRACKS)[number];

@@ -16,7 +16,9 @@ import type {
   Unit,
 } from "@/lib/data/types";
 import { cn, localized } from "@/lib/utils";
+import { MobileHorizontalCarousel } from "@/components/shared/MobileHorizontalCarousel";
 import { PropertyCard } from "@/components/shared/PropertyCard";
+import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
 import { UnitCard } from "@/components/shared/UnitCard";
 import { FeaturedProjectSpotlight } from "./FeaturedProjectSpotlight";
 import { QuickSearchBar } from "./QuickSearchBar";
@@ -69,57 +71,23 @@ function OutlineArrowCta({
   onClick?: () => void;
   className?: string;
 }) {
-  const content = (
-    <>
-      <span>{label}</span>
-      <Image
-        src="/icons/arrow-left-outline.svg"
-        alt=""
-        width={18}
-        height={18}
-        aria-hidden="true"
-        className="shrink-0 transition-[filter,transform] group-hover:invert ltr:rotate-180"
-      />
-    </>
-  );
-
   const classes = cn(
-    "group inline-flex h-[54px] items-center justify-center gap-3 border border-[#777777] bg-white px-[22px] text-[15px] font-normal text-[#242725] transition-colors hover:border-[#242725] hover:bg-[#242725] hover:text-white cursor-pointer",
+    "inline-flex h-[54px] items-center justify-center border border-[#777777] bg-white px-[26px] text-[15px] font-normal text-[#242725] transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] active:scale-[0.98] cursor-pointer",
     className,
   );
 
   if (href) {
     return (
       <Link href={href} className={classes}>
-        {content}
+        <span>{label}</span>
       </Link>
     );
   }
 
   return (
     <button type="button" onClick={onClick} className={classes}>
-      {content}
+      <span>{label}</span>
     </button>
-  );
-}
-
-function MobileCarouselDots({ count }: { count: number }) {
-  if (count <= 1) return null;
-  return (
-    <div
-      aria-hidden="true"
-      className="mt-5 flex items-center justify-center gap-1.5 lg:hidden"
-    >
-      {Array.from({ length: count }).map((_, idx) => (
-        <span
-          key={idx}
-          className={cn(
-            "h-1.5 rounded-full transition-all",
-            idx === 0 ? "w-5 bg-black" : "w-1.5 bg-black/20",
-          )}
-        />
-      ))}
-    </div>
   );
 }
 
@@ -135,6 +103,7 @@ export function HomeSections({
   const tNews = useTranslations("NewsPage");
   const locale = useLocale() as Locale;
   const { openRegister } = useAppState();
+  const partners = getPartners();
 
   return (
     <main className="bg-white">
@@ -146,7 +115,7 @@ export function HomeSections({
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center animate-kb"
         />
         <div
           aria-hidden="true"
@@ -154,30 +123,22 @@ export function HomeSections({
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1252px] px-5 py-16 sm:px-6 lg:py-24">
-          <div className="max-w-[630px] text-start">
-            <h1 className="text-[32px] font-normal leading-[1.35] text-white sm:text-[42px] lg:text-[48px]">
+          <div className="max-w-[630px] text-center sm:text-start">
+            <h1 className="text-[32px] font-normal leading-[1.35] text-white sm:text-[42px] lg:text-[48px] animate-up">
               <span className="block">{t("hero.titleLine1")}</span>
               <span className="block">{t("hero.titleLine2")}</span>
             </h1>
 
-            <p className="mt-5 max-w-[58ch] text-[14.5px] font-normal leading-[1.8] text-white/85 sm:text-[16px]">
+            <p className="mx-auto mt-5 max-w-[58ch] text-[14.5px] font-normal leading-[1.8] text-white/85 sm:mx-0 sm:text-[16px] animate-up">
               {t("hero.subtitle")}
             </p>
 
-            <div className="mt-7">
+            <div className="mt-7 animate-up">
               <Link
                 href="/projects"
-                className="inline-flex h-[54px] w-full items-center justify-center gap-3 bg-[#080a09] px-7 text-[14px] font-normal text-white transition-colors hover:bg-neutral-900 sm:w-auto sm:min-w-[190px]"
+                className="inline-flex h-[54px] w-full items-center justify-center bg-[#080a09] px-7 text-[14px] font-normal text-white transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:bg-accent hover:shadow-[0_10px_24px_rgba(0,0,0,0.22)] active:scale-[0.98] sm:w-auto sm:min-w-[190px]"
               >
                 <span>{t("hero.exploreProjects")}</span>
-                <Image
-                  src="/icons/arrow-left-white.svg"
-                  alt=""
-                  width={18}
-                  height={18}
-                  aria-hidden="true"
-                  className="shrink-0 ltr:rotate-180"
-                />
               </Link>
             </div>
           </div>
@@ -185,71 +146,80 @@ export function HomeSections({
       </section>
 
       {/* 2. Quick Search Panel */}
-      <QuickSearchBar />
+      <RevealOnScroll>
+        <QuickSearchBar />
+      </RevealOnScroll>
 
       {/* 3. Featured Project Spotlight (Saleel Al Taawun) */}
-      <FeaturedProjectSpotlight />
+      <RevealOnScroll>
+        <FeaturedProjectSpotlight />
+      </RevealOnScroll>
 
       {/* 4. Available Projects Grid / Mobile Carousel */}
       <section className="mx-auto w-full max-w-[1252px] px-5 py-12 sm:px-6 lg:py-16">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="text-start">
-            <span className="block text-[14px] font-normal text-black">
-              {t("availableProjects.eyebrow")}
-            </span>
-            <h2 className="mt-2 text-[28px] font-normal leading-[1.35] text-black sm:text-[36px]">
-              {t("availableProjects.title")}
-            </h2>
-            <p className="mt-2 max-w-[54ch] text-[14px] font-normal leading-[1.7] text-[#5f5f5f]">
-              {t("availableProjects.subtitle")}
-            </p>
-          </div>
-          <OutlineArrowCta
-            label={t("availableProjects.viewAll")}
-            href="/projects"
-            className="w-full sm:w-auto"
-          />
-        </div>
-
-        <div className="mt-9 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0">
-          {featuredProjects.map((project, index) => (
-            <div
-              key={project.id}
-              className="w-[85%] shrink-0 snap-start sm:w-[60%] lg:w-auto lg:shrink"
-            >
-              <PropertyCard project={project} variant="grid" index={index} />
+        <RevealOnScroll>
+          <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-start">
+            <div>
+              <span className="block text-[14px] font-normal text-black">
+                {t("availableProjects.eyebrow")}
+              </span>
+              <h2 className="mt-2 text-[28px] font-normal leading-[1.35] text-black sm:text-[36px]">
+                {t("availableProjects.title")}
+              </h2>
+              <p className="mt-2 max-w-[54ch] text-[14px] font-normal leading-[1.7] text-[#5f5f5f]">
+                {t("availableProjects.subtitle")}
+              </p>
             </div>
+            <OutlineArrowCta
+              label={t("availableProjects.viewAll")}
+              href="/projects"
+              className="w-full sm:w-auto"
+            />
+          </div>
+        </RevealOnScroll>
+
+        <MobileHorizontalCarousel>
+          {featuredProjects.map((project, index) => (
+            <PropertyCard
+              key={project.id}
+              project={project}
+              variant="grid"
+              index={index}
+            />
           ))}
-        </div>
-        <MobileCarouselDots count={featuredProjects.length} />
+        </MobileHorizontalCarousel>
       </section>
 
       {/* 5. Warm Stats Strip (Reused from About) */}
-      <AboutStatsStrip />
+      <RevealOnScroll>
+        <AboutStatsStrip />
+      </RevealOnScroll>
 
       {/* 6. Development Sectors Bento */}
       <section className="mx-auto w-full max-w-[1252px] px-5 py-16 sm:px-6 lg:py-20">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="text-start">
-            <span className="block text-[14px] font-normal text-black">
-              {t("sectors.eyebrow")}
-            </span>
-            <h2 className="mt-2 text-[28px] font-normal leading-[1.4] text-black sm:text-[34px]">
-              <span>{t("sectors.titlePrimary")} </span>
-              <span className="text-[#777777]">
-                {t("sectors.titleSecondary")}
+        <RevealOnScroll>
+          <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-start">
+            <div>
+              <span className="block text-[14px] font-normal text-black">
+                {t("sectors.eyebrow")}
               </span>
-            </h2>
-            <p className="mt-2 max-w-[56ch] text-[14px] font-normal leading-[1.7] text-[#5f5f5f]">
-              {t("sectors.subtitle")}
-            </p>
+              <h2 className="mt-2 text-[28px] font-normal leading-[1.4] text-black sm:text-[34px]">
+                <span>{t("sectors.titlePrimary")} </span>
+                <span className="text-[#777777]">
+                  {t("sectors.titleSecondary")}
+                </span>
+              </h2>
+              <p className="mt-2 max-w-[56ch] text-[14px] font-normal leading-[1.7] text-[#5f5f5f]">
+                {t("sectors.subtitle")}
+              </p>
+            </div>
+            <OutlineArrowCta
+              label={t("sectors.viewAll")}
+              href="/projects"
+              className="w-full sm:w-auto"
+            />
           </div>
-          <OutlineArrowCta
-            label={t("sectors.viewAll")}
-            href="/projects"
-            className="w-full sm:w-auto"
-          />
-        </div>
+        </RevealOnScroll>
 
         <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
           {SECTOR_TILES.map((sector) => (
@@ -311,45 +281,41 @@ export function HomeSections({
 
       {/* 7. Explore Available Units */}
       <section className="mx-auto w-full max-w-[1252px] px-5 pb-16 sm:px-6 lg:pb-20">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="text-start">
-            <span className="block text-[14px] font-normal text-black">
-              {t("exploreUnits.eyebrow")}
-            </span>
-            <h2 className="mt-2 text-[28px] font-normal leading-[1.35] text-black sm:text-[36px]">
-              {t("exploreUnits.title")}
-            </h2>
-          </div>
-          <OutlineArrowCta
-            label={t("exploreUnits.viewAll")}
-            href="/units"
-            className="w-full sm:w-auto"
-          />
-        </div>
-
-        <div className="mt-9 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0">
-          {featuredUnits.map((unit, index) => (
-            <div
-              key={unit.id}
-              className="w-[85%] shrink-0 snap-start sm:w-[60%] lg:w-auto lg:shrink"
-            >
-              <UnitCard unit={unit} variant="grid" index={index} />
+        <RevealOnScroll>
+          <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-start">
+            <div>
+              <span className="block text-[14px] font-normal text-black">
+                {t("exploreUnits.eyebrow")}
+              </span>
+              <h2 className="mt-2 text-[28px] font-normal leading-[1.35] text-black sm:text-[36px]">
+                {t("exploreUnits.title")}
+              </h2>
             </div>
+            <OutlineArrowCta
+              label={t("exploreUnits.viewAll")}
+              href="/units"
+              className="w-full sm:w-auto"
+            />
+          </div>
+        </RevealOnScroll>
+
+        <MobileHorizontalCarousel>
+          {featuredUnits.map((unit, index) => (
+            <UnitCard key={unit.id} unit={unit} variant="grid" index={index} />
           ))}
-        </div>
-        <MobileCarouselDots count={featuredUnits.length} />
+        </MobileHorizontalCarousel>
       </section>
 
       {/* 8. About Intro Split (#fff9f3) */}
       <section className="bg-[#fff9f3] py-16 lg:py-24">
         <div className="mx-auto grid w-full max-w-[1252px] grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-14">
-          <div className="flex flex-col items-start text-start lg:col-span-5">
+          <RevealOnScroll className="flex flex-col items-center text-center sm:items-start sm:text-start lg:col-span-5">
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
                 className="inline-block h-px w-8 bg-[#a2d5c6]"
               />
-              <span className="text-[13px] font-normal tracking-wide text-[#5f5f5f]">
+              <span className="text-[13px] font-normal ltr:tracking-wide rtl:tracking-normal text-[#5f5f5f]">
                 {t("aboutIntro.eyebrow")}
               </span>
             </div>
@@ -369,9 +335,9 @@ export function HomeSections({
                 className="w-full border-[#242725] bg-transparent sm:w-auto sm:min-w-[170px]"
               />
             </div>
-          </div>
+          </RevealOnScroll>
 
-          <div className="grid grid-cols-12 items-start gap-4 lg:col-span-7">
+          <RevealOnScroll delay={120} className="grid grid-cols-12 items-start gap-4 lg:col-span-7">
             <div className="relative col-span-7 h-[300px] overflow-hidden bg-[#e5e5e5] sm:h-[460px] lg:h-[540px]">
               <Image
                 src={ASSETS.home_about_1.src}
@@ -392,48 +358,49 @@ export function HomeSections({
                 />
               </div>
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </section>
 
-      {/* 9. Your Journey: From Discovery to Visit */}
+      {/* 9. Your Journey: From Discovery to Registering Interest */}
       <section className="bg-[#faf1e6]/30 py-14 lg:py-16">
         <div className="mx-auto w-full max-w-[1252px] px-5 sm:px-6">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="text-start">
-              <span className="block text-[14px] font-normal text-black">
-                {t("journey.eyebrow")}
-              </span>
-              <h2 className="mt-3 text-[28px] font-normal leading-[1.4] text-black sm:text-[36px]">
-                {t("journey.title")}
-              </h2>
-              <p className="mt-2 max-w-[52ch] text-[14px] font-normal text-[#777777]">
-                {t("journey.subtitle")}
-              </p>
-            </div>
-            <OutlineArrowCta
-              label={t("journey.cta")}
-              onClick={() => openRegister("visit")}
-              className="w-full rounded-[4px] bg-transparent sm:w-auto"
-            />
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {JOURNEY_STEPS.map((stepKey) => (
-              <div
-                key={stepKey}
-                className="flex flex-col gap-3 text-start"
-              >
-                <span className="text-[24px] font-normal text-[#1f3b34] opacity-50 tabular-nums">
-                  {t(`journey.steps.${stepKey}.number`)}
+          <RevealOnScroll>
+            <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-start">
+              <div>
+                <span className="block text-[14px] font-normal text-black">
+                  {t("journey.eyebrow")}
                 </span>
-                <h3 className="text-[22px] font-normal text-black sm:text-[24px]">
-                  {t(`journey.steps.${stepKey}.title`)}
-                </h3>
-                <p className="text-[15px] font-normal leading-[1.8] text-[#777777] sm:text-[16px]">
-                  {t(`journey.steps.${stepKey}.description`)}
+                <h2 className="mt-3 text-[28px] font-normal leading-[1.4] text-black sm:text-[36px]">
+                  {t("journey.title")}
+                </h2>
+                <p className="mt-2 max-w-[52ch] text-[14px] font-normal text-[#777777]">
+                  {t("journey.subtitle")}
                 </p>
               </div>
+              <OutlineArrowCta
+                label={t("journey.cta")}
+                onClick={() => openRegister("interest")}
+                className="w-full bg-transparent sm:w-auto"
+              />
+            </div>
+          </RevealOnScroll>
+
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {JOURNEY_STEPS.map((stepKey, idx) => (
+              <RevealOnScroll key={stepKey} delay={idx * 90}>
+                <div className="flex flex-col gap-3 text-center sm:text-start">
+                  <span className="text-[24px] font-normal text-[#1f3b34] opacity-50 tabular-nums">
+                    {t(`journey.steps.${stepKey}.number`)}
+                  </span>
+                  <h3 className="text-[22px] font-normal text-black sm:text-[24px]">
+                    {t(`journey.steps.${stepKey}.title`)}
+                  </h3>
+                  <p className="text-[15px] font-normal leading-[1.8] text-[#777777] sm:text-[16px]">
+                    {t(`journey.steps.${stepKey}.description`)}
+                  </p>
+                </div>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
@@ -441,77 +408,94 @@ export function HomeSections({
 
       {/* 10. News & Insights */}
       <section className="mx-auto w-full max-w-[1252px] px-5 py-16 sm:px-6 lg:py-20">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="text-start">
-            <span className="block text-[14px] font-normal text-black">
-              {t("newsSection.eyebrow")}
-            </span>
-            <h2 className="mt-2 text-[28px] font-normal leading-[1.4] text-black sm:text-[36px]">
-              {t("newsSection.title")}
-            </h2>
-            <p className="mt-2 max-w-[56ch] text-[14px] font-normal text-[#777777]">
-              {t("newsSection.subtitle")}
-            </p>
+        <RevealOnScroll>
+          <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-start">
+            <div>
+              <span className="block text-[14px] font-normal text-black">
+                {t("newsSection.eyebrow")}
+              </span>
+              <h2 className="mt-2 text-[28px] font-normal leading-[1.4] text-black sm:text-[36px]">
+                {t("newsSection.title")}
+              </h2>
+              <p className="mt-2 max-w-[56ch] text-[14px] font-normal text-[#777777]">
+                {t("newsSection.subtitle")}
+              </p>
+            </div>
+            <OutlineArrowCta
+              label={t("newsSection.cta")}
+              href="/news"
+              className="w-full sm:w-auto"
+            />
           </div>
-          <OutlineArrowCta
-            label={t("newsSection.cta")}
-            href="/news"
-            className="w-full sm:w-auto"
-          />
-        </div>
+        </RevealOnScroll>
 
         <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          {latestNews.map((article) => (
-            <NewsCard
-              key={article.slug}
-              article={article}
-              locale={locale}
-              categoryLabel={tNews(`categories.${article.category}`)}
-              readArticleLabel={tNews("readArticle")}
-              layout="grid"
-            />
+          {latestNews.map((article, idx) => (
+            <RevealOnScroll key={article.slug} delay={idx * 80} className="h-full">
+              <NewsCard
+                article={article}
+                locale={locale}
+                categoryLabel={tNews(`categories.${article.category}`)}
+                readArticleLabel={tNews("readArticle")}
+                layout="grid"
+              />
+            </RevealOnScroll>
           ))}
         </div>
       </section>
 
-      {/* 11. Partners Strip */}
+      {/* 11. Partners Infinite Marquee Slider (no dots) */}
       <section className="mx-auto w-full max-w-[1252px] px-5 pb-16 sm:px-6 lg:pb-20">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="text-start">
-            <span className="block text-[14px] font-normal text-black">
-              {t("partners.kicker")}
-            </span>
-            <h2 className="mt-2 text-[28px] font-normal leading-[1.4] text-black sm:text-[36px]">
-              {t("partners.title")}
-            </h2>
-            <p className="mt-2 max-w-[54ch] text-[14px] font-normal text-[#777777]">
-              {t("partners.description")}
-            </p>
-          </div>
-          <OutlineArrowCta
-            label={t("partners.cta")}
-            href="/partnership"
-            className="w-full sm:w-auto"
-          />
-        </div>
-
-        <div className="mt-10 grid grid-cols-2 items-center justify-items-center gap-4 sm:grid-cols-3 md:grid-cols-5 lg:gap-12">
-          {getPartners().map((partner) => (
-            <div
-              key={partner.id}
-              className="flex h-[84px] w-full min-w-0 items-center justify-center overflow-hidden p-2 opacity-90 transition-opacity hover:opacity-100"
-            >
-              <Image
-                src={ASSETS[partner.img].src}
-                alt={localized(partner, locale)}
-                width={ASSETS[partner.img].width}
-                height={ASSETS[partner.img].height}
-                className="h-auto max-h-[56px] w-auto max-w-full object-contain sm:max-h-[64px] sm:max-w-[140px]"
-              />
+        <RevealOnScroll>
+          <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-start">
+            <div>
+              <span className="block text-[14px] font-normal text-black">
+                {t("partners.kicker")}
+              </span>
+              <h2 className="mt-2 text-[28px] font-normal leading-[1.4] text-black sm:text-[36px]">
+                {t("partners.title")}
+              </h2>
+              <p className="mt-2 max-w-[54ch] text-[14px] font-normal text-[#777777]">
+                {t("partners.description")}
+              </p>
             </div>
-          ))}
+            <OutlineArrowCta
+              label={t("partners.cta")}
+              href="/partnership"
+              className="w-full sm:w-auto"
+            />
+          </div>
+        </RevealOnScroll>
+
+        <div
+          dir="ltr"
+          className="mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        >
+          <div className="flex w-max items-center animate-marquee">
+            {[0, 1].map((dupIdx) => (
+              <div
+                key={dupIdx}
+                aria-hidden={dupIdx === 1}
+                className="flex shrink-0 items-center gap-10 pe-10 sm:gap-16 sm:pe-16"
+              >
+                {partners.map((partner) => (
+                  <div
+                    key={`${dupIdx}-${partner.id}`}
+                    className="flex h-[84px] w-[140px] shrink-0 items-center justify-center p-2 opacity-90 transition-opacity hover:opacity-100 sm:w-[160px]"
+                  >
+                    <Image
+                      src={ASSETS[partner.img].src}
+                      alt={dupIdx === 0 ? localized(partner, locale) : ""}
+                      width={ASSETS[partner.img].width}
+                      height={ASSETS[partner.img].height}
+                      className="h-auto max-h-[56px] w-auto max-w-full object-contain sm:max-h-[64px] sm:max-w-[140px]"
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-        <MobileCarouselDots count={3} />
       </section>
 
       {/* 12. Closing City Banner */}
@@ -542,17 +526,9 @@ export function HomeSections({
 
           <Link
             href="/partnership"
-            className="mt-7 inline-flex h-[54px] items-center justify-center gap-3 border border-white bg-white px-7 text-[14px] font-normal text-black transition-colors hover:bg-neutral-200"
+            className="mt-7 inline-flex h-[54px] items-center justify-center border border-white bg-white px-7 text-[14px] font-normal text-black transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.2)] active:scale-[0.98]"
           >
             <span>{t("cityBanner.cta")}</span>
-            <Image
-              src="/icons/arrow-left-outline.svg"
-              alt=""
-              width={18}
-              height={18}
-              aria-hidden="true"
-              className="shrink-0 ltr:rotate-180"
-            />
           </Link>
         </div>
       </section>

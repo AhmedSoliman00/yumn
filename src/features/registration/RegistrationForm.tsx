@@ -40,7 +40,7 @@ function resolveInterest(value?: string): RegistrationInterest {
   ) {
     return value as RegistrationInterest;
   }
-  return "visit";
+  return "interest";
 }
 
 export interface RegistrationFormProps {
@@ -51,7 +51,7 @@ export interface RegistrationFormProps {
 
 export function RegistrationForm({
   defaultProjectId = "",
-  defaultInterest = "visit",
+  defaultInterest = "interest",
   variant = "light",
 }: RegistrationFormProps) {
   const locale = useLocale();
@@ -275,7 +275,7 @@ export function RegistrationForm({
 
         <div aria-live="polite" className="sm:col-span-2">
           {activeSubmitted && (
-            <div className="rounded-[var(--r)] bg-okbg p-4 text-sm text-ok animate-pop">
+            <div className="rounded-none bg-okbg p-4 text-sm text-ok animate-pop">
               {activeSubmitted.interest === "brochure"
                 ? tReg("successBrochure", { name: activeSubmitted.name })
                 : tReg("successDefault", { name: activeSubmitted.name })}

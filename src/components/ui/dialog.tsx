@@ -40,7 +40,7 @@ export function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed start-1/2 top-1/2 z-100 grid w-[calc(100%-2rem)] max-w-[520px] max-h-[92vh] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 overflow-y-auto rounded-[6px] border border-line bg-white text-ink shadow-2xl animate-up focus:outline-none",
+          "fixed start-1/2 top-1/2 z-100 grid w-[calc(100%-2rem)] max-w-[520px] max-h-[92vh] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 overflow-y-auto rounded-none border border-line bg-white text-ink shadow-2xl animate-up focus:outline-none",
           className,
         )}
         {...props}

@@ -150,7 +150,7 @@ export function ChatAssistant() {
         appendMessage("bot", t("visitOpening"));
         setQuickReplies(backChip);
         setTimeout(() => {
-          openRegister("visit");
+          openRegister("interest");
         }, 450);
         return;
       }
@@ -331,7 +331,7 @@ export function ChatAssistant() {
     <section
       aria-label={t("panelAria")}
       className={cn(
-        "fixed bottom-[22px] z-[70] flex h-[min(560px,calc(100vh-44px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-[12px] bg-white shadow-[0_24px_70px_rgba(0,0,0,0.32)] animate-up",
+        "fixed bottom-[22px] z-[70] flex h-[min(560px,calc(100vh-44px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-none bg-white shadow-[0_24px_70px_rgba(0,0,0,0.32)] animate-up",
         saleelTheme
           ? "start-[92px] max-sm:start-4 max-md:bottom-[78px]"
           : "end-[92px] max-sm:end-4 max-sm:bottom-4",
@@ -364,10 +364,10 @@ export function ChatAssistant() {
           <div
             key={msg.id}
             className={cn(
-              "max-w-[86%] rounded-[14px] px-3.5 py-2.5 text-sm leading-relaxed animate-pop",
+              "max-w-[86%] rounded-none px-3.5 py-2.5 text-sm leading-relaxed animate-pop",
               msg.sender === "bot"
-                ? "self-start rounded-ss-[4px] border border-[var(--line)] bg-white text-[var(--ink)]"
-                : "self-end rounded-ee-[4px] bg-[var(--ink)] text-white",
+                ? "self-start border border-[var(--line)] bg-white text-[var(--ink)]"
+                : "self-end bg-[var(--ink)] text-white",
             )}
           >
             {msg.content}
@@ -381,7 +381,7 @@ export function ChatAssistant() {
                 key={chip.key}
                 type="button"
                 onClick={() => handleAction(chip.key, chip.label)}
-                className="min-h-[40px] rounded-full border border-[var(--ink)] bg-white px-3.5 text-[13px] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white cursor-pointer"
+                className="min-h-[40px] rounded-none border border-[var(--ink)] bg-white px-3.5 text-[13px] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white cursor-pointer"
               >
                 {chip.label}
               </button>

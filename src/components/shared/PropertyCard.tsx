@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { ArrowRight, Building2, MapPin } from "lucide-react";
+import { Building2, Heart, MapPin, Share2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -29,8 +29,15 @@ export function PropertyCard({
   const locale = useLocale();
   const tCommon = useTranslations("Common");
   const tListings = useTranslations("Listings");
-  const { unitStatusOverrides, openRegister } = useAppState();
+  const {
+    unitStatusOverrides,
+    savedProjectIds,
+    toggleSaveProject,
+    openShareProject,
+    openRegister,
+  } = useAppState();
   const canRegister = project.st === "selling" || project.st === "soon";
+  const isSaved = Boolean(savedProjectIds[project.id]);
 
   const isList = variant === "list";
   const asset = ASSETS[project.img];
@@ -46,7 +53,7 @@ export function PropertyCard({
   const deliveryLabel = tCommon(`deliveryStatuses.${project.deliv}`);
   const categoryLabel = tCommon(`categories.${project.cat}`);
   const badgeLabel =
-    project.st === "selling" ? tListings("card.availableForSale") : undefined;
+    project.st === "selling" ? tCommon("projectStatuses.selling") : undefined;
   const showStartingPrice =
     project.from !== null &&
     project.st !== "delivered" &&
@@ -59,9 +66,9 @@ export function PropertyCard({
           {stats.avail} {tListings("card.availableOf")} {stats.total}{" "}
           {tListings("card.unitsWord")}
         </div>
-        <div className="h-[5px] overflow-hidden rounded-[3px] bg-stone">
+        <div className="h-[5px] overflow-hidden rounded-none bg-stone">
           <div
-            className="h-full rounded-[3px] bg-accent transition-[width] duration-700"
+            className="h-full rounded-none bg-accent transition-[width] duration-700"
             style={{ width: `${stats.pct}%` }}
           />
         </div>
@@ -92,17 +99,20 @@ export function PropertyCard({
       )}
     >
       {project.hasDetailPage ? (
-        <Button asChild size="sm" className="min-w-[120px] flex-1">
+        <Button
+          asChild
+          size="sm"
+          className="min-w-0 flex-1 px-3 text-[12.5px] sm:px-4 sm:text-[13px]"
+        >
           <Link href={`/projects/${project.id}`}>
             <span>{tListings("card.discoverProject")}</span>
-            <ArrowRight className="size-4 rtl:rotate-180" />
           </Link>
         </Button>
       ) : (
         <Button
           variant="ghost"
           size="sm"
-          className="min-w-[120px] flex-1"
+          className="min-w-0 flex-1 px-3 text-[12.5px] sm:px-4 sm:text-[13px]"
           onClick={() => toast(tCommon("toasts.nextStageSoon"))}
         >
           {tListings("card.discoverProject")}
@@ -113,8 +123,8 @@ export function PropertyCard({
           type="button"
           variant={project.hasDetailPage ? "outline" : "default"}
           size="sm"
-          className="min-w-[120px] flex-1"
-          onClick={() => openRegister("visit", project.id)}
+          className="min-w-0 flex-1 px-3 text-[12.5px] sm:px-4 sm:text-[13px]"
+          onClick={() => openRegister("interest", project.id)}
         >
           {tListings("card.registerInterest")}
         </Button>
@@ -122,11 +132,31 @@ export function PropertyCard({
     </div>
   );
 
+  const imageContent = (
+    <>
+      <Image
+        src={asset.src}
+        alt={projectName}
+        fill
+        sizes={
+          isList
+            ? "(max-width: 768px) 100vw, 300px"
+            : "(max-width: 768px) 100vw, 380px"
+        }
+        className="object-cover transition-transform duration-700 group-hover:scale-[1.07]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+    </>
+  );
+
   return (
     <article
       style={{ animationDelay: `${index * 60}ms` }}
       className={cn(
-        "group flex overflow-hidden rounded-[var(--r)] border border-line bg-white transition-all duration-300 animate-card-in hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_22px_50px_rgba(20,17,13,0.14)]",
+        "group flex h-full w-full overflow-hidden rounded-none border border-line bg-white transition-all duration-300 animate-card-in hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_22px_50px_rgba(20,17,13,0.14)]",
         isList ? "flex-col md:flex-row" : "flex-col",
       )}
     >
@@ -143,33 +173,71 @@ export function PropertyCard({
           kind="project"
           appearance="solid"
           labelOverride={badgeLabel}
-          className="absolute start-[14px] top-[11.6px] z-10"
+          className="pointer-events-none absolute start-[14px] top-[12px] z-10 min-w-[100px] justify-center"
         />
-        <span className="absolute end-3.5 top-3.5 z-10 flex items-center gap-1.5">
-          {project.purpose === "rent" && (
-            <span className="rounded-[3px] bg-accent px-2 py-1 text-[11px] font-medium text-white">
-              {tListings("card.forRent")}
-            </span>
-          )}
-          <span className="rounded-[3px] bg-white/92 px-2.5 py-1 text-[11px] font-medium text-ink">
-            {categoryLabel}
-          </span>
+        <span className="pointer-events-none absolute end-[14px] top-[12px] z-10 inline-flex h-[31px] min-w-[100px] items-center justify-center rounded-none bg-white/95 px-[14px] text-[13.5px] font-light leading-none text-ink">
+          {categoryLabel}
         </span>
-        <Image
-          src={asset.src}
-          alt={projectName}
-          fill
-          sizes={
-            isList
-              ? "(max-width: 768px) 100vw, 300px"
-              : "(max-width: 768px) 100vw, 380px"
-          }
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.07]"
-        />
+
+        {/* Like & Share Icon Actions */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
+          className={cn(
+            "absolute bottom-3 end-3 z-20 flex gap-1.5 transition-all duration-300",
+            isSaved
+              ? "opacity-100 translate-y-0"
+              : "opacity-100 md:translate-y-1.5 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus-within:translate-y-0 md:focus-within:opacity-100",
+          )}
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleSaveProject(project.id);
+            }}
+            aria-label={tListings("card.save")}
+            aria-pressed={isSaved}
+            className={cn(
+              "inline-flex size-10 items-center justify-center rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-all duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer",
+              isSaved
+                ? "bg-accent text-white"
+                : "bg-white/95 text-ink hover:bg-ink hover:text-white",
+            )}
+          >
+            <Heart
+              className={cn("size-[17px]", isSaved && "fill-current")}
+              strokeWidth={1.7}
+            />
+          </button>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              openShareProject(project.id);
+            }}
+            aria-label={tListings("card.share")}
+            className="inline-flex size-10 items-center justify-center rounded-full bg-white/95 text-ink shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-all duration-200 hover:scale-110 hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+          >
+            <Share2 className="size-[17px]" strokeWidth={1.7} />
+          </button>
+        </div>
+
+        {project.hasDetailPage ? (
+          <Link
+            href={`/projects/${project.id}`}
+            aria-label={projectName}
+            className="relative block size-full"
+          >
+            {imageContent}
+          </Link>
+        ) : (
+          <Link
+            href={`/projects/${project.id}`}
+            aria-label={projectName}
+            className="relative block size-full"
+          >
+            {imageContent}
+          </Link>
+        )}
       </div>
 
       {isList ? (

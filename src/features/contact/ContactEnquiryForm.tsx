@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
@@ -186,7 +185,7 @@ export function ContactEnquiryForm() {
                       onCheckedChange={(checked) =>
                         field.onChange(checked === true)
                       }
-                      className="size-[15px] rounded-[2px] border-[#767676] bg-white data-[state=checked]:border-black data-[state=checked]:bg-black"
+                      className="size-[15px] rounded-none border-[#767676] bg-white data-[state=checked]:border-black data-[state=checked]:bg-black"
                     />
                   </FormControl>
                   <FormLabel className="cursor-pointer text-[11px] font-normal leading-[20px] text-[#60605d]">
@@ -208,17 +207,9 @@ export function ContactEnquiryForm() {
 
           <button
             type="submit"
-            className="mt-8 inline-flex min-h-[52px] w-full items-center justify-center gap-3 border border-[#242725] bg-black px-4 py-4 text-[14px] font-normal leading-[22px] text-white transition-colors hover:bg-neutral-900 cursor-pointer"
+            className="mt-8 inline-flex min-h-[52px] w-full items-center justify-center border border-[#242725] bg-black px-4 py-4 text-[14px] font-normal leading-[22px] text-white transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:shadow-[0_10px_24px_rgba(0,0,0,0.16)] active:scale-[0.98] cursor-pointer"
           >
             <span>{t("submitCta")}</span>
-            <Image
-              src="/icons/arrow-left-white.svg"
-              alt=""
-              width={18}
-              height={18}
-              aria-hidden="true"
-              className="shrink-0 ltr:rotate-180"
-            />
           </button>
 
           <div aria-live="polite" className="mt-4">

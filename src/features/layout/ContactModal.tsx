@@ -165,7 +165,7 @@ export function ContactModal() {
             </button>
           </div>
 
-          <Button type="button" onClick={() => openRegister("visit")}>
+          <Button type="button" onClick={() => openRegister("interest")}>
             {tContact("registerInterest")}
           </Button>
         </div>

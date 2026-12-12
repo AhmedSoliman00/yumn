@@ -76,7 +76,7 @@ export function ListingToolbar({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-x-4 gap-y-3",
+        "flex flex-col items-center justify-between gap-x-4 gap-y-3 text-center sm:flex-row sm:text-start",
         isClassic ? "min-h-[78px] py-2" : "mb-1.5 border-b border-line py-[18px]",
         className,
       )}
@@ -106,7 +106,7 @@ export function ListingToolbar({
         </h2>
       )}
 
-      <div className="flex flex-wrap items-center gap-4 sm:gap-[25px]">
+      <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end sm:gap-[25px]">
         <div className="flex items-center gap-2.5">
           <Label
             htmlFor="f-sort"
@@ -126,7 +126,7 @@ export function ListingToolbar({
               id="f-sort"
               className={cn(
                 isClassic
-                  ? "h-[48px] min-h-[48px] w-auto min-w-[212px] rounded-none border-[#e4e5e2] bg-white px-4 text-[13px] font-light text-[#242725] focus-visible:border-black focus-visible:ring-0"
+                  ? "h-[48px] min-h-[48px] w-auto min-w-[180px] sm:min-w-[212px] rounded-none border-[#e4e5e2] bg-white px-4 text-[13px] font-light text-[#242725] focus-visible:border-black focus-visible:ring-0"
                   : "w-auto min-w-[170px]",
               )}
             >
@@ -142,10 +142,36 @@ export function ListingToolbar({
           </Select>
         </div>
 
+        {/* Mobile: Single Map / Grid Toggle (Grid & List hidden on mobile) */}
+        <button
+          type="button"
+          onClick={() => onViewChange(view === "map" ? "grid" : "map")}
+          aria-pressed={view === "map"}
+          className={cn(
+            "inline-flex min-h-[48px] items-center justify-center gap-2 border-[0.8px] px-4 text-[13px] font-normal transition-colors md:hidden cursor-pointer",
+            view === "map"
+              ? "border-black bg-black text-white"
+              : "border-[#e0e2df] bg-white text-black hover:border-black",
+          )}
+        >
+          <Image
+            src={view === "map" ? "/icons/view-grid.svg" : "/icons/view-map.svg"}
+            alt=""
+            width={17}
+            height={17}
+            aria-hidden="true"
+            className={cn("shrink-0", view === "map" ? "invert" : "")}
+          />
+          <span>
+            {view === "map" ? t("results.viewGrid") : t("results.viewMap")}
+          </span>
+        </button>
+
+        {/* Desktop: Grid / List / Map Switcher */}
         <div
           role="group"
           aria-label={t("results.viewAria")}
-          className="inline-flex gap-[7px]"
+          className="hidden md:inline-flex gap-[7px]"
         >
           {VIEW_MODES.map((item) => {
             const active = view === item.mode;

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
   PARTNERSHIP_TRACKS,
@@ -43,7 +42,7 @@ export function PartnershipTracksSection() {
           </h2>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-[10px]">
+        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {PARTNERSHIP_TRACKS.map((track) => (
             <article
               key={track}
@@ -64,17 +63,9 @@ export function PartnershipTracksSection() {
               <button
                 type="button"
                 onClick={() => handleSelectTrack(track)}
-                className="group mt-auto inline-flex h-[41px] min-h-[41px] items-center justify-center gap-3 border border-[#242725] bg-transparent px-[22px] text-[14px] font-normal leading-[22px] text-[#242725] transition-colors hover:bg-[#242725] hover:text-white cursor-pointer"
+                className="mt-auto inline-flex h-[44px] min-h-[44px] items-center justify-center border border-[#242725] bg-transparent px-[24px] text-[14px] font-normal leading-[22px] text-[#242725] transition-all duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] active:scale-[0.98] cursor-pointer"
               >
                 <span>{t("trackCta")}</span>
-                <Image
-                  src="/icons/arrow-left-outline.svg"
-                  alt=""
-                  width={18}
-                  height={18}
-                  aria-hidden="true"
-                  className="shrink-0 transition-[filter] ltr:rotate-180 group-hover:invert"
-                />
               </button>
             </article>
           ))}

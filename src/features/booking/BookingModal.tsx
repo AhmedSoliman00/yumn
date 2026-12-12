@@ -264,7 +264,7 @@ function BookingModalBody({
                     <span
                       key={i}
                       className={cn(
-                        "h-[3px] flex-1 rounded-[2px] transition-colors duration-300",
+                        "h-[3px] flex-1 rounded-none transition-colors duration-300",
                         i <= step ? "bg-accent" : "bg-stone",
                       )}
                     />

@@ -3,7 +3,7 @@
 import * as React from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, MessageCircle, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 
@@ -16,15 +16,33 @@ export function FloatingActions() {
   const tChat = useTranslations("Chat");
   const { chatOpen, setChatOpen, saleelTheme } = useAppState();
   const [hasOpened, setHasOpened] = React.useState(false);
+  const [showScrollTop, setShowScrollTop] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleOpenChat = () => {
     setHasOpened(true);
     setChatOpen(true);
   };
 
+  const handleScrollTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const sideClass = saleelTheme
     ? "start-[14px] md:start-[22px]"
     : "end-[14px] md:end-[22px]";
+
+  const oppositeSideClass = saleelTheme
+    ? "end-[14px] md:end-[22px]"
+    : "start-[14px] md:start-[22px]";
 
   return (
     <>
@@ -106,6 +124,29 @@ export function FloatingActions() {
           )}
         </button>
       )}
+
+      {/* Scroll to Top Button */}
+      <button
+        type="button"
+        onClick={handleScrollTop}
+        aria-label={tChat("scrollTopAria")}
+        aria-hidden={!showScrollTop}
+        tabIndex={showScrollTop ? 0 : -1}
+        className={cn(
+          "fixed bottom-[16px] z-[60] flex h-[44px] w-[44px] items-center justify-center rounded-full border border-line bg-white text-[var(--ink)] shadow-[0_10px_28px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:scale-110 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white md:bottom-[22px] md:h-[52px] md:w-[52px] cursor-pointer",
+          oppositeSideClass,
+          saleelTheme && "max-md:bottom-[74px]",
+          showScrollTop
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-3 opacity-0",
+        )}
+      >
+        <ArrowUp
+          className="size-[19px] md:size-[22px]"
+          strokeWidth={1.9}
+          aria-hidden="true"
+        />
+      </button>
 
       {chatOpen && <ChatAssistant />}
     </>

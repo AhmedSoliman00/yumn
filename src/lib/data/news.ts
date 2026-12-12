@@ -31,6 +31,7 @@ export interface NewsArticle {
   authorEn: string;
   authorRoleAr: string;
   authorRoleEn: string;
+  authorAvatar?: AssetKey;
   quoteAr: string;
   quoteEn: string;
   takeawaysAr: string[];

@@ -4,8 +4,9 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { ASSETS } from "@/lib/data/assets";
 import type { NewsArticle } from "@/lib/data/news";
 import type { Locale } from "@/lib/data/types";
+import { NewsAuthorByline } from "./NewsAuthorByline";
 import { NewsCard } from "./NewsCard";
-import { NewsShareButton } from "./NewsShareButton";
+import { NewsCardActions } from "./NewsCardActions";
 
 export interface NewsDetailViewProps {
   article: NewsArticle;
@@ -30,6 +31,11 @@ export async function NewsDetailView({
     ? (article.introAr ?? article.excerptAr)
     : (article.introEn ?? article.excerptEn);
   const dateLabel = isAr ? article.dateAr : article.dateEn;
+  const authorName = isAr ? article.authorAr : article.authorEn;
+  const authorRole = isAr ? article.authorRoleAr : article.authorRoleEn;
+  const avatarSrc = article.authorAvatar
+    ? ASSETS[article.authorAvatar].src
+    : undefined;
   const quote = isAr ? article.quoteAr : article.quoteEn;
   const categoryLabel = t(`categories.${article.category}`);
   const coverAsset = ASSETS[article.img];
@@ -62,7 +68,7 @@ export async function NewsDetailView({
           {categoryLabel}
         </p>
 
-        <h1 className="mt-3 text-[30px] font-medium leading-[1.45] tracking-[-0.02em] text-black sm:text-[40px] lg:text-[44px] lg:leading-[1.8]">
+        <h1 className="mt-3 text-[30px] font-medium leading-[1.45] ltr:tracking-[-0.02em] rtl:tracking-normal text-black sm:text-[40px] lg:text-[44px] lg:leading-[1.8]">
           {title}
         </h1>
 
@@ -70,14 +76,17 @@ export async function NewsDetailView({
           {excerpt}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-6 text-[11px] font-normal text-[#777777]">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-5 text-[11px] font-normal text-[#777777]">
+          <NewsAuthorByline
+            authorName={authorName}
+            authorRole={authorRole}
+            avatarSrc={avatarSrc}
+            size="md"
+          />
+          <span aria-hidden="true" className="hidden h-4 w-px bg-line sm:inline-block" />
           <time dateTime={article.dateIso}>{dateLabel}</time>
           <span>{t("minRead", { minutes: article.readTimeMinutes })}</span>
-          <NewsShareButton
-            label={t("shareArticle")}
-            copiedMessage={t("shareCopied")}
-            title={title}
-          />
+          <NewsCardActions slug={article.slug} title={title} variant="inline" />
         </div>
       </header>
 
@@ -106,7 +115,7 @@ export async function NewsDetailView({
           {/* First Section */}
           {primarySection && (
             <section className="flex max-w-[760px] flex-col gap-3 pt-2">
-              <h2 className="text-[24px] font-medium leading-[1.7] tracking-[-0.02em] text-black sm:text-[29px]">
+              <h2 className="text-[24px] font-medium leading-[1.7] ltr:tracking-[-0.02em] rtl:tracking-normal text-black sm:text-[29px]">
                 {isAr ? primarySection.headingAr : primarySection.headingEn}
               </h2>
               {(isAr
@@ -147,7 +156,7 @@ export async function NewsDetailView({
           {/* Closing Section(s) */}
           {closingSections.map((section, idx) => (
             <section key={idx} className="flex max-w-[760px] flex-col gap-3 pt-4">
-              <h2 className="text-[24px] font-medium leading-[1.7] tracking-[-0.02em] text-black sm:text-[29px]">
+              <h2 className="text-[24px] font-medium leading-[1.7] ltr:tracking-[-0.02em] rtl:tracking-normal text-black sm:text-[29px]">
                 {isAr ? section.headingAr : section.headingEn}
               </h2>
               {(isAr ? section.paragraphsAr : section.paragraphsEn).map(
@@ -168,7 +177,7 @@ export async function NewsDetailView({
       {/* Related Section: Horizons Worth Reading */}
       {related.length > 0 && (
         <section className="mx-auto mt-16 w-full max-w-[1252px] px-6 text-start">
-          <h2 className="text-[24px] font-medium leading-[1.65] tracking-[-0.02em] text-black sm:text-[28px]">
+          <h2 className="text-[24px] font-medium leading-[1.65] ltr:tracking-[-0.02em] rtl:tracking-normal text-black sm:text-[28px]">
             {t("horizonsTitle")}
           </h2>
 

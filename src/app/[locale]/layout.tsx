@@ -24,6 +24,7 @@ import { ContactModal } from "@/features/layout/ContactModal";
 import { ShareModal } from "@/features/unit-detail/ShareModal";
 import { AuthModal } from "@/features/auth/AuthModal";
 import { BookingModal } from "@/features/booking/BookingModal";
+import { CallbackModal } from "@/features/booking/CallbackModal";
 import { LightboxModal } from "@/features/layout/LightboxModal";
 import "../globals.css";
 
@@ -142,6 +143,7 @@ export default async function LocaleLayout({
               <ShareModal />
               <AuthModal />
               <BookingModal />
+              <CallbackModal />
               <LightboxModal />
               <Toaster position={dir === "rtl" ? "bottom-left" : "bottom-right"} />
             </AppStateProvider>

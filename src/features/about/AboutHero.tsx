@@ -11,6 +11,7 @@ export function AboutHero() {
 
   return (
     <SplitPageHero
+      layout="centered"
       title={
         <>
           {t("heroTitleLine1")}
@@ -18,10 +19,8 @@ export function AboutHero() {
           {t("heroTitleLine2")}
         </>
       }
-      subtitle={t("heroSubtitle")}
-      titleClassName="text-[32px] sm:text-[42px] lg:text-[48px] lg:leading-[79px]"
-      subtitleClassName="max-w-[560px] text-[15px] font-normal lg:leading-[30.75px]"
-      containerClassName="pt-8 pb-11"
+      titleClassName="max-w-[780px] text-[32px] sm:text-[42px] lg:text-[48px] lg:leading-[1.45]"
+      containerClassName="pt-10 pb-10"
       banner={
         <div className="relative h-[280px] w-full overflow-hidden bg-[#eef0ed] sm:h-[380px] lg:h-[505px]">
           <Image
