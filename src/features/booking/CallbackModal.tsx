@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAppState } from "@/features/app-state/AppStateProvider";
+import { Link } from "@/i18n/navigation";
 import { getProjects } from "@/lib/data/repository";
 import {
   CALLBACK_TIME_SLOTS,
@@ -290,9 +291,20 @@ function CallbackModalBody() {
                             className="mt-0.5"
                           />
                         </FormControl>
-                        <FormLabel className="cursor-pointer text-[13px] font-normal leading-relaxed text-ink2">
-                          {tReg("consent")}
-                        </FormLabel>
+                        <div className="text-[13px] font-normal leading-relaxed text-ink2">
+                          <FormLabel className="inline cursor-pointer font-normal text-inherit">
+                            {tReg("consentPrefix")}
+                          </FormLabel>
+                          <Link
+                            href="/privacy"
+                            className="inline text-ink underline underline-offset-2 transition-colors hover:text-accent"
+                          >
+                            {tReg("privacyLink")}
+                          </Link>
+                          <FormLabel className="inline cursor-pointer font-normal text-inherit">
+                            {tReg("consentSuffix")}
+                          </FormLabel>
+                        </div>
                       </div>
                       <FormMessage />
                     </FormItem>

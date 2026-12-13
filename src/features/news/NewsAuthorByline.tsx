@@ -59,7 +59,7 @@ export function NewsAuthorByline({
         )}
       </div>
 
-      <div className="flex min-w-0 flex-col text-start leading-tight">
+      <div className="flex min-w-0 flex-col gap-1.5 text-start leading-snug">
         <span
           className={cn(
             "truncate font-medium text-ink",

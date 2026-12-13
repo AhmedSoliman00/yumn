@@ -17,7 +17,9 @@
     "aboutTitle": "About Yumn | Yumn Investment",
     "aboutDesc": "We build value and create exceptional destinations. Discover Yumn Investment's vision, development methodology, and real estate sectors.",
     "newsTitle": "News & Insights | Yumn Investment",
-    "newsDesc": "Latest updates from Yumn Investment, project milestones, and perspectives on architecture, urban development, and PropTech in Riyadh."
+    "newsDesc": "Latest updates from Yumn Investment, project milestones, and perspectives on architecture, urban development, and PropTech in Riyadh.",
+    "privacyTitle": "Privacy Policy | Yumn Investment",
+    "privacyDesc": "How Yumn Investment handles personal information submitted through our digital channels and inquiry forms."
   },
   "Ribbon": {
     "prototypeNotice": "Prototype. Saleel content comes from the project brochure; prices, availability, unit numbers and the other projects' names and details are sample data."
@@ -243,12 +245,10 @@
     },
     "ceoMessage": {
       "eyebrow": "CEO Message",
-      "title": "Creating lasting urban value through long-term vision and disciplined craft.",
-      "p1": "At Yumn Investment, we view real estate development as a responsibility that goes far beyond construction—shaping balanced environments that elevate everyday living while delivering enduring returns for our partners.",
-      "p2": "Guided by governance, architectural rigor, and a dedicated multidisciplinary team, we continue to build destinations aligned with the Kingdom's ambitious urban transformation.",
-      "ceoName": "[Chief Executive Officer Name]",
-      "ceoRole": "Chief Executive Officer — Yumn Investment",
-      "imageAlt": "Chief Executive Officer of Yumn Investment"
+      "title": "We don't invest in projects alone… We invest in the idea behind them. We look for the hidden value in every asset and turn it into a story of success.",
+      "ceoName": "Eng. Saad bin Abdulaziz Al-Mesh'al",
+      "ceoRole": "Founder & Chief Executive Officer — Yumn Investment",
+      "imageAlt": "Eng. Saad bin Abdulaziz Al-Mesh'al — Founder & Chief Executive Officer of Yumn Investment"
     },
     "values": {
       "eyebrow": "Why Yumn?",
@@ -314,11 +314,11 @@
     "projectTitle": "Share this project",
     "copyLink": "Copy link",
     "whatsapp": "WhatsApp",
+    "instagram": "Instagram",
     "x": "X",
     "telegram": "Telegram",
     "linkedin": "LinkedIn",
-    "email": "Email",
-    "placeholderNote": "The link is a placeholder until the site is live."
+    "email": "Email"
   },
   "Auth": {
     "signInTitle": "Sign in",
@@ -400,6 +400,9 @@
       "tour": "Booking a 360° tour"
     },
     "consent": "I agree to be contacted by Yumn, and I have read the privacy policy.",
+    "consentPrefix": "I agree to be contacted by Yumn, and I have read the ",
+    "privacyLink": "privacy policy",
+    "consentSuffix": ".",
     "sendRequest": "Send request",
     "successDefault": "Thank you, {name}. This is a prototype and the request was not sent anywhere.",
     "successBrochure": "Thank you, {name}. On the live site the brochure download starts now and the link is sent to your mobile. This is a prototype and the request was not sent anywhere."
@@ -1031,6 +1034,37 @@
     "ctaDesc": "Browse Yumn's residential, commercial, and hospitality destinations or schedule a consultation with our team.",
     "ctaProjects": "Explore projects",
     "ctaContact": "Contact us"
+  },
+  "PrivacyPage": {
+    "breadcrumbAria": "Breadcrumb",
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Privacy Policy",
+    "eyebrow": "Legal",
+    "title": "Privacy Policy",
+    "subtitle": "How Yumn Investment collects, uses, and protects the information you share with us.",
+    "lastUpdated": "Last updated: December 2026",
+    "sections": [
+      {
+        "title": "1. Information We Collect",
+        "body": "When you register interest, request a callback, book a visit, or submit a partnership or contact inquiry, we may collect your name, mobile number, email address, preferred date and time, and project preferences."
+      },
+      {
+        "title": "2. How We Use Information",
+        "body": "We use your details to respond to inquiries, coordinate sales advisor callbacks or property viewings, share requested brochures, and evaluate partnership proposals."
+      },
+      {
+        "title": "3. Storage, Cookies & Local Preferences",
+        "body": "This website stores essential preferences such as selected language, saved units, and demonstration booking states locally in your browser to provide a smooth browsing experience."
+      },
+      {
+        "title": "4. Data Protection & Your Rights",
+        "body": "We do not sell your personal information to third parties. You may request access to, correction of, or deletion of your contact information at any time."
+      },
+      {
+        "title": "5. Contact Us",
+        "body": "For any privacy-related questions or requests, please reach out to us at info@yumn.sa or call +966 11 200 0000."
+      }
+    ]
   }
 }
 

@@ -94,40 +94,42 @@ export function SaleelHeroAndSubnav({
   return (
     <>
       {/* Hero with Crossfade Slider */}
-      <section
-        onMouseEnter={() => setHeroPaused(true)}
-        onMouseLeave={() => setHeroPaused(false)}
-        onFocusCapture={() => setHeroPaused(true)}
-        onBlurCapture={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setHeroPaused(false);
-          }
-        }}
-        className="relative flex min-h-[min(86vh,760px)] items-end overflow-hidden bg-ink text-white md:sticky md:top-[68px] md:z-0"
-      >
+      <section className="relative flex min-h-[min(86vh,760px)] items-end overflow-hidden bg-ink text-white md:sticky md:top-[68px] md:z-0">
         {SALEEL_HERO_SLIDES.map((slideKey, idx) => {
           const isActive = idx === heroSlide;
           return (
-            <Image
+            <div
               key={slideKey}
-              src={ASSETS[slideKey].src}
-              alt={isActive ? tSaleel("hero.title") : ""}
-              fill
-              priority={idx === 0}
-              sizes="100vw"
               aria-hidden={!isActive}
               className={cn(
-                "object-cover transition-all duration-1000",
+                "absolute inset-0 transition-all duration-1000 ease-[var(--ease)]",
                 isActive
-                  ? "opacity-100 scale-100 animate-kb"
+                  ? heroPaused
+                    ? "opacity-100 scale-[1.03]"
+                    : "opacity-100 scale-100"
                   : "pointer-events-none opacity-0 scale-[1.06]",
               )}
-            />
+            >
+              <Image
+                src={ASSETS[slideKey].src}
+                alt={isActive ? tSaleel("hero.title") : ""}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                style={{
+                  animationPlayState: heroPaused ? "paused" : "running",
+                }}
+                className={cn("object-cover", isActive && "animate-kb")}
+              />
+            </div>
           );
         })}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(20,17,13,0.35)] via-[rgba(20,17,13,0.32)] to-[rgba(20,17,13,0.86)]"
+          className={cn(
+            "pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(20,17,13,0.35)] via-[rgba(20,17,13,0.32)] to-[rgba(20,17,13,0.86)] transition-opacity duration-500",
+            heroPaused && "opacity-85",
+          )}
         />
         <div className="wrap relative z-10 w-full py-18">
           {project.logo && (
@@ -178,40 +180,52 @@ export function SaleelHeroAndSubnav({
             </div>
           </RevealOnScroll>
 
-          <div className="mt-10 flex items-center justify-center gap-2.5">
-            {SALEEL_HERO_SLIDES.map((slideKey, idx) => {
-              const isActive = idx === heroSlide;
-              return (
-                <button
-                  key={slideKey}
-                  type="button"
-                  onClick={() => setHeroSlide(idx)}
-                  aria-label={`${idx + 1} / ${SALEEL_HERO_SLIDES.length}`}
-                  aria-pressed={isActive}
-                  className="group relative flex h-5 items-center cursor-pointer"
-                >
-                  <span
-                    className={cn(
-                      "relative block h-[3px] overflow-hidden rounded-none transition-all duration-300",
-                      isActive
-                        ? "w-14 bg-white/30 sm:w-16"
-                        : "w-6 bg-white/35 group-hover:bg-white/65 sm:w-8",
-                    )}
+          <div className="mt-10 flex justify-center">
+            <div
+              onMouseEnter={() => setHeroPaused(true)}
+              onMouseLeave={() => setHeroPaused(false)}
+              onFocusCapture={() => setHeroPaused(true)}
+              onBlurCapture={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setHeroPaused(false);
+                }
+              }}
+              className="inline-flex items-center justify-center gap-2.5 py-1"
+            >
+              {SALEEL_HERO_SLIDES.map((slideKey, idx) => {
+                const isActive = idx === heroSlide;
+                return (
+                  <button
+                    key={slideKey}
+                    type="button"
+                    onClick={() => setHeroSlide(idx)}
+                    aria-label={`${idx + 1} / ${SALEEL_HERO_SLIDES.length}`}
+                    aria-pressed={isActive}
+                    className="group relative flex h-5 items-center cursor-pointer"
                   >
-                    {isActive && (
-                      <span
-                        key={`${heroSlide}-${slideKey}`}
-                        onAnimationEnd={advanceHeroSlide}
-                        style={{
-                          animationPlayState: heroPaused ? "paused" : "running",
-                        }}
-                        className="block h-full w-full bg-white animate-tab-fill"
-                      />
-                    )}
-                  </span>
-                </button>
-              );
-            })}
+                    <span
+                      className={cn(
+                        "relative block h-[3px] overflow-hidden rounded-none transition-all duration-300 group-hover:h-[5px]",
+                        isActive
+                          ? "w-14 bg-white/30 group-hover:bg-white/50 sm:w-16"
+                          : "w-6 bg-white/35 group-hover:w-8 group-hover:bg-white/75 sm:w-8 sm:group-hover:w-10",
+                      )}
+                    >
+                      {isActive && (
+                        <span
+                          key={`${heroSlide}-${slideKey}`}
+                          onAnimationEnd={advanceHeroSlide}
+                          style={{
+                            animationPlayState: heroPaused ? "paused" : "running",
+                          }}
+                          className="block h-full w-full bg-white animate-tab-fill"
+                        />
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

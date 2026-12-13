@@ -176,12 +176,12 @@ export function SiteFooter({ className }: SiteFooterProps) {
     },
   ];
 
-  const legalItems = [
-    { id: "privacy", label: tFooter("legal.privacy") },
+  const legalItems: readonly { id: string; label: string; href?: string }[] = [
+    { id: "privacy", label: tFooter("legal.privacy"), href: "/privacy" },
     { id: "terms", label: tFooter("legal.terms") },
     { id: "cookies", label: tFooter("legal.cookies") },
     { id: "licenses", label: tFooter("legal.licenses") },
-  ] as const;
+  ];
 
   return (
     <footer
@@ -261,7 +261,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
                           if (subscribed) setSubscribed(false);
                           field.onChange(e);
                         }}
-                        className="h-[41px] min-h-[41px] rounded-none border-[0.8px] border-[#484842] bg-transparent px-[17px] text-[13px] text-white placeholder:text-[#999] hover:border-white/60 focus-visible:border-white focus-visible:ring-0 rtl:text-right ltr:text-left"
+                        className="h-auto min-h-[42px] rounded-none border-[0.8px] border-[#484842] bg-transparent px-[17px] py-2 text-[13px] leading-[2] text-white placeholder:leading-[2] placeholder:text-[#999] hover:border-white/60 focus-visible:border-white focus-visible:ring-0 rtl:text-right ltr:text-left"
                       />
                     </FormControl>
                     <div aria-live="polite" className="min-h-[18px]">
@@ -293,16 +293,26 @@ export function SiteFooter({ className }: SiteFooterProps) {
           </span>
 
           <div className="flex flex-wrap items-center gap-[23px]">
-            {legalItems.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={handleComingSoon}
-                className="text-[10px] font-normal leading-[13.5px] text-[#bababa] transition-colors hover:text-white cursor-pointer"
-              >
-                {item.label}
-              </button>
-            ))}
+            {legalItems.map((item) =>
+              item.href ? (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className="inline-flex min-h-[28px] items-center py-1 text-[11px] font-normal leading-[16px] text-[#bababa] transition-colors hover:text-white hover:underline underline-offset-4"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={handleComingSoon}
+                  className="text-[10px] font-normal leading-[13.5px] text-[#bababa] transition-colors hover:text-white cursor-pointer"
+                >
+                  {item.label}
+                </button>
+              ),
+            )}
           </div>
         </div>
       </div>

@@ -17,7 +17,7 @@ export function SelectTrigger({
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "flex min-h-[48px] w-full items-center justify-between gap-2 rounded-[var(--r)] border border-line bg-white ps-3.5 pe-3 py-2 text-start text-sm text-ink transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent/15 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer [&>span]:line-clamp-1",
+        "flex min-h-[48px] w-full items-center justify-between gap-2 rounded-[var(--r)] border border-line bg-white ps-3.5 pe-3 py-2 text-start text-sm leading-[2] text-ink transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent/15 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer [&>span]:line-clamp-1 [&>span]:leading-[2]",
         className,
       )}
       {...props}

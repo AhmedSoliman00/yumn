@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...createLocalizedEntries("/about", STATIC_LAST_MODIFIED, "monthly", 0.8),
     ...createLocalizedEntries("/partnership", STATIC_LAST_MODIFIED, "monthly", 0.8),
     ...createLocalizedEntries("/contact", STATIC_LAST_MODIFIED, "monthly", 0.8),
+    ...createLocalizedEntries("/privacy", STATIC_LAST_MODIFIED, "yearly", 0.4),
   ];
 
   const newsEntries: MetadataRoute.Sitemap = newsArticles.flatMap((article) =>

@@ -404,7 +404,7 @@ export function ChatAssistant() {
           onChange={(e) => setInputValue(e.target.value)}
           placeholder={t("inputPlaceholder")}
           autoComplete="off"
-          className="min-h-[44px] flex-1"
+          className="min-h-[46px] flex-1 py-2 leading-[2.1] placeholder:leading-[2.1]"
         />
         <button
           type="submit"

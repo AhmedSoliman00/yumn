@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { getProjects } from "@/lib/data/repository";
+import { Link } from "@/i18n/navigation";
 import {
   createRegistrationSchema,
   REGISTRATION_INTERESTS,
@@ -249,14 +250,30 @@ export function RegistrationForm({
                     className="mt-0.5"
                   />
                 </FormControl>
-                <FormLabel
+                <div
                   className={cn(
-                    "cursor-pointer text-[13px] font-normal leading-relaxed",
+                    "text-[13px] font-normal leading-relaxed",
                     isDark ? "text-stone" : "text-ink2",
                   )}
                 >
-                  {tReg("consent")}
-                </FormLabel>
+                  <FormLabel className="inline cursor-pointer font-normal text-inherit">
+                    {tReg("consentPrefix")}
+                  </FormLabel>
+                  <Link
+                    href="/privacy"
+                    className={cn(
+                      "inline underline underline-offset-2 transition-colors",
+                      isDark
+                        ? "text-white hover:text-hl"
+                        : "text-ink hover:text-accent",
+                    )}
+                  >
+                    {tReg("privacyLink")}
+                  </Link>
+                  <FormLabel className="inline cursor-pointer font-normal text-inherit">
+                    {tReg("consentSuffix")}
+                  </FormLabel>
+                </div>
               </div>
               <FormMessage className={cn(isDark && "text-[#ffb4a9]")} />
             </FormItem>

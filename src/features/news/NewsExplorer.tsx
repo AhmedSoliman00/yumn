@@ -109,7 +109,7 @@ export function NewsExplorer({ articles, locale }: NewsExplorerProps) {
 
         {/* Search + View Switcher */}
         <div className="flex w-full flex-wrap items-center justify-center gap-4 sm:w-auto sm:justify-end">
-          <div className="relative flex min-h-[48px] w-full items-center gap-2.5 border-b border-black/25 bg-transparent pb-2 pt-1 sm:w-[280px] lg:w-[300px] focus-within:border-black">
+          <div className="relative flex min-h-[52px] w-full items-center gap-2.5 border-b border-black/25 bg-transparent pb-1.5 pt-1 sm:w-[280px] lg:w-[300px] focus-within:border-black">
             <Search
               className="size-4 shrink-0 text-[#555555]"
               aria-hidden="true"
@@ -120,7 +120,7 @@ export function NewsExplorer({ articles, locale }: NewsExplorerProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("searchPlaceholder")}
               aria-label={t("searchAria")}
-              className="h-auto min-h-[34px] flex-1 border-0 bg-transparent px-0 py-1.5 text-start text-[14.5px] leading-[1.6] font-normal text-black placeholder:text-[#666666] focus-visible:ring-0"
+              className="block h-auto min-h-[44px] flex-1 border-0 bg-transparent px-0 py-2.5 text-start text-[14.5px] leading-[2.2] font-normal text-black placeholder:leading-[2.2] placeholder:text-[#666666] focus-visible:ring-0"
             />
             {query.trim().length > 0 && (
               <button

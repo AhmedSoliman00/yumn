@@ -32,7 +32,7 @@ export function FilterSearchBox({
   placeholder: string;
 }) {
   return (
-    <div className="flex min-h-[56px] items-center gap-2.5 border border-[#e4e5e2] bg-white px-4 py-1.5 focus-within:border-black">
+    <div className="flex min-h-[58px] items-center gap-2.5 border border-[#e4e5e2] bg-white px-4 py-1.5 focus-within:border-black">
       <Image
         src="/icons/search.svg"
         alt=""
@@ -43,12 +43,12 @@ export function FilterSearchBox({
       />
       <Input
         id={id}
-        type="search"
+        type="text"
         value={value}
         onChange={onChange}
         aria-label={ariaLabel}
         placeholder={placeholder}
-        className="h-auto min-h-[40px] flex-1 border-0 bg-transparent px-0 py-1.5 text-[13.5px] leading-[1.6] font-light text-black placeholder:text-[#777777] focus-visible:ring-0"
+        className="block h-auto min-h-[44px] flex-1 border-0 bg-transparent px-0 py-2.5 text-[13.5px] leading-[2.2] font-light text-black placeholder:leading-[2.2] placeholder:text-[#777777] focus-visible:ring-0"
       />
     </div>
   );

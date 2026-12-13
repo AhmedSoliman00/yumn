@@ -15,8 +15,6 @@ export interface NewsFeaturedCarouselProps {
   locale: Locale;
 }
 
-const AUTOPLAY_MS = 6000;
-
 /**
  * Full-width featured article spotlight banner matching the Figma News hero carousel,
  * with automatic slide advancement and filling progress-bar tabs.
@@ -31,19 +29,16 @@ export function NewsFeaturedCarousel({
 
   const count = articles.length;
 
-  React.useEffect(() => {
-    if (count <= 1 || isPaused) return;
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % count);
-    }, AUTOPLAY_MS);
-
-    return () => window.clearInterval(timer);
-  }, [count, isPaused, activeIndex]);
+  const advanceSlide = React.useCallback(() => {
+    if (
+      count <= 1 ||
+      (typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
+    setActiveIndex((prev) => (prev + 1) % count);
+  }, [count]);
 
   if (count === 0) return null;
 
@@ -58,14 +53,6 @@ export function NewsFeaturedCarousel({
   return (
     <section
       aria-label={t("featuredBadge")}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setIsPaused(false);
-        }
-      }}
       className="relative w-full overflow-hidden bg-black text-white"
     >
       <div className="relative min-h-[480px] w-full lg:min-h-[540px]">
@@ -73,26 +60,35 @@ export function NewsFeaturedCarousel({
           const isSlideActive = idx === safeIndex;
           const slideTitle = isAr ? item.titleAr : item.titleEn;
           return (
-            <Image
+            <div
               key={item.slug}
-              src={ASSETS[item.img].src}
-              alt={isSlideActive ? slideTitle : ""}
-              fill
-              priority={idx === 0}
-              sizes="100vw"
               aria-hidden={!isSlideActive}
               className={cn(
-                "object-cover object-center transition-all duration-700",
+                "absolute inset-0 transition-all duration-700 ease-[var(--ease)]",
                 isSlideActive
-                  ? "opacity-100 scale-100"
+                  ? isPaused
+                    ? "opacity-100 scale-[1.03]"
+                    : "opacity-100 scale-100"
                   : "pointer-events-none opacity-0 scale-[1.03]",
               )}
-            />
+            >
+              <Image
+                src={ASSETS[item.img].src}
+                alt={isSlideActive ? slideTitle : ""}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
           );
         })}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/35"
+          className={cn(
+            "absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/35 transition-opacity duration-500",
+            isPaused && "opacity-85",
+          )}
         />
 
         <div className="relative z-10 mx-auto flex min-h-[480px] w-full max-w-[1252px] flex-col justify-between px-6 py-12 lg:min-h-[540px] lg:py-16">
@@ -132,39 +128,52 @@ export function NewsFeaturedCarousel({
           </div>
 
           {count > 1 && (
-            <div className="mt-8 flex items-center justify-center gap-2.5">
-              {articles.map((item, idx) => {
-                const isActive = idx === safeIndex;
-                return (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={t("slideAria", { index: idx + 1 })}
-                    aria-pressed={isActive}
-                    className="group relative flex h-5 items-center cursor-pointer"
-                  >
-                    <span
-                      className={cn(
-                        "relative block h-[3px] overflow-hidden rounded-none transition-all duration-300",
-                        isActive
-                          ? "w-14 bg-white/30 sm:w-16"
-                          : "w-6 bg-white/35 group-hover:bg-white/65 sm:w-8",
-                      )}
+            <div className="mt-8 flex justify-center">
+              <div
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                onFocusCapture={() => setIsPaused(true)}
+                onBlurCapture={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setIsPaused(false);
+                  }
+                }}
+                className="inline-flex items-center justify-center gap-2.5 py-1"
+              >
+                {articles.map((item, idx) => {
+                  const isActive = idx === safeIndex;
+                  return (
+                    <button
+                      key={item.slug}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={t("slideAria", { index: idx + 1 })}
+                      aria-pressed={isActive}
+                      className="group relative flex h-5 items-center cursor-pointer"
                     >
-                      {isActive && (
-                        <span
-                          key={`${safeIndex}-${item.slug}`}
-                          style={{
-                            animationPlayState: isPaused ? "paused" : "running",
-                          }}
-                          className="block h-full w-full bg-white animate-tab-fill"
-                        />
-                      )}
-                    </span>
-                  </button>
-                );
-              })}
+                      <span
+                        className={cn(
+                          "relative block h-[3px] overflow-hidden rounded-none transition-all duration-300 group-hover:h-[5px]",
+                          isActive
+                            ? "w-14 bg-white/30 group-hover:bg-white/50 sm:w-16"
+                            : "w-6 bg-white/35 group-hover:w-8 group-hover:bg-white/75 sm:w-8 sm:group-hover:w-10",
+                        )}
+                      >
+                        {isActive && (
+                          <span
+                            key={`${safeIndex}-${item.slug}`}
+                            onAnimationEnd={advanceSlide}
+                            style={{
+                              animationPlayState: isPaused ? "paused" : "running",
+                            }}
+                            className="block h-full w-full bg-white animate-tab-fill"
+                          />
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>

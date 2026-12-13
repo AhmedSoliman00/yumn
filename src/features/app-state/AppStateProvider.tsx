@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { usePathname } from "@/i18n/navigation";
 import type {
   BookingRecord,
   DemoUser,
@@ -77,6 +78,7 @@ const AppStateContext = React.createContext<AppStateContextValue | null>(null);
 
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const tCommon = useTranslations("Common");
+  const pathname = usePathname();
 
   const [user, setUser] = React.useState<DemoUser | null>(null);
   const [savedUnitIds, setSavedUnitIds] = React.useState<Record<string, boolean>>({});
@@ -96,6 +98,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     React.useState<BookingModalState | null>(null);
   const [lightboxModal, setLightboxModal] =
     React.useState<LightboxModalState | null>(null);
+  const [modalPathname, setModalPathname] = React.useState<string | null>(null);
 
   const [chatOpen, setChatOpen] = React.useState(false);
   const [saleelTheme, setSaleelTheme] = React.useState(false);
@@ -120,7 +123,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setAuthOpen(false);
     setBookingModal(null);
     setLightboxModal(null);
+    setModalPathname(null);
   }, []);
+
+  const beginModal = React.useCallback(() => {
+    closeAllModals();
+    setModalPathname(pathname);
+  }, [closeAllModals, pathname]);
 
   const signIn = React.useCallback((mobile: string) => {
     setUser({ mobile });
@@ -200,60 +209,69 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const openRegister = React.useCallback(
     (interest?: string, projectId?: string, unitId?: string) => {
-      closeAllModals();
+      beginModal();
       setRegisterModal({ interest, projectId, unitId });
     },
-    [closeAllModals],
+    [beginModal],
   );
 
   const openContact = React.useCallback(() => {
-    closeAllModals();
+    beginModal();
     setContactOpen(true);
-  }, [closeAllModals]);
+  }, [beginModal]);
 
   const openCallback = React.useCallback(() => {
-    closeAllModals();
+    beginModal();
     setCallbackOpen(true);
-  }, [closeAllModals]);
+  }, [beginModal]);
 
   const openShare = React.useCallback(
     (unitId: string) => {
-      closeAllModals();
+      beginModal();
       setShareTarget({ kind: "unit", id: unitId });
     },
-    [closeAllModals],
+    [beginModal],
   );
 
   const openShareProject = React.useCallback(
     (projectId: string) => {
-      closeAllModals();
+      beginModal();
       setShareTarget({ kind: "project", id: projectId });
     },
-    [closeAllModals],
+    [beginModal],
   );
 
   const openAuth = React.useCallback(() => {
-    closeAllModals();
+    beginModal();
     setAuthOpen(true);
-  }, [closeAllModals]);
+  }, [beginModal]);
 
   const openBooking = React.useCallback(
     (unitId: string, isVisit: boolean) => {
-      closeAllModals();
+      beginModal();
       setBookingModal({ unitId, isVisit });
     },
-    [closeAllModals],
+    [beginModal],
   );
 
   const openLightbox = React.useCallback(
     (items: LightboxItem[], index: number, solo?: boolean) => {
-      closeAllModals();
+      beginModal();
       setLightboxModal({ items, index, solo });
     },
-    [closeAllModals],
+    [beginModal],
   );
 
-  const shareUnitId = shareTarget?.kind === "unit" ? shareTarget.id : null;
+  const modalsMatchRoute = modalPathname === pathname;
+  const activeRegisterModal = modalsMatchRoute ? registerModal : null;
+  const activeContactOpen = modalsMatchRoute && contactOpen;
+  const activeCallbackOpen = modalsMatchRoute && callbackOpen;
+  const activeShareTarget = modalsMatchRoute ? shareTarget : null;
+  const activeAuthOpen = modalsMatchRoute && authOpen;
+  const activeBookingModal = modalsMatchRoute ? bookingModal : null;
+  const activeLightboxModal = modalsMatchRoute ? lightboxModal : null;
+  const shareUnitId =
+    activeShareTarget?.kind === "unit" ? activeShareTarget.id : null;
 
   const value = React.useMemo<AppStateContextValue>(
     () => ({
@@ -269,21 +287,21 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       bookings,
       unitStatusOverrides,
       bookUnit,
-      registerModal,
+      registerModal: activeRegisterModal,
       openRegister,
-      contactOpen,
+      contactOpen: activeContactOpen,
       openContact,
-      callbackOpen,
+      callbackOpen: activeCallbackOpen,
       openCallback,
-      shareTarget,
+      shareTarget: activeShareTarget,
       shareUnitId,
       openShare,
       openShareProject,
-      authOpen,
+      authOpen: activeAuthOpen,
       openAuth,
-      bookingModal,
+      bookingModal: activeBookingModal,
       openBooking,
-      lightboxModal,
+      lightboxModal: activeLightboxModal,
       openLightbox,
       closeAllModals,
       chatOpen,
@@ -304,21 +322,21 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       bookings,
       unitStatusOverrides,
       bookUnit,
-      registerModal,
+      activeRegisterModal,
       openRegister,
-      contactOpen,
+      activeContactOpen,
       openContact,
-      callbackOpen,
+      activeCallbackOpen,
       openCallback,
-      shareTarget,
+      activeShareTarget,
       shareUnitId,
       openShare,
       openShareProject,
-      authOpen,
+      activeAuthOpen,
       openAuth,
-      bookingModal,
+      activeBookingModal,
       openBooking,
-      lightboxModal,
+      activeLightboxModal,
       openLightbox,
       closeAllModals,
       chatOpen,

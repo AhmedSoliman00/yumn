@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { Link } from "@/i18n/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
@@ -188,17 +189,20 @@ export function ContactEnquiryForm() {
                       className="size-[15px] rounded-none border-[#767676] bg-white data-[state=checked]:border-black data-[state=checked]:bg-black"
                     />
                   </FormControl>
-                  <FormLabel className="cursor-pointer text-[11px] font-normal leading-[20px] text-[#60605d]">
-                    <span>{t("privacyPrefix")}</span>
-                    <button
-                      type="button"
-                      onClick={() => toast(t("privacyToast"))}
-                      className="text-black underline underline-offset-2 hover:text-accent cursor-pointer"
+                  <div className="text-[11px] font-normal leading-[20px] text-[#60605d]">
+                    <FormLabel className="inline cursor-pointer text-[11px] font-normal leading-[20px] text-[#60605d]">
+                      {t("privacyPrefix")}
+                    </FormLabel>
+                    <Link
+                      href="/privacy"
+                      className="inline text-black underline underline-offset-2 hover:text-accent"
                     >
                       {t("privacyLink")}
-                    </button>
-                    <span>{t("privacySuffix")}</span>
-                  </FormLabel>
+                    </Link>
+                    <FormLabel className="inline cursor-pointer text-[11px] font-normal leading-[20px] text-[#60605d]">
+                      {t("privacySuffix")}
+                    </FormLabel>
+                  </div>
                 </div>
                 <FormMessage />
               </FormItem>
