@@ -333,7 +333,7 @@ export function ChatAssistant() {
       className={cn(
         "fixed bottom-[22px] z-[70] flex h-[min(560px,calc(100vh-44px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-none bg-white shadow-[0_24px_70px_rgba(0,0,0,0.32)] animate-up",
         saleelTheme
-          ? "start-[92px] max-sm:start-4 max-md:bottom-[78px]"
+          ? "end-[104px] max-md:end-4 max-md:bottom-[78px]"
           : "end-[92px] max-sm:end-4 max-sm:bottom-4",
       )}
     >

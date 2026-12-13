@@ -36,13 +36,9 @@ export function FloatingActions() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const sideClass = saleelTheme
-    ? "start-[14px] md:start-[22px]"
-    : "end-[14px] md:end-[22px]";
+  const sideClass = "end-[14px] md:end-[22px]";
 
-  const oppositeSideClass = saleelTheme
-    ? "end-[14px] md:end-[22px]"
-    : "start-[14px] md:start-[22px]";
+  const oppositeSideClass = "start-[14px] md:start-[22px]";
 
   return (
     <>
