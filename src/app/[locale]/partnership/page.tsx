@@ -63,7 +63,7 @@ export default async function PartnershipPage({
     publisher: {
       "@type": "Organization",
       name: locale === "ar" ? "يُمن للاستثمار" : "Yumn Investment",
-      url: "https://yumn.sa",
+      url: SITE_URL,
     },
   };
 

@@ -8,31 +8,18 @@ import { getUnits } from "@/lib/data/repository";
 import { cn } from "@/lib/utils";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { Input } from "@/components/ui/input";
+import {
+  MAINT_TYPES,
+  MENU_KEYS,
+  matchChatIntent,
+  type ChatMessage,
+  type QuickReply,
+} from "./chatIntents";
+import { ChatMessageStream } from "./ChatMessageStream";
 
-interface QuickReply {
-  key: string;
-  label: string;
-}
-
-interface ChatMessage {
-  id: string;
-  sender: "bot" | "user";
-  content: React.ReactNode;
-}
-
-const MENU_KEYS = [
-  "find",
-  "visit",
-  "status",
-  "finance",
-  "maint",
-  "handover",
-  "broker",
-  "human",
-] as const;
-
-const MAINT_TYPES = ["plumb", "elec", "ac", "fin", "other"] as const;
-
+/**
+ * Floating customer advisor & property lookup chat assistant panel.
+ */
 export function ChatAssistant() {
   const t = useTranslations("Chat");
   const router = useRouter();
@@ -102,9 +89,7 @@ export function ChatAssistant() {
   const handleAction = React.useCallback(
     (key: string, userLabel?: string) => {
       setQuickReplies([]);
-      if (userLabel) {
-        appendMessage("user", userLabel);
-      }
+      if (userLabel) appendMessage("user", userLabel);
 
       if (key === "menu") {
         setMaintStep(0);
@@ -134,13 +119,11 @@ export function ChatAssistant() {
           if (beds === "4") return unit.beds >= 4;
           return unit.beds === Number(beds);
         });
-
-        const target =
+        router.push(
           beds === "any"
             ? "/units?status=available"
-            : `/units?beds=${beds}&status=available`;
-        router.push(target);
-
+            : `/units?beds=${beds}&status=available`,
+        );
         appendMessage("bot", t("findFound", { count: availableUnits.length }));
         setQuickReplies(backChip);
         return;
@@ -149,9 +132,7 @@ export function ChatAssistant() {
       if (key === "visit") {
         appendMessage("bot", t("visitOpening"));
         setQuickReplies(backChip);
-        setTimeout(() => {
-          openRegister("interest");
-        }, 450);
+        setTimeout(() => openRegister("interest"), 450);
         return;
       }
 
@@ -161,7 +142,6 @@ export function ChatAssistant() {
           setQuickReplies([{ key: "signin", label: t("signIn") }, ...backChip]);
           return;
         }
-
         if (bookings.length > 0) {
           appendMessage(
             "bot",
@@ -295,36 +275,13 @@ export function ChatAssistant() {
       const ref = `MNT-${String(Date.now()).slice(-5)}`;
       appendMessage(
         "bot",
-        t("maintLogged", {
-          ref,
-          type: maintCategory,
-          unit: maintUnit,
-        }),
+        t("maintLogged", { ref, type: maintCategory, unit: maintUnit }),
       );
       setQuickReplies(backChip);
       return;
     }
 
-    const s = text.toLowerCase();
-    const matchedKey = /صيان|maint|repair|تسريب|عطل/.test(s)
-      ? "maint"
-      : /زيار|visit|معاين/.test(s)
-        ? "visit"
-        : /حجز|booking|status|حال/.test(s)
-          ? "status"
-          : /تمويل|سداد|قسط|finance|payment|mortgage/.test(s)
-            ? "finance"
-            : /استلام|وثائق|صك|handover|document/.test(s)
-              ? "handover"
-              : /وسيط|broker/.test(s)
-                ? "broker"
-                : /وحد|شق|unit|apartment|غرف|bed/.test(s)
-                  ? "find"
-                  : /مستشار|اتصال|advisor|call|human/.test(s)
-                    ? "human"
-                    : "unknown";
-
-    handleAction(matchedKey, text);
+    handleAction(matchChatIntent(text), text);
   };
 
   return (
@@ -337,16 +294,11 @@ export function ChatAssistant() {
           : "end-[92px] max-sm:end-4 max-sm:bottom-4",
       )}
     >
-      {/* Header */}
       <div className="flex items-center gap-3 bg-[var(--ink)] px-4 py-3.5 text-white">
         <MessageSquare className="size-6 shrink-0" aria-hidden="true" />
         <div className="min-w-0">
-          <b className="block text-sm font-semibold leading-snug">
-            {t("title")}
-          </b>
-          <small className="block text-xs text-[#cfc7ba]">
-            {t("subtitle")}
-          </small>
+          <b className="block text-sm font-semibold leading-snug">{t("title")}</b>
+          <small className="block text-xs text-[#cfc7ba]">{t("subtitle")}</small>
         </div>
         <button
           type="button"
@@ -358,41 +310,13 @@ export function ChatAssistant() {
         </button>
       </div>
 
-      {/* Message stream */}
-      <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto bg-[var(--sand)] p-4">
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className={cn(
-              "max-w-[86%] rounded-none px-3.5 py-2.5 text-sm leading-relaxed animate-pop",
-              msg.sender === "bot"
-                ? "self-start border border-[var(--line)] bg-white text-[var(--ink)]"
-                : "self-end bg-[var(--ink)] text-white",
-            )}
-          >
-            {msg.content}
-          </div>
-        ))}
+      <ChatMessageStream
+        messages={messages}
+        quickReplies={quickReplies}
+        onQuickReply={handleAction}
+        messagesEndRef={messagesEndRef}
+      />
 
-        {quickReplies.length > 0 && (
-          <div className="flex max-w-full flex-wrap gap-1.5 self-start pt-1">
-            {quickReplies.map((chip) => (
-              <button
-                key={chip.key}
-                type="button"
-                onClick={() => handleAction(chip.key, chip.label)}
-                className="min-h-[40px] rounded-none border border-[var(--ink)] bg-white px-3.5 text-[13px] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white cursor-pointer"
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div ref={messagesEndRef} />
-      </div>
-
-      {/* Input form */}
       <form
         onSubmit={handleSubmit}
         className="flex items-center gap-2 border-t border-[var(--line)] bg-white p-3"
@@ -409,7 +333,7 @@ export function ChatAssistant() {
         <button
           type="submit"
           aria-label={t("sendAria")}
-          className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--r)] bg-[var(--ink)] text-white transition-colors hover:bg-[var(--accent)] cursor-pointer"
+          className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-none bg-[var(--ink)] text-white transition-colors hover:bg-[var(--accent)] cursor-pointer"
         >
           <SendHorizontal
             className="size-[18px] rtl:rotate-180"

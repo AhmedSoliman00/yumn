@@ -3,18 +3,11 @@
 import * as React from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
-import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
-import { SarSymbol } from "@/components/shared/CurrencyDisplay";
-import { EmptyState } from "@/components/shared/EmptyState";
-import { PropertyCard } from "@/components/shared/PropertyCard";
 import { SplitPageHero } from "@/components/shared/SplitPageHero";
-import { UnitCard } from "@/components/shared/UnitCard";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { ASSETS, type AssetKey } from "@/lib/data/assets";
-import { useIsMobile } from "@/lib/hooks/useIsMobile";
 import {
   filterProjects,
   filterUnits,
@@ -27,6 +20,7 @@ import type {
   ProjectCategory,
   SortOption,
 } from "@/lib/data/types";
+import { useIsMobile } from "@/lib/hooks/useIsMobile";
 import {
   AREA_BOUNDS,
   DEFAULT_LISTING_FILTERS,
@@ -35,9 +29,10 @@ import {
   serializeListingFilters,
   type ListingFilterParams,
 } from "@/lib/schemas/filters";
-import { cn, formatNumber, localized } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { ListingActiveChips } from "./ListingActiveChips";
+import { ListingResultsSection } from "./ListingResultsSection";
 import { ListingScopeAndCategories } from "./ListingScopeAndCategories";
-import { ListingsMapView } from "./ListingsMapView";
 import { ListingToolbar } from "./ListingToolbar";
 import { ProjectsFilterPanel } from "./ProjectsFilterPanel";
 import { UnitsFilterPanel } from "./UnitsFilterPanel";
@@ -50,25 +45,19 @@ const BANNER_ASSETS: Record<ProjectCategory, AssetKey> = {
   mixed: "gym",
 };
 
-const WHATSAPP_URL = "https://wa.me/966506093838";
-
-interface ActiveChip {
-  key: string;
-  label: React.ReactNode;
-}
-
 export interface ListingExplorerProps {
   scope: ListingScope;
   initialFilters: ListingFilterParams;
 }
 
+/**
+ * Coordinates URL-synced project/unit filtering, view modes, and listing results.
+ */
 export function ListingExplorer({
   scope,
   initialFilters,
 }: ListingExplorerProps) {
-  const locale = useLocale();
   const t = useTranslations("Listings");
-  const tCommon = useTranslations("Common");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -292,109 +281,6 @@ export function ListingExplorer({
     [commitFilters, handleClearSearch],
   );
 
-  const activeChips: ActiveChip[] = [];
-  if (filters.cat !== "all") {
-    activeChips.push({
-      key: "cat",
-      label: tCommon(`categories.${filters.cat}`),
-    });
-  }
-  if (filters.purpose !== "sale") {
-    activeChips.push({
-      key: "purpose",
-      label: t(`purpose.${filters.purpose}`),
-    });
-  }
-  if (filters.q.trim()) {
-    activeChips.push({
-      key: "q",
-      label: `“${filters.q.trim()}”`,
-    });
-  }
-  if (filters.city !== "all") {
-    activeChips.push({
-      key: "city",
-      label: tCommon(`cities.${filters.city}`),
-    });
-  }
-  if (filters.beds !== "any") {
-    activeChips.push({
-      key: "beds",
-      label: `${filters.beds === "4" ? "4+" : filters.beds} ${tCommon("units.bed")}`,
-    });
-  }
-  if (priceActive) {
-    activeChips.push({
-      key: "prange",
-      label: (
-        <span
-          dir="ltr"
-          className="inline-flex items-baseline gap-1 whitespace-nowrap [unicode-bidi:isolate]"
-        >
-          <SarSymbol />
-          <span>
-            {formatNumber(filters.pmin)} – {formatNumber(filters.pmax)}
-          </span>
-        </span>
-      ),
-    });
-  }
-  if (filters.ptype !== "all") {
-    activeChips.push({
-      key: "ptype",
-      label: tCommon(`projectTypes.${filters.ptype}`),
-    });
-  }
-  if (!isUnits) {
-    if (filters.deliv !== "all") {
-      activeChips.push({
-        key: "deliv",
-        label: tCommon(`deliveryStatuses.${filters.deliv}`),
-      });
-    }
-    if (filters.hasAvail) {
-      activeChips.push({
-        key: "hasAvail",
-        label: t("filters.hasAvailableOnly"),
-      });
-    }
-  }
-  if (filters.dist !== "all") {
-    activeChips.push({
-      key: "dist",
-      label: tCommon(`districts.${filters.dist}`),
-    });
-  }
-  if (filters.status !== "all") {
-    activeChips.push({
-      key: "status",
-      label: isUnits
-        ? tCommon(`unitStatuses.${filters.status}`)
-        : tCommon(`projectStatuses.${filters.status}`),
-    });
-  }
-  if (isUnits) {
-    if (filters.type !== "all") {
-      activeChips.push({
-        key: "type",
-        label: tCommon(`unitTypes.${filters.type}`),
-      });
-    }
-    if (filters.proj !== "all") {
-      const projObj = projectMap.get(filters.proj);
-      activeChips.push({
-        key: "proj",
-        label: projObj ? localized(projObj, locale) : filters.proj,
-      });
-    }
-    if (filters.amin > AREA_BOUNDS.min || filters.amax < AREA_BOUNDS.max) {
-      activeChips.push({
-        key: "area",
-        label: `${filters.amin} – ${filters.amax} ${tCommon("units.sqm")}`,
-      });
-    }
-  }
-
   const bannerKey = BANNER_ASSETS[filters.cat];
   const bannerAsset = ASSETS[bannerKey];
   const bannerKicker = t(`banners.${filters.cat}.kicker`);
@@ -411,7 +297,6 @@ export function ListingExplorer({
 
   return (
     <main className="bg-white">
-      {/* Page Hero */}
       {isUnits ? (
         <SplitPageHero
           layout="stacked"
@@ -456,7 +341,6 @@ export function ListingExplorer({
         </section>
       )}
 
-      {/* Main Listings Block */}
       <section
         className={cn(
           "relative z-10 bg-white",
@@ -516,33 +400,14 @@ export function ListingExplorer({
             />
           )}
 
-          {/* Active Filter Chips */}
-          {activeChips.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-mute">
-                {t("chips.activeFilters")}
-              </span>
-              {activeChips.map((chip) => (
-                <button
-                  key={chip.key}
-                  type="button"
-                  onClick={() => handleRemoveChip(chip.key)}
-                  className="inline-flex min-h-[36px] items-center gap-2 rounded-none border border-ink bg-white px-3 text-[13px] text-ink transition-colors animate-pop hover:bg-ink hover:text-white cursor-pointer"
-                >
-                  <span>{chip.label}</span>
-                  <X className="size-3.5 shrink-0" aria-hidden="true" />
-                </button>
-              ))}
-              <Button
-                type="button"
-                variant="link"
-                onClick={handleResetAll}
-                className="min-h-[44px] text-ink2 hover:text-accent-d"
-              >
-                {t("filters.resetAll")}
-              </Button>
-            </div>
-          )}
+          <ListingActiveChips
+            filters={filters}
+            isUnits={isUnits}
+            priceActive={priceActive}
+            projectMap={projectMap}
+            onRemoveChip={handleRemoveChip}
+            onResetAll={handleResetAll}
+          />
 
           <ListingToolbar
             scope={scope}
@@ -555,86 +420,20 @@ export function ListingExplorer({
             variant={isUnits ? "classic" : "default"}
           />
 
-          {/* Results Area */}
-          {resultCount === 0 ? (
-            <EmptyState
-              title={t("results.emptyTitle")}
-              description={t("results.emptyDesc")}
-              actions={
-                <>
-                  <Button onClick={handleResetAll}>
-                    {t("results.resetFilters")}
-                  </Button>
-                  <Button variant="ghost" onClick={() => openRegister("interest")}>
-                    {t("results.registerInterest")}
-                  </Button>
-                </>
-              }
-            />
-          ) : effectiveView === "map" ? (
-            <ListingsMapView
-              isUnits={isUnits}
-              filteredUnits={filteredUnits}
-              filteredProjects={filteredProjects}
-              projectMap={projectMap}
-              unitStatusOverrides={unitStatusOverrides}
-              selectedId={filters.sel}
-              onSelectId={(id) => commitFilters({ sel: id })}
-              onOpenRegister={openRegister}
-            />
-          ) : (
-            <div
-              className={cn(
-                effectiveView === "list"
-                  ? "flex flex-col gap-4"
-                  : isUnits
-                    ? "grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
-                    : "grid grid-cols-[repeat(auto-fill,minmax(290px,1fr))] gap-6",
-              )}
-            >
-              {isUnits
-                ? filteredUnits.map((unit, index) => (
-                    <UnitCard
-                      key={unit.id}
-                      unit={unit}
-                      variant={effectiveView === "list" ? "list" : "grid"}
-                      index={index}
-                    />
-                  ))
-                : filteredProjects.map((project, index) => (
-                    <PropertyCard
-                      key={project.id}
-                      project={project}
-                      variant={effectiveView === "list" ? "list" : "grid"}
-                      index={index}
-                    />
-                  ))}
-            </div>
-          )}
-
-          {/* Bottom Help Bar */}
-          <div className="mt-9 flex flex-col items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5 text-center text-ink2 sm:flex-row sm:text-start">
-            <span>{t("results.helpText")}</span>
-            <div className="flex flex-wrap justify-center gap-2.5">
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={openCallback}
-              >
-                {t("results.scheduleCall")}
-              </Button>
-              <Button asChild variant="ghost" size="sm">
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t("results.whatsapp")}
-                </a>
-              </Button>
-            </div>
-          </div>
+          <ListingResultsSection
+            isUnits={isUnits}
+            effectiveView={effectiveView}
+            resultCount={resultCount}
+            filteredUnits={filteredUnits}
+            filteredProjects={filteredProjects}
+            projectMap={projectMap}
+            unitStatusOverrides={unitStatusOverrides}
+            selectedId={filters.sel}
+            onSelectId={(id) => commitFilters({ sel: id })}
+            onResetAll={handleResetAll}
+            onOpenRegister={openRegister}
+            onOpenCallback={openCallback}
+          />
         </div>
       </section>
     </main>

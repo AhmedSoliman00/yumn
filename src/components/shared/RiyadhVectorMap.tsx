@@ -442,7 +442,7 @@ export function RiyadhVectorMap({
               >
                 <span
                   dir="auto"
-                  className="block whitespace-nowrap rounded-[18px] border-2 border-white bg-white px-3.5 py-2 text-[13px] font-semibold text-[#4a3414] shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+                  className="block whitespace-nowrap rounded-none border-2 border-white bg-white px-3.5 py-2 text-[13px] font-semibold text-[#4a3414] shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
                 >
                   {pin.label}
                 </span>
@@ -459,7 +459,7 @@ export function RiyadhVectorMap({
               >
                 <span
                   dir="auto"
-                  className="block w-max max-w-[170px] whitespace-normal rounded-[8px] border-2 border-[#f7efe0] bg-[#f7efe0] px-2.5 py-1.5 text-center text-[11.5px] font-medium leading-[1.35] text-[#4a3414] shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all duration-200 group-hover:scale-105 group-hover:bg-white"
+                  className="block w-max max-w-[170px] whitespace-normal rounded-none border-2 border-[#f7efe0] bg-[#f7efe0] px-2.5 py-1.5 text-center text-[11.5px] font-medium leading-[1.35] text-[#4a3414] shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all duration-200 group-hover:scale-105 group-hover:bg-white"
                 >
                   {pin.subLabel && (
                     <span className="block text-[13px] font-bold">
@@ -489,7 +489,7 @@ export function RiyadhVectorMap({
               <span
                 dir="auto"
                 className={cn(
-                  "block whitespace-nowrap rounded-[18px] border-2 px-2.5 py-1 text-xs font-semibold shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all duration-200",
+                  "block whitespace-nowrap rounded-none border-2 px-2.5 py-1 text-xs font-semibold shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all duration-200",
                   pin.active
                     ? "scale-110 border-ink bg-ink text-white"
                     : "border-ink bg-white text-ink hover:scale-110 hover:bg-ink hover:text-white",
@@ -506,7 +506,7 @@ export function RiyadhVectorMap({
       {/* Zoom Controls */}
       <div
         data-map-interactive
-        className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-[4px] shadow-[0_2px_8px_rgba(0,0,0,0.25)]"
+        className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.25)]"
       >
         <button
           type="button"
@@ -530,14 +530,14 @@ export function RiyadhVectorMap({
       {hint && (
         <div
           dir="auto"
-          className="pointer-events-none absolute bottom-2.5 left-3 z-10 max-w-[60%] rounded-[3px] bg-white/90 px-2.5 py-1 text-[11px] text-[#333]"
+          className="pointer-events-none absolute bottom-2.5 left-3 z-10 max-w-[60%] rounded-none bg-white/90 px-2.5 py-1 text-[11px] text-[#333]"
         >
           {hint}
         </div>
       )}
 
       {/* OpenStreetMap Attribution */}
-      <div className="pointer-events-none absolute bottom-1.5 right-2 z-10 rounded-[2px] bg-white/75 px-1.5 py-0.5 text-[10.5px] text-black/75">
+      <div className="pointer-events-none absolute bottom-1.5 right-2 z-10 rounded-none bg-white/75 px-1.5 py-0.5 text-[10.5px] text-black/75">
         {tMap("credit")}
       </div>
     </div>

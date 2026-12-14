@@ -63,7 +63,7 @@ export default async function AboutPage({
     mainEntity: {
       "@type": "Organization",
       name: locale === "ar" ? "يُمن للاستثمار" : "Yumn Investment",
-      url: "https://yumn.sa",
+      url: SITE_URL,
     },
   };
 

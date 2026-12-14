@@ -13,32 +13,12 @@ import {
 import { CurrencyDisplay } from "@/components/shared/CurrencyDisplay";
 import { useAppState } from "@/features/app-state/AppStateProvider";
 import { getProjectBySlug, getUnitById } from "@/lib/data/repository";
-import { formatNumber, localized } from "@/lib/utils";
+import { SITE_URL } from "@/lib/seo";
+import { copyToClipboard, formatNumber, localized } from "@/lib/utils";
 
-async function copyToClipboard(text: string): Promise<boolean> {
-  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fallback below
-    }
-  }
-  try {
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
-    textarea.select();
-    const ok = document.execCommand("copy");
-    textarea.remove();
-    return ok;
-  } catch {
-    return false;
-  }
-}
-
+/**
+ * Modal dialog for copying and sharing a project or unit link across social channels.
+ */
 export function ShareModal() {
   const locale = useLocale();
   const tShare = useTranslations("Share");
@@ -70,9 +50,9 @@ export function ShareModal() {
   const projectName = project ? localized(project, locale) : unit?.p ?? "";
   const shareTitle = isProjectShare ? projectName : unitName;
   const shareUrl = isProjectShare && project
-    ? `https://yumn.sa/projects/${project.slug}`
+    ? `${SITE_URL}/${locale}/projects/${project.slug}`
     : unit
-      ? `https://yumn.sa/units/${unit.p}/${unit.id}`
+      ? `${SITE_URL}/${locale}/units/${unit.id}`
       : "";
   const shareText = isProjectShare && project
     ? `${projectName} · ${tCommon(`districts.${project.d}`)}, ${tCommon(`cities.${project.city}`)}${

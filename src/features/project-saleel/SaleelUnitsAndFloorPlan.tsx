@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { LayoutGrid, List } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -12,24 +11,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableFooter,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { FloorPlanTable } from "@/components/shared/FloorPlanTable";
 import { RevealOnScroll } from "@/components/shared/RevealOnScroll";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { UnitCard } from "@/components/shared/UnitCard";
-import { ASSETS } from "@/lib/data/assets";
 import { getSaleelRooms } from "@/lib/data/repository";
 import type { Unit, UnitStatus } from "@/lib/data/types";
 import { useIsMobile } from "@/lib/hooks/useIsMobile";
-import { cn, localized } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const UNIT_STATUS_ORDER: Record<UnitStatus, number> = {
   available: 0,
@@ -59,17 +49,6 @@ export function SaleelUnitsAndFloorPlan({
   const effectiveViewMode = isMobile ? "grid" : viewMode;
 
   const rooms = React.useMemo(() => getSaleelRooms(), []);
-  const totalAreaSqm = React.useMemo(
-    () =>
-      rooms.reduce((sum, room) => {
-        const parts = room.dimensions.split("×").map((s) => Number.parseFloat(s.trim()));
-        if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
-          return sum + parts[0] * parts[1];
-        }
-        return sum;
-      }, 0),
-    [rooms],
-  );
 
   const filteredUnits = React.useMemo(() => {
     return units
@@ -275,76 +254,30 @@ export function SaleelUnitsAndFloorPlan({
             />
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
-            <RevealOnScroll>
-              <div className="group overflow-hidden rounded-none border border-line bg-white p-6">
-                <Image
-                  src={ASSETS.plan.src}
-                  alt={tSaleel("floorPlan.title")}
-                  width={ASSETS.plan.width}
-                  height={ASSETS.plan.height}
-                  sizes="(max-width: 1024px) 100vw, 500px"
-                  className="mx-auto h-auto w-full max-w-[440px] object-contain transition-transform duration-700 group-hover:scale-[1.04]"
-                />
-              </div>
-            </RevealOnScroll>
-
-            <RevealOnScroll delay={150}>
-              <div>
-                <div className="overflow-hidden rounded-none border border-line bg-white">
-                  <Table>
-                    <TableHeader>
-                      <TableRow className="hover:bg-ink">
-                        <TableHead className="w-12">#</TableHead>
-                        <TableHead>{tSaleel("floorPlan.spaceCol")}</TableHead>
-                        <TableHead>
-                          {tSaleel("floorPlan.dimensionsCol")}
-                        </TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {rooms.map((room) => (
-                        <TableRow key={room.index}>
-                          <TableCell className="text-mute">
-                            {room.index}
-                          </TableCell>
-                          <TableCell className="font-medium text-ink">
-                            {localized(room, locale)}
-                          </TableCell>
-                          <TableCell className="text-start font-medium tabular-nums">
-                            <bdi dir="ltr">{room.dimensions}</bdi>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                    <TableFooter>
-                      <TableRow>
-                        <TableCell colSpan={2} className="font-semibold text-ink">
-                          {tSaleel("floorPlan.totalAreaLabel")}
-                        </TableCell>
-                        <TableCell className="text-start font-semibold text-ink tabular-nums">
-                          <bdi dir="ltr">
-                            {totalAreaSqm.toFixed(1)} {tCommon("units.sqm")}
-                          </bdi>
-                        </TableCell>
-                      </TableRow>
-                    </TableFooter>
-                  </Table>
-                </div>
-
-                <p className="mt-3 text-xs text-mute">
-                  {tSaleel("floorPlan.areaNote")}
-                </p>
-
-                <Button
-                  onClick={() => onScrollToSection("p-units")}
-                  className="mt-3"
-                >
-                  {tSaleel("floorPlan.seeUnitsCta")}
-                </Button>
-              </div>
-            </RevealOnScroll>
-          </div>
+          <RevealOnScroll>
+            <FloorPlanTable
+              rooms={rooms}
+              locale={locale}
+              imageAlt={tSaleel("floorPlan.title")}
+              spaceColLabel={tSaleel("floorPlan.spaceCol")}
+              dimensionsColLabel={tSaleel("floorPlan.dimensionsCol")}
+              totalAreaLabel={tSaleel("floorPlan.totalAreaLabel")}
+              sqmLabel={tCommon("units.sqm")}
+              footerSlot={
+                <>
+                  <p className="mt-3 text-xs text-mute">
+                    {tSaleel("floorPlan.areaNote")}
+                  </p>
+                  <Button
+                    onClick={() => onScrollToSection("p-units")}
+                    className="mt-3"
+                  >
+                    {tSaleel("floorPlan.seeUnitsCta")}
+                  </Button>
+                </>
+              }
+            />
+          </RevealOnScroll>
         </div>
       </section>
     </>
